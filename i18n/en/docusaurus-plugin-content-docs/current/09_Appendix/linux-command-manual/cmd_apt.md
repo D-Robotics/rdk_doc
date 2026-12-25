@@ -12,7 +12,7 @@ The apt command execution requires superuser (root) privileges.
 
 ## Syntax
 
-```
+```bash
   apt [options] [command] [package ...]
 ```
 

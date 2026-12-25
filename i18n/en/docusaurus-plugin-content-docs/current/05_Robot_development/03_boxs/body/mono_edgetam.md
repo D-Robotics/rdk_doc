@@ -142,7 +142,7 @@ Open a web browser on your PC and navigate to `http://IP:8000` to view the image
 
 Prompt initialization stage rendering:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/body/image/render_frame0.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/body/image/render_frame0.png)
 
 After the prompt node completes one inference cycle, it automatically saves the generated feature files to the current working directory for the tracking node to use.
 
@@ -233,7 +233,7 @@ Open a web browser on your PC and navigate to `http://IP:8000` to view the image
 
 Tracking stage rendering:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/body/image/render_frames.gif)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/body/image/render_frames.gif)
 
 
 ## Advanced

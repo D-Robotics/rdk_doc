@@ -15,11 +15,11 @@ usb_camera_snap.py：单张图像抓取，从 USB 摄像头捕获一张图片并
 
 usb_camera_fcos.py 效果
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_fcos.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_fcos.png)
 
 usb_camera_snap.py 效果
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_snap.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_snap.png)
 
 ## 硬件准备
 
@@ -32,14 +32,14 @@ usb_camera_snap.py 效果
 
 连接电源线和网线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_hw_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 /app/pydev_demo/02_usb_camera_sample/ 位置，可以看到 USB 摄像头示例包含两个文件：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# tree
 .
 ├── usb_camera_fcos.py
@@ -51,21 +51,21 @@ Python 示例无需编译，直接运行即可。
 
 运行 usb_camera_snap.py
 
-```
+```bash
 python3 usb_camera_snap.py
 
 ```
 
 运行 usb_camera_fcos.py
 
-```
+```bash
 python3 usb_camera_fcos.py
 
 ```
 
 ### 执行效果
 usb_camera_snap.py 执行效果：运行后，程序会自动查找可用的 USB 摄像头设备，捕获一帧图像并保存为当前目录下的 img.jpg 文件。
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# ./usb_camera_snap.py 
 Opening video device: /dev/video0
 Open USB camera successfully
@@ -74,7 +74,7 @@ Image saved as img.jpg
 ```
 
 usb_camera_fcos.py 执行效果：运行后，程序会自动查找可用的 USB 摄像头设备，并开始实时目标检测。检测结果会通过 HDMI 显示，并控制台打印检测到的目标信息及 FPS。
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# ./usb_camera_fcos.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -173,7 +173,7 @@ person is in the picture with confidence:0.6050
 两个示例均支持指定 USB 摄像头设备节点，如果不指定，则会自动查找第一个可用的 USB 摄像头。
 - 指定设备节点运行：
 
-```
+```bash
 python3 usb_camera_snap.py /dev/video8
 python3 usb_camera_fcos.py /dev/video8
 ```
@@ -193,7 +193,7 @@ usb_camera_snap.py
 4. 图像保存：将图像保存为 jpg 文件。
 
 <center>
-![software_arch_1](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_software_arch.png)
+![software_arch_1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_software_arch.png)
 </center>
 
 usb_camera_fcos.py
@@ -217,7 +217,7 @@ usb_camera_fcos.py
 
 - 计算并打印 FPS
 <center>
-![software_arch_2](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_software_arch.png)
+![software_arch_2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_software_arch.png)
 </center>
 
 ### API 流程说明
@@ -225,14 +225,14 @@ usb_camera_snap.py
 这个示例没有使用到 SP API ，使用的基本是 opencv 的 API 。
 
 <center>
-![API_Flow_1](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_api_flow.png)
+![API_Flow_1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_api_flow.png)
 </center>
 
 usb_camera_fcos.py
 这个示例除了使用 opencv 的接口以外，还使用了显示器资源的接口以及 sp_dev 中对模型操作的接口。
 
 <center>
-![API_Flow_2](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_api_flow.png)
+![API_Flow_2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_api_flow.png)
 </center>
 
 ### FAQ

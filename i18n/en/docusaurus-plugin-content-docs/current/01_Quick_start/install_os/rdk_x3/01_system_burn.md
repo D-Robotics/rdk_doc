@@ -46,7 +46,7 @@ Double-click the downloaded `.exe` to install and launch the app.
 Double-click the package, then drag the app icon into **Applications**.
 
 <img 
-    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
+    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
     style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -60,7 +60,7 @@ Double-click the package, then drag the app icon into **Applications**.
 [[Click here]](https://rufus.ie/en/) to open the Rufus site and download the build for your platform.
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_install.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_install.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -88,14 +88,14 @@ Double-click the downloaded `.exe` to install and launch the app.
     :::
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 2. Open the version folder—for example for **3.0.3**—and download **server** or **desktop**.
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -118,21 +118,21 @@ Insert the microSD into a reader and plug the reader into the PC.
 1. Open Rufus and select the microSD card under **Device**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 2. Click **SELECT** and choose the extracted image, e.g. `rdk-x3-ubuntu22-preinstalled-desktop-3.0.3-arm64.img`.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_select_image.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_select_image.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 3. Leave other options at default, click **START**, and wait until flashing completes.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_x3_install_finish-en.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_x3_install_finish-en.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 

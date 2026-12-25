@@ -8,7 +8,7 @@ sidebar_position: 4
 姿态估计示例是一组位于 `/app/pydev_demo/04_pose_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行人体姿态估计任务。示例基于 YOLO11 模型实现人体关键点检测功能。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample$ tree -L 1
 .
 └── 01_ultralytics_yolo11_pose
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/04_pose_sample$ tree -L 1
 ## 效果展示
 示例会检测图像中的人体，并标注出人体关键点（如头部、肩膀、手肘、手腕、膝盖、脚踝等），同时绘制检测框和置信度。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_running_yolov11_pose.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_running_yolov11_pose.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -32,7 +32,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/04_pose_sample/` 位置，可以看到包含了姿态估计示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample# tree
 .
 └── 01_ultralytics_yolo11_pose
@@ -46,14 +46,14 @@ root@ubuntu:/app/pydev_demo/04_pose_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可。
 
-```
+```bash
 cd /app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose
 python ultralytics_yolo11_pose.py 
 ```
 
 ### 执行效果
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ultralytics_yolo11_pose.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -74,7 +74,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ul
 | `--test-img` | 输入测试图像路径 | str | `bus.jpg` |
 | `--label-file` | 类别标签路径（每行一个类别） | str | `coco_classes.names` |
 | `--img-save-path` | 检测结果图像保存路径 | str | `result.jpg` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--nms-thres` | 非极大值抑制（NMS）阈值 | float | `0.7` |
 | `--score-thres` | 置信度阈值 | float | `0.25` |
@@ -85,7 +85,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ul
 本部分介绍姿态估计示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_sample_software_arch.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载预编译的模型文件
@@ -101,7 +101,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ul
 本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中， `cv2.` 开头的是 OPENCV 的通用接口，其余为 hbm_runtime 及其相关接口。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_yolo11_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_yolo11_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`
@@ -130,7 +130,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ul
 
 7. `filter_classification(cls_output, conf_thres)`
 
-   过滤预测结果，输入：分类输出、置信度阈值, 返回：置信度、类别ID、有效索引
+   过滤预测结果，输入：分类输出、置信度阈值, 返回：置信度、类别 ID、有效索引
 
 8. `decode_boxes(box_output, valid_indices, anchor_size, stride, weights)`
 
@@ -154,7 +154,7 @@ root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ul
 
 13. `draw_boxes(img, boxes, ids, scores, coco_names, rdk_colors)`
 
-    绘制检测结果，输入：图像、检测框、类别ID、置信度、类别列表、颜色映射
+    绘制检测结果，输入：图像、检测框、类别 ID、置信度、类别列表、颜色映射
 
 14. `draw_keypoints(image, kpts_xy, kpt_score, kpt_conf_thresh)`
 

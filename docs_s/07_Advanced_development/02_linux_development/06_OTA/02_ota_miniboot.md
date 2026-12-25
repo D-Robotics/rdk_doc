@@ -5,8 +5,8 @@ sidebar_position: 2
 # miniboot 升级
 
 :::note
-- 此部分所介绍的miniboot升级，可在非OTA镜像中使用；
-- miniboot升级需重启后生效；
+- 此部分所介绍的 miniboot 升级，可在非 OTA 镜像中使用；
+- miniboot 升级需重启后生效；
 :::
 
 
@@ -30,29 +30,29 @@ sidebar_position: 2
 
 - 此方法不支持升级分区表
 
-    此方案升级之前会对比升级包中的分区表和设备中的分区表信息，如不一致会退出升级，因此对于有分区表改动的升级需使用地瓜工具整烧完成，参考：[系统烧录](../../../01_Quick_start/02_install_os/rdk_s100/01_instruction.md)。
+    此方案升级之前会对比升级包中的分区表和设备中的分区表信息，如不一致会退出升级，因此对于有分区表改动的升级需使用 D-Robotics 工具整烧完成，参考：[系统烧录](../../../01_Quick_start/02_install_os/rdk_s100/01_instruction.md)。
 
-整体而言，本方案基于灵活的 OTA 升级能力、严格的校验机制以及完善的回滚策略，实现了 miniboot 分区的安全更新，同时最大限度降低系统升级过程中的风险，OTA升级的原理及详细介绍可参考 [系统 OTA 升级](./01_ota_system.md)部分。
+整体而言，本方案基于灵活的 OTA 升级能力、严格的校验机制以及完善的回滚策略，实现了 miniboot 分区的安全更新，同时最大限度降低系统升级过程中的风险，OTA 升级的原理及详细介绍可参考 [系统 OTA 升级](./01_ota_system.md) 部分。
 
 
 ## 使用方法
 
-### 更新miniboot包
+### 更新 miniboot 包 {#更新miniboot包}
 
-在板端更新hobot-miniboot包
+在板端更新 hobot-miniboot 包
 ```bash
 sudo apt update
 sudo apt-get install -y hobot-miniboot
 ```
 
 ### 板端升级
-更新miniboot包后，启动升级的方式有两种：
-1. 通过`rdk-miniboot-update`命令升级
+更新 miniboot 包后，启动升级的方式有两种：
+1. 通过 `rdk-miniboot-update` 命令升级
     - 参数说明
 
         | 参数                   | 说明                                                       |
         | -------------------- | -------------------------------------------------------- |
-        | `--build` / `--type` | 指定 Miniboot 升级版本类型，可选 `release` 或 `debug`，可省略**默认：release** |
+        | `--build` / `--type` | 指定 miniboot 升级版本类型，可选 `release` 或 `debug`，可省略**默认：release** |
         | `--reboot`           | 指定升级完成后是否立即重启，取值为 `y` 或 `n`，可省略，省略后以交互的方式确认    |
 
     - 举例说明
@@ -74,8 +74,8 @@ sudo apt-get install -y hobot-miniboot
 
         ```
 
-2. 通过srpi-config的方式升级
+2. 通过 srpi-config 的方式升级
 
-    - 此方法可参考[srpi-config](../../../02_System_configuration/02_srpi-config.md#system-options)中Update miniboot部分。
+    - 此方法可参考 [srpi-config](../../../02_System_configuration/02_srpi-config.md#system-options) 中 Update miniboot 部分。
 
-    - **注意此方法只支持relese版本的升级，如果debug版本升级请使用`rdk-miniboot-update`命令**。
+    - **注意此方法只支持 relese 版本的升级，如果 debug 版本升级请使用 `rdk-miniboot-update` 命令**。

@@ -19,9 +19,9 @@ sidebar_position: 1
 
 ## 系统启动介质
 
-RDK X5 采用 Micro SD 存储卡作为系统启动介质，烧录时将系统烧录进 SD 卡。
+RDK X5 采用 Micro SD 卡作为系统启动介质，烧录时将系统烧录进 SD 卡。
 
-- 准备至少 16GB 容量的 Micro SD 存储卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。
+- 准备至少 16GB 容量的 Micro SD 卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。
 - SD 读卡器。
 
 ## 烧录工具下载
@@ -49,7 +49,7 @@ RDK X5 支持 SD 卡单独烧录和 SD 卡在板烧录两种方式，可借助 P
 双击安装包，随即会出现一个弹窗，单击并按住图标拖到 Applications 图标中。
 
 <img 
-    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
+    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
     style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -64,7 +64,7 @@ RDK X5 支持 SD 卡单独烧录和 SD 卡在板烧录两种方式，可借助 P
 [[点击此处]](https://rufus.ie/zh/) 进入 Rufus 官网，根据使用平台选择工具版本。
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -77,7 +77,7 @@ RDK X5 支持 SD 卡单独烧录和 SD 卡在板烧录两种方式，可借助 P
 1. [[点击此处]](https://archive.d-robotics.cc/downloads/os_images/rdk_x5/) 进入 RDK X5 镜像下载目录，选择 RDK X5 镜像版本。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -93,7 +93,7 @@ RDK X5 支持 SD 卡单独烧录和 SD 卡在板烧录两种方式，可借助 P
     :::
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download_type.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download_type.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -131,24 +131,24 @@ RDK Studio 工具提供烧录系统功能，并且可以连接设备并进行管
 
 1. 将 SD 卡插入读卡器，将读卡器插入 PC。
 
-2. 打开 Rufus 工具，在 “设备” 下拉框中选择对应的 Micro SD 存储卡作为目标设备。
+2. 打开 Rufus 工具，在 “设备” 下拉框中选择对应的 Micro SD 卡作为目标设备。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 3. 点击 “选择” 按钮，选择解压出来的 `rdk-x5-ubuntu22-preinstalled-desktop-3.3.3-arm64.img` 文件作为烧录镜像。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_image.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_image.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 4. 其他参数保持默认，点击 “开始” 按钮，等待烧录完成。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_start.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_start.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
@@ -159,13 +159,13 @@ RDK Studio 工具提供烧录系统功能，并且可以连接设备并进行管
 1. SD 卡插入开发板，USB Type-C 接到 PC 端，长按 Sleep 按键（位于耳机接口旁），开发板上电，等待 5s，开发板进入烧录模式。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/sleep_key.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/sleep_key.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 2. 打开 Rufus 工具，在 “设备” 下拉框中选择对应的盘符作为目标设备，其余步骤与 [SD 卡单独烧录](#rufus-sd-card-flash) 一致，完成镜像烧录。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />

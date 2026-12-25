@@ -8,7 +8,7 @@ The **hrut_socid** command prints the Unique Identifier (UID) of the current SOC
 
 ## Syntax
 
-```
+```bash
 hrut_socid
 ```
 

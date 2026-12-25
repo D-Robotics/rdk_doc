@@ -1956,7 +1956,7 @@ int32_t HB_VENC_SetCuPrediction(VENC_CHN VeChn, const VENC_CU_PREDICTION_S * pst
 > None
 
 【Reference Code】
-```
+```text
     int32_t s32Ret = 0;
     VENC_CHN VeChn = 0;
     int32_t Width = 1920;
@@ -4606,5 +4606,5 @@ The VENC error codes are as follows:
 | `-268958739` | `HB_ERR_VENC_UNSUPPORT` | Not supported |
 
 ## Referencing Code
-For a sample of VENC code, you can refer to the [sample_video_codec](./multimedia_samples#sample_video_codec) section.
+For a sample of VENC code, you can refer to the [sample_video_codec](./multimedia_samples.md#sample_video_codec) section.
 

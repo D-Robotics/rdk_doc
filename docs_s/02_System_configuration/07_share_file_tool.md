@@ -4,7 +4,7 @@ sidebar_position: 7
 
 # 2.7 共享文件配置
 
-本章节介绍在Ubuntu系统内共享工具的使用说明。
+本章节介绍在 Ubuntu 系统内共享工具的使用说明。
 
 
 
@@ -82,9 +82,9 @@ sudo ufw allow samba
 
 NFS（Network File System）即网络文件系统，NFS 采用经典的客户端 - 服务器（C/S）架构。服务器负责管理和存储共享的文件与目录，客户端则通过网络请求访问这些资源。
 
-本章节介绍Ubuntu 22.04 作为 NFS 客户端使用的教程
+本章节介绍 Ubuntu 22.04 作为 NFS 客户端使用的教程
 
-**使用前提：** 已搭建好NFS服务
+**使用前提：** 已搭建好 NFS 服务
 
 
 1. 安装 NFS 客户端软件
@@ -122,7 +122,7 @@ df -h
 
 为了使 Ubuntu 在每次开机时自动挂载 NFS 共享目录，可以编辑 /etc/fstab 文件：
 
-```
+```bash
 sudo vi /etc/fstab
 ```
 

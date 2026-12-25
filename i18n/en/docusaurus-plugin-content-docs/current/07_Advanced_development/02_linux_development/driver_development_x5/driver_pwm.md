@@ -88,7 +88,7 @@ Although both PWM and LPWM belong to `pwmchip`, the number of devices under PWM/
 For example, to check the `pwmchip` uevent for `pwm0`, use the following command on the board:
 
 
-```
+```bash
 cat /sys/class/pwm/pwmchip0/device/uevent
 DRIVER=drobot-pwm
 OF_NAME=pwm

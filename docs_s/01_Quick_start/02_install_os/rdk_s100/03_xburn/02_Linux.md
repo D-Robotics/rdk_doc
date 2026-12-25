@@ -23,7 +23,7 @@ sidebar_position: 2
 
 Ubuntu 平台用户可通过以下命令安装工具
 
-```
+```bash
 sudo apt update
 sudo apt install android-tools-adb android-tools-fastboot
 sudo apt install dfu-util
@@ -38,8 +38,8 @@ sudo apt install dfu-util
 
 :::warning 注意
 
-- 目前需要将 **SW3开关拨至 [[从板载 eMMC 启动]](../../../01_hardware_introduction/01_rdk_s100.md#系统启动盘选择-sw3)**，暂时不支持从 M.2 NVMe 固态硬盘启动。
-- windows pc 上 Xburn 工具 需要在[驱动安装](#驱动下载与安装)成功后才能使用，使用前请确保驱动安装成功。
+- 目前需要将 **SW3 开关拨至 [[从板载 eMMC 启动]](../../../01_hardware_introduction/01_rdk_s100.md#系统启动盘选择-sw3)**，暂时不支持从 M.2 NVMe 固态硬盘启动。
+- windows pc 上 XBurn 需要在 [驱动安装](#驱动下载与安装) 成功后才能使用，使用前请确保驱动安装成功。
 
 :::
 
@@ -48,12 +48,12 @@ sudo apt install dfu-util
    1. 将 SW1 拨码至 ↑，关闭电源
    2. 将 SW2 拨码至 ↑，进入 Download 模式
    3. 将 SW1 拨码至 ▽，开启电源
-   4. 如果`DOWNLOAD`灯亮，则进入 DFU 模式，否则按下`K1`复位系统。
+   4. 如果 `DOWNLOAD` 灯亮，则进入 DFU 模式，否则按下 `K1` 复位系统。
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/board_dfu1.png)
 
 
 
-**使用 Xburn 进行烧录**
+**使用 XBurn 进行烧录**
 
 设置方法如下：
 
@@ -88,11 +88,11 @@ sudo apt install dfu-util
 
 可以通过两种方式进入 Fastboot
 
-- 自动进入 Fastboot : 系统启动后自动生成 ADB 设备，Xburn 检测 ADB 设备并下发命令让板端进入 Fastboot
-- 手动进入 Fastboot : 板端启动进入 uboot，输入 `fastboot 0` 进入 Fastboot
+- 自动进入 Fastboot : 系统启动后自动生成 ADB 设备，XBurn 检测 ADB 设备并下发命令让板端进入 Fastboot
+- 手动进入 Fastboot : 板端启动进入 U-Boot，输入 `fastboot 0` 进入 Fastboot
 
 
-**使用 Xburn 进行 Fastboot 烧录**
+**使用 XBurn 进行 Fastboot 烧录**
 
 设置方法如下：
 
@@ -114,16 +114,16 @@ sudo apt install dfu-util
 
 #### 烧录区域说明
 
-RDK S100 支持通过 Xburn 烧录指定区域，支持的烧录区域如下
+RDK S100 支持通过 XBurn 烧录指定区域，支持的烧录区域如下
 
 |     区域      |     存储介质     | <center> 固件内容 </center>|  <center> 镜像 </center>  |
 | :-------------: | :--------------: | ----------  | -------------------------|
-| miniboot_flash |  Norflash  | Norflash 上的基础启动镜像，包括 HSM/MCU0 等系统组件的镜像   | img_packages/disk/miniboot_flash.img |
+| miniboot_flash |  NOR Flash  | NOR Flash 上的基础启动镜像，包括 HSM/MCU0 等系统组件的镜像   | img_packages/disk/miniboot_flash.img |
 | miniboot_emmc   |  eMMC  |  eMMC 上的基础启动镜像，包括BL31/Uboot等系统组件的镜像   | img_packages/disk/miniboot_emmc.img |
-| emmc            |  eMMC  |  eMMC 完整镜像，已包含 miniboot_emmc  | img_packages/disk/emmc_disk.img  |
+| eMMC            |  eMMC  |  eMMC 完整镜像，已包含 miniboot_emmc  | img_packages/disk/emmc_disk.img  |
 
 
-#### 使用 Xburn 指定区域烧录
+#### 使用 XBurn 指定区域烧录
 
 以指定烧录 `miniboot_flash` 和 `miniboot_emmc` 为例
 
@@ -135,7 +135,7 @@ RDK S100 支持通过 Xburn 烧录指定区域，支持的烧录区域如下
    - 镜像所在目录：点击浏览选择固件所在 product 文件夹
    - 高级配置: 勾选 `烧录指定区域`，勾选 `miniboot_flash` 和 `miniboot_emmc`
    
-      ![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-S100-xburn-partition.png)
+      ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-S100-xburn-partition.png)
 
 
    - 点击开始升级，设备上电并等待升级完成
@@ -145,15 +145,15 @@ RDK S100 支持通过 Xburn 烧录指定区域，支持的烧录区域如下
 
 #### 备份区域说明
 
-RDK S100 支持通过 Xburn 备份指定区域，支持的备份区域如下
+RDK S100 支持通过 XBurn 备份指定区域，支持的备份区域如下
 
 |     区域      |     存储介质     | <center> 固件内容 </center>|  <center> 备份镜像路径 </center>  |
 | :-------------: | :--------------: | ----------  | -------------------------|
-| miniboot_flash |  Norflash  | Norflash 完整镜像   | img_packages/disk/miniboot_flash_backup.img |
-| emmc            |  eMMC  |  eMMC 完整镜像  | img_packages/disk/emmc_disk_backup.img  |
+| miniboot_flash |  NOR Flash  | NOR Flash 完整镜像   | img_packages/disk/miniboot_flash_backup.img |
+| eMMC            |  eMMC  |  eMMC 完整镜像  | img_packages/disk/emmc_disk_backup.img  |
 
 
-#### 使用 Xburn 指定区域备份
+#### 使用 XBurn 指定区域备份
 
 以指定烧录 `miniboot_flash` 为例
 

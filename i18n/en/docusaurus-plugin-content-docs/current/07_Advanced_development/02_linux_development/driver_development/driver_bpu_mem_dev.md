@@ -30,7 +30,7 @@ You can use the `cat /sys/firmware/devicetree/base/model` command to determine i
 
 3. Use the following command to convert the dtb file into a readable dts file:
 
-```
+```text
 dtc -I dtb -O dts -o hobot-x3-pi.dts /boot/hobot/hobot-x3-pi.dtb 
 ```
 
@@ -41,7 +41,7 @@ where `/boot/hobot/hobot-x3-pi.dtb` is the path of the DTB file to be edited. Th
 After opening the dts file, locate the ion_cma node, and modify the 0x2a000000 in the alloc-ranges and size attributes to the desired memory size value. Before modifying this value, make sure you have a clear understanding of its meaning, including the allowed range of settings.
 
 
-```
+```dts
 ion_cma {
 	compatible = "shared-dma-pool";
 	alloc-ranges = <0x00 0x4000000 0x00 0x5dc00000>;
@@ -53,7 +53,7 @@ ion_cma {
 
 For example, if you want to set the ion_cma size to 1.5GB, you can change it as follows.
 
-```
+```dts
 ion_cma {
 	compatible = "shared-dma-pool";
 	alloc-ranges = <0x00 0x4000000 0x00 0x5dc00000>;
@@ -65,7 +65,7 @@ ion_cma {
 
 5. Save the changes and convert the DTS file back to DTB format using the following command. Make sure to backup the original file before performing this operation.
 
-```
+```text
 dtc -I dts -O dtb -o /boot/hobot/hobot-x3-pi.dtb hobot-x3-pi.dts
 ```
 

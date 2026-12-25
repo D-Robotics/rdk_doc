@@ -7,7 +7,7 @@ The **hrut_somstatus** command can obtain the temperature of the temperature sen
 
 ## Syntax
 
-```
+```bash
 sudo hrut_somstatus
 ```
 

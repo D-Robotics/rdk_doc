@@ -12,7 +12,7 @@ Please refer to `/app/40pin_samples/simple_pwm.py` for detailed instructions on 
 The pins mentioned below are provided for illustrative purposes only. Port values may differ across platforms; please verify against your actual hardware setup. Alternatively, you can directly use the code under the `/app/40pin_samples/` directory, which has already been verified on the actual board.
 :::
 
-### Test Code
+## Test Code
 
 Open the PWM channel specified by `output_pin` with an initial duty cycle of 25%. Increase the duty cycle by 5% every 0.25 seconds until it reaches 100%, then decrease it by 5% every 0.25 seconds. While the waveform is being output normally, you can measure the output signal using an oscilloscope or a logic analyzer to observe the waveform.
 

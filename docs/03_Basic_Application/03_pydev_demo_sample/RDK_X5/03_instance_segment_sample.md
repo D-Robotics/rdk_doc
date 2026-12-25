@@ -8,7 +8,7 @@ sidebar_position: 3
 语义分割示例是一组位于 `/app/pydev_demo/03_instance_segmentation_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行语义分割任务。这些示例基于不同的神经网络模型实现语义分割功能。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 .
 ├── 01_unetmobilenet
@@ -19,17 +19,17 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 两个示例均实现了语义分割的效果，但二者效果不同，这里给出两个模型的效果展示。
 ### unetmobilenet 效果展示
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
 
 ### yolov11 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -37,7 +37,7 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/03_instance_segmentation_sample/` 位置，可以看到包含了两个示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 .
 ├── 01_unetmobilenet
@@ -55,7 +55,7 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可：
 
-```
+```bash
 cd /app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet
 python unet_mobilenet.py 
 
@@ -65,9 +65,9 @@ python ultralytics_yolo11_seg.py
 
 ### 执行效果
 
-#### UNetMobileNet执行效果
+#### UNetMobileNet 执行效果 {#unetmobilenet执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet# python unet_mobilenet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -89,9 +89,9 @@ unet_mobilenet_1024x2048_nv12:
 [Saved] Result saved to: result.jpg
 ```
 
-#### YOLOv11实例分割执行效果
+#### YOLOv11 实例分割执行效果 {#yolov11实例分割执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/02_ultralytics_yolo11_seg# python ultralytics_yolo11_seg.py
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -130,7 +130,7 @@ yolo11n_seg_bayese_640x640_nv12:
 | `--model-path` | BPU 量化模型路径（`.bin`） | str | `/app/model/basic/mobilenet_unet_1024x2048_nv12.bin` |
 | `--test-img` | 输入测试图像路径 | str | `segmentation.png` |
 | `--img-save-path` | 分割结果图像保存路径 | str | `result.jpg` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--alpha-f` | 分割掩码与原图混合的透明度因子（0.0=仅掩码，1.0=仅原图） | float | `0.75` |
 
@@ -142,7 +142,7 @@ yolo11n_seg_bayese_640x640_nv12:
 | `--test-img` | 输入测试图像路径 | str | `bus.jpg` |
 | `--label-file` | 类别标签路径（每行一个类别） | str | `coco_classes.names` |
 | `--img-save-path` | 分割结果图像保存路径 | str | `result.jpg` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--nms-thres` | 非极大值抑制（NMS）阈值 | float | `0.7` |
 | `--score-thres` | 置信度阈值 | float | `0.25` |
@@ -153,7 +153,7 @@ yolo11n_seg_bayese_640x640_nv12:
 
 本部分介绍语义分割示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。由于两个示例的架构大致相同，这里给出一个软件架构图
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载预编译的模型文件
@@ -165,12 +165,12 @@ yolo11n_seg_bayese_640x640_nv12:
 
 ### API 流程说明
 
-本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。由于两个示例采用的 API 接口有所不同，这里分别给出对应的 API 流程图。其中， `cv2.` 开头的是 OPENCV 的通用接口，`np.` 开头的是 Numpy 的通用接口，其余为地瓜自定义接口。
+本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。由于两个示例采用的 API 接口有所不同，这里分别给出对应的 API 流程图。其中， `cv2.` 开头的是 OPENCV 的通用接口，`np.` 开头的是 Numpy 的通用接口，其余为 D-Robotics 自定义接口。
 
 #### UNetMobileNet API 流程
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
 </center>
 
 <!-- <center>
@@ -213,10 +213,10 @@ yolo11n_seg_bayese_640x640_nv12:
 
    混合原图与分割掩码，输入：原图、原图权重 、分割掩码彩色图、分割掩码权重、亮度偏移量
 
-#### YOLOv11实例分割 API 流程
+#### YOLOv11 实例分割 API 流程 {#yolov11实例分割-api-流程}
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`
@@ -245,7 +245,7 @@ yolo11n_seg_bayese_640x640_nv12:
 
 7. `filter_classification(cls_output, conf_thres)`
 
-   过滤分类结果，输入：分类输出、置信度阈值, 返回：置信度、类别ID、有效索引
+   过滤分类结果，输入：分类输出、置信度阈值, 返回：置信度、类别 ID、有效索引
 
 8. `decode_boxes(box_output, valid_indices, anchor_size, stride, weights)`
 
@@ -273,15 +273,15 @@ yolo11n_seg_bayese_640x640_nv12:
 
 14. `draw_boxes(image, boxes, cls_ids, scores, class_names, rdk_colors)`
 
-    绘制检测框，输入：图像、检测框、类别ID、置信度、类别列表、颜色映射
+    绘制检测框，输入：图像、检测框、类别 ID、置信度、类别列表、颜色映射
 
 15. `draw_masks(image, boxes, masks, cls_ids, rdk_colors, alpha)`
 
-    绘制分割掩码，输入：图像、检测框、掩码、类别ID、颜色映射、透明度
+    绘制分割掩码，输入：图像、检测框、掩码、类别 ID、颜色映射、透明度
 
 16. `draw_contours(image, boxes, masks, cls_ids, rdk_colors, thickness)`
 
-    绘制掩码边缘轮廓，输入：图像、检测框、掩码、类别ID、颜色映射、线宽
+    绘制掩码边缘轮廓，输入：图像、检测框、掩码、类别 ID、颜色映射、线宽
 17. `cv2.imwrite(image_path, image)`
 
     保存结果图像，输入：保存路径、图像

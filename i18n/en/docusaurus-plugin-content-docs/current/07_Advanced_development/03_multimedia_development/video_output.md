@@ -2112,4 +2112,4 @@ The error codes for VOT are as follows.
 | 0xa480 | HB_ERR_VOT_BUF_MANAGER_ILLEGAL_OPERATION | Illegal operation of Buffer manager           |
 
 ## Reference code
-For examples of VO, you can refer to [sample_vot](./multimedia_samples#sample_vot) and [sample_lcd](./multimedia_samples#sample_lcd).
+For examples of VO, you can refer to [sample_vot](./multimedia_samples.md#sample_vot) and [sample_lcd](./multimedia_samples.md#sample_lcd).

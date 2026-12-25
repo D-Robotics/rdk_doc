@@ -192,7 +192,7 @@ webserver has launch
 
 </Tabs>
 
-According to the output logs, the algorithm publishes inference results on the topic `/hobot_centerpoint`, and processes a total of 81 replayed point cloud files. The overall pipeline—including inference, post-processing (which includes rendering and publishing results)—achieves approximately 2.4 FPS.
+According to the output logs, the algorithm publishes inference results on the topic `/hobot_centerpoint`, and processes a total of 81 replayed point cloud files. The overall pipeline—including inference, post-processing (which includes rendering and publishing results)—achieves approximately 2.4 fps.
 
 To view the rendered images and algorithm results, open a web browser on your PC and navigate to `http://IP:8000` (replace `IP` with the actual IP address of your RDK).
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/render_centerpoint_det.jpg)

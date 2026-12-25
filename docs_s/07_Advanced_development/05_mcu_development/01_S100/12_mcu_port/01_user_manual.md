@@ -1,17 +1,17 @@
 ---
 sidebar_position: 1
 ---
-# Port使用指南
+# Port 使用指南 {#port使用指南}
 ## 基本概述
-Port子系统是MCU上对PIN的功能和属性进行配置的子系统。
+Port 子系统是 MCU 上对 PIN 的功能和属性进行配置的子系统。
 
-## Port_Func模块PIN号对应的PIN名称列表{#pin_list}
+## Port_Func 模块 PIN 号对应的 PIN 名称列表{#pin_list}
 下表中各列含义如下：
-    - PIN序号：**Port子模块中使用的PIN序号**；
-    - PIN Name：PIN的命名；
-    - GPIO编号：用于获取GPIO控制器地址偏移及GPIO控制器寄存器偏移的编号；
+    - PIN 序号：**Port 子模块中使用的 PIN 序号**；
+    - PIN Name：PIN 的命名；
+    - GPIO 编号：用于获取 GPIO 控制器地址偏移及 GPIO 控制器寄存器偏移的编号；
 
-| PIN序号 | PIN Name      | GPIO编号       |
+| PIN 序号 | PIN Name      | GPIO 编号       |
 |-------|---------------|--------------|
 | 0     | FUSA_ERR0     | GPIO_MCU[0]  |
 | 1     | FUSA_ERR1     | GPIO_MCU[1]  |
@@ -120,12 +120,12 @@ Port子系统是MCU上对PIN的功能和属性进行配置的子系统。
 | 104   | Reserved      | N/A          |
 | 105   | WAKEUP_IO     | GPIO_AON[12] |
 
-## Port_Func模块
-Port_Func模块是地瓜提供的针对功能模块对该功能模块下属所有PIN进行初始化配置/操作GPIO的模块。
+## Port_Func 模块 {#port_func模块}
+Port_Func 模块是 D-Robotics 提供的针对功能模块对该功能模块下属所有 PIN 进行初始化配置/操作 GPIO 的模块。
 
-### Port_Func模块配置PIN功能使用示例
+### Port_Func 模块配置 PIN 功能使用示例 {#port_func模块配置pin功能使用示例}
 #### 代码示例
-使用示例可以参考`samples/Spi/SPI_sample/Spi_sample.c`，基本使用逻辑为：
+使用示例可以参考 `samples/Spi/SPI_sample/Spi_sample.c`，基本使用逻辑为：
 ``` C
 ...
 #include <Port_Func.h>
@@ -138,8 +138,8 @@ Port_Func模块是地瓜提供的针对功能模块对该功能模块下属所�
 ...
 ```
 
-#### Port_Func模块提供的外设配置
-地瓜提供的默认外设PIN配置被记录在：`McalCdd/Port/inc/Port_Func.h`文件内，通过一个由enum类型定义记录：
+#### Port_Func 模块提供的外设配置 {#port_func模块提供的外设配置}
+D-Robotics 提供的默认外设 PIN 配置被记录在：`McalCdd/Port/inc/Port_Func.h` 文件内，通过一个由 enum 类型定义记录：
 ```C
 ...
 
@@ -190,11 +190,11 @@ typedef enum PinFunctions {
 ...
 
 ```
-### Port_Func操作GPIO使用示例
-Port_Func提供的GPIO接口，使用的PinIdx为[Port_Func模块PIN号对应的PIN名称列表](#pin_list)
+### Port_Func 操作 GPIO 使用示例 {#port_func操作gpio使用示例}
+Port_Func 提供的 GPIO 接口，使用的 PinIdx 为 [Port_Func 模块 PIN 号对应的 PIN 名称列表](#pin_list)
 
 #### 代码示例
-使用示例可以参考`samples/Gpio/src/Gpio_sample.c`，基本使用逻辑为：
+使用示例可以参考 `samples/Gpio/src/Gpio_sample.c`，基本使用逻辑为：
 ```C
     /* 配置"PinIdx" PIN为GPIO功能 */
     RetVal = Port_SetGpioByIndex(PinIdx);
@@ -214,8 +214,8 @@ Port_Func提供的GPIO接口，使用的PinIdx为[Port_Func模块PIN号对应的
 
 :::info 注意
 
-    - "Port_GpioGetValue"函数返回的值，在外部PIN脚悬空时，会受到PinCtrl的配置影响，从而读出来的值可能有变化；
-    - Port_Func模块提供的GPIO接口，会对具体操作的GPIO进行检查，部分PIN不允许操作，具体请参考`McalCdd/Port/src/Port_Func.c`文件内的`Gpio_Blacklist`数组：
+    - "Port_GpioGetValue"函数返回的值，在外部 PIN 脚悬空时，会受到 PinCtrl 的配置影响，从而读出来的值可能有变化；
+    - Port_Func 模块提供的 GPIO 接口，会对具体操作的 GPIO 进行检查，部分 PIN 不允许操作，具体请参考 `McalCdd/Port/src/Port_Func.c` 文件内的 `Gpio_Blacklist` 数组：
         ```C
         const uint8_t Gpio_Blacklist[] = {
             0,  /* S100 Power related pins */

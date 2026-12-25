@@ -22,7 +22,7 @@ Execute the program with the following commands:
 
 ## Expected Result
 After running the program, the display will show the live camera feed in real time, as shown below:
-![mipi_camera_streamer_2025-06-25_12-12-31](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/hardware_and_system/mipi_camera_streamer_2025-06-25_12-12-31.png)
+![mipi_camera_streamer_2025-06-25_12-12-31](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/hardware_and_system/mipi_camera_streamer_2025-06-25_12-12-31.png)
 
 <!--
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=19

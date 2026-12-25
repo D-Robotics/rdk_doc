@@ -54,7 +54,7 @@ The current system version enables the SSH login service by default. Users can u
 
 Use the `systemctl` command to check the current status of the SSH service:
 
-```
+```bash
 sudo systemctl status ssh
 ```
 
@@ -92,7 +92,7 @@ sudo vim /lib/systemd/system/serial-getty@.service
 
 2. Modify the line containing `ExecStart=-/sbin/agetty` as follows:
 
-```
+```text
 ExecStart=-/sbin/agetty -a root --keep-baud 921600,115200,38400,9600 %I $TERM
 ```
 
@@ -157,7 +157,7 @@ Official NoMachine download page: [NoMachine Download](https://downloads.nomachi
 
 On the official website, locate and download the `ARM64` version suitable for `RDK S100`, then click `Download`.
 
-![image_s100_nomachine_dl](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image_s100_nomachine_dl.PNG)
+![image_s100_nomachine_dl](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/configuration_wizard/image_s100_nomachine_dl.PNG)
 
 **Installation**
 

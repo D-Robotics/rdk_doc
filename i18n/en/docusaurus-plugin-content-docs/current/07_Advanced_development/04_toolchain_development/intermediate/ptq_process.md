@@ -4,7 +4,7 @@ sidebar_position: 2
 
 # Principles and Steps of PTQ
 
-### Introduction {#PTQ_introduction}
+## Introduction {#PTQ_introduction}
 
 Model conversion refers to the process of converting the original floating-point model to the Heterogeneous Line model. The original floating-point model (also referred to as the floating-point model in some places in this article) refers to the model you trained using DL frameworks such as TensorFlow/PyTorch, with a computational precision of float32. The Heterogeneous Line model is a model format that is suitable for running on the Heterogeneous Line processor.
 This chapter will repeatedly use these two model terms. To avoid misunderstandings, please understand this concept before reading further.
@@ -26,7 +26,7 @@ The complete development process of the model with the Heterogeneous Line algori
 
 
 
-### Model Preparation {#model_preparation}
+## Model Preparation {#model_preparation}
 
 
 The floating-point model obtained from publicly available DL frameworks is the input for the Heterogeneous Line model conversion tool. Currently, the conversion tool supports the following DL frameworks:
@@ -64,7 +64,7 @@ For the conversion from different frameworks to ONNX, there are currently corres
 
 :::caution Caution
 
-  - Operators used in floating-point models need to comply with the operator constraint conditions of the D-Robotics algorithm toolchain. Please refer to the [**Supported Operator List**](./supported_op_list) section for details.
+  - Operators used in floating-point models need to comply with the operator constraint conditions of the D-Robotics algorithm toolchain. Please refer to the [**Supported Operator List**](./supported_op_list.md) section for details.
 
   - Currently, the conversion tool only supports the conversion of models with output count less than or equal to 32.
 
@@ -75,7 +75,7 @@ For the conversion from different frameworks to ONNX, there are currently corres
   - Do not include ``post-processing operators`` in floating-point models, such as NMS operators.
 :::
 
-### Model Validation {#model_check}
+## Model Validation {#model_check}
 
 Before formally converting the model, please use the ``hb_mapper checker`` tool to validate the model and ensure that it complies with the constraints supported by the D-Robotics processor.
 
@@ -84,11 +84,11 @@ Before formally converting the model, please use the ``hb_mapper checker`` tool 
   It is recommended to refer to the script methods ``01_check_X3.sh`` or ``01_check_Ultra.sh`` in the model conversion ``horizon_model_convert_sample`` example package of D-Robotics for examples of caffe, onnx, and other models.
 :::
 
-#### Validate the model using the ``hb_mapper checker`` tool
-```
+### Validate the model using the ``hb_mapper checker`` tool
+```text
 The usage of the hb_mapper checker tool is as follows:
 ```
-```
+```text
   hb_mapper checker --model-type $`{`model_type`}` \
                     --march $`{`march`}` \
                     --proto $`{`proto`}` \
@@ -130,13 +130,13 @@ hb_mapper checker parameters explanation:
 
 
 
-#### Handling Exceptions in Checking
+### Handling Exceptions in Checking
 
 If the model checking step terminates abnormally or error messages are displayed, it means that the model verification fails. Please refer to the error information printed on the terminal or the ``hb_mapper_checker.log`` log file generated in the current path for error information and modification suggestions.
 
 For example: The following configuration contains an unrecognized operator type ``Accuracy``:
 
-```
+```text
   layer `{`
     name: "data"
     type: "Input"
@@ -182,11 +182,11 @@ After using ``hb_mapper checker`` to check this model, you will get the followin
 :::
 
 
-#### Interpretation of the check results{#check_result}
+### Interpretation of the check results{#check_result}
 
 If there is no ERROR, then the check is successful. The ``hb_mapper checker`` tool will directly output the following information:
 
-```
+```text
   ==============================================
   Node         ON   Subgraph  Type
   ----------
@@ -201,7 +201,7 @@ conv3_1/sep BPU id(0) HzSQuantizedConv
 
 The result of each line represents the checking status of a model node, with four columns: Node, ON, Subgraph, and Type. They represent the node name, the hardware on which the node is executed, the subgraph to which the node belongs, and the D-Robotics operator name to which the node is mapped. If the model contains CPU operators in the network structure, the hb_mapper checker tool will split the part before and after the CPU operator into two subgraphs.
 
-#### Optimization Guide for Checking Results
+### Optimization Guide for Checking Results
 
 Ideally, all operators in the model's network structure should run on the BPU, which means there is only one subgraph. If there are CPU operators causing multiple subgraphs to be split, the "hb_mapper checker" tool will provide the specific reasons for the appearance of the CPU operators. Below are examples of model verification on RDK X3 and RDK Ultra.
 
@@ -212,7 +212,7 @@ Ideally, all operators in the model's network structure should run on the BPU, w
 Therefore, the final checking result of the model will also show segmentation, as follows:
 
 
-```
+```text
 2022-05-25 15:16:14,667 INFO The converted model node information:
 ====================================================================================
 Node                                  ON   Subgraph  Type
@@ -243,7 +243,7 @@ fc_output/op                          CPU  --        Mul
 
 Therefore, the final checking result of the model will also show segmentation, as follows:
 
-```
+```text
   ====================================================================================
   Node                                    ON   Subgraph  Type
   -------------------------------------------------------------------------------------
@@ -291,7 +291,7 @@ According to the hints provided by hb_mapper checker, generally, the operators r
 
 However, multiple subgraphs will not affect the overall conversion process but will affect the performance of the model to a large extent. It is recommended to adjust the model operators to run on BPU as much as possible. You can refer to the BPU operator support list in the D-Robotics Processor Operator Support List to replace the CPU operators with BPU operators with the same functions or move the CPU operators in the model to the pre- and post-processing of the model for CPU calculations.
 
-### Model conversion
+## Model conversion
 
 The model conversion phase will convert the floating-point model to a D-Robotics heterogeneous model, and after this phase, you will have a model that can run on the D-Robotics processor.
 
@@ -301,7 +301,7 @@ The model conversion is completed using the `hb_mapper makertbin` tool, during w
 
 In order to facilitate your comprehensive understanding of model conversion, this section will introduce calibration data preparation, conversion tool usage, conversion internal process interpretation, conversion result interpretation, and conversion output interpretation in order.
 
-#### Preparing Calibration Data
+### Preparing Calibration Data
 
 During the model conversion, the calibration stage will require about 100 calibration input samples, and each sample is an independent data file. To ensure the accuracy of the converted model, we hope that these calibration samples come from the training set or validation set you used to train the model, and not use very rare abnormal samples, such as solid color images, images without any detection or classification objects, etc.
 
@@ -388,7 +388,7 @@ For example: If the shape of the input node of the original float model is ?x3x2
 :::
 
 
-#### Convert the Model Using the hb_mapper makertbin Tool{#makertbin}
+### Convert the Model Using the hb_mapper makertbin Tool{#makertbin}
 
 hb_mapper makertbin provides two modes, with and without the ``fast-perf`` mode enabled.When the "fast-perf" mode is enabled, it will generate a bin model that can run at the highest performance on the board during the conversion process. The tool mainly performs the following operations:
 
@@ -455,14 +455,14 @@ Microarchitecture of BPU. Set it to "bernoulli2" if using "RDK X3", and set it t
 
 :::
 
-#### Explanation of Parameters in Model Conversion YAML Configuration {#yaml_config}
+### Explanation of Parameters in Model Conversion YAML Configuration {#yaml_config}
 
 :::info Note
 Either a Caffe model or an ONNX model can be used, that is, either `caffe_model` + `prototxt` or `onnx_model` can be chosen.
 In other words, either a Caffe model or an ONNX model can be used.
 :::
 
-```
+```bash
   # Model parameter group
   model_parameters:
     # Original Caffe floating-point model description file
@@ -624,9 +624,9 @@ The following is a description of the specific parameter information. There will
 | `output_nodes` | **Purpose:** Specifies the model's output nodes.<br/>**Description:** Generally, the conversion tool automatically identifies the model's output nodes. This parameter is used to support specifying some intermediate layers as outputs. Provide specific node names, following the same format as the `param_value` description. Note that setting this parameter prevents the tool from automatically detecting outputs; the nodes you specify become the entire output. | N/A        | Optional          |
 | `remove_node_type` | **Purpose:** Sets the type of nodes to remove.<br/>**Description:** Hidden parameter, not setting or leaving blank won't affect the model conversion process. This parameter is used to support specifying node types to delete. Removed nodes must appear at the beginning or end of the model, connected to inputs or outputs. Caution: Nodes will be deleted in order, dynamically updating the model structure. The tool checks if a node is at an input or output before deletion. Order matters. | "Quantize", "Transpose", "Dequantize", "Cast", "Reshape". Separate by ";". | Optional          |
 | `remove_node_name` | **Purpose:** Sets the name of nodes to remove.<br/>**Description:** Hidden parameter, not setting or leaving blank won't affect the model conversion process. This parameter is used to support specifying node names to delete. Removed nodes must appear at the beginning or end of the model, connected to inputs or outputs. Caution: Nodes will be deleted in order, dynamically updating the model structure. The tool checks if a node is at an input or output before deletion. Order matters. | N/A        | Optional          |
-| `set_node_data_type` | **Purpose:** Configures the output data type of a specific op as int16, only supported for **RDK Ultra configuration!**<br/>**Description:** In the model conversion process, most ops default to int8 for input and output data types. This parameter allows you to specify the output data type of a specific op as int16 under certain constraints. See the [int16 configuration details](#int16_config) for more information.<br/>**Note:** This functionality has been merged into the `node_info` parameter, which will be deprecated in future versions. | Supported operators listed in the [model operator support list](./supported_op_list) for RDK Ultra. | Optional          |
+| `set_node_data_type` | **Purpose:** Configures the output data type of a specific op as int16, only supported for **RDK Ultra configuration!**<br/>**Description:** In the model conversion process, most ops default to int8 for input and output data types. This parameter allows you to specify the output data type of a specific op as int16 under certain constraints. See the [int16 configuration details](#int16_config) for more information.<br/>**Note:** This functionality has been merged into the `node_info` parameter, which will be deprecated in future versions. | Supported operators listed in the [model operator support list](./supported_op_list.md) for RDK Ultra. | Optional          |
 | `debug_mode` | **Purpose:** Saves calibration data for precision debugging analysis.<br/>**Description:** This parameter saves calibration data for precision debugging analysis in .npy format. This data can be directly loaded into the model for inference. If not set, you can save the data yourself and use the precision debugging tool for analysis. | `"dump_calibration_data"` | Optional          |
-| `node_info` | **Purpose:** Supports configuring the input and output data types of specific ops as int16, and forces certain ops to run on CPU or BPU. Only supported for **RDK Ultra configuration!**<br/>**Description:** To reduce YAML parameters, we've combined the capabilities of `set_node_data_type`, `run_on_cpu`, and `run_on_bpu` into this parameter and expanded it to support configuring the input data type of specific ops as int16.<br/>**Usage of `node_info`:**<br/>- Run an op on BPU/CPU (example with BPU):<br/>node_info: `{`<br/>"node_name": `{`<br/>"ON": "BPU",<br/>`}`<br/>`}`<br/>- Run an op on BPU and configure its input and output data types:<br/>node_info: `{`<br/>"node_name": `{`<br/>"ON": "BPU",<br/>"InputType": "int16",<br/>"OutputType": "int16"<br/>`}`<br/>`}`<br/>- Run on multiple operators:<br/> node_info:<br/>`{"/model.0/conv/Conv": {"ON": "BPU","InputType": "int16","OutputType": "int16"},`<br/>`"/model.0/act/Mul": {"ON": "BPU","InputType": "int16","OutputType": "int16"},`<br/>`"/model.2/Concat": {"ON": "BPU","InputType": "int16","OutputType": "int16"}}`<br/>* `InputType`: 'int16' applies to all inputs. For specifying a particular input's data type, append a number, e.g., `'InputType0': 'int16'` for the first input, `'InputType1': 'int16'` for the second input.<br/>* `OutputType` doesn't support specifying a particular output, applying to all outputs. It doesn't support individual types like `OutputType0` or `OutputType1`.<br/>**Value Range:** Refer to the [model operator support list](./supported_op_list) for RDK Ultra for supported int16 ops and those that can run on CPU or BPU.<br/>**Default Configuration:** None | Optional          |
+| `node_info` | **Purpose:** Supports configuring the input and output data types of specific ops as int16, and forces certain ops to run on CPU or BPU. Only supported for **RDK Ultra configuration!**<br/>**Description:** To reduce YAML parameters, we've combined the capabilities of `set_node_data_type`, `run_on_cpu`, and `run_on_bpu` into this parameter and expanded it to support configuring the input data type of specific ops as int16.<br/>**Usage of `node_info`:**<br/>- Run an op on BPU/CPU (example with BPU):<br/>node_info: `{`<br/>"node_name": `{`<br/>"ON": "BPU",<br/>`}`<br/>`}`<br/>- Run an op on BPU and configure its input and output data types:<br/>node_info: `{`<br/>"node_name": `{`<br/>"ON": "BPU",<br/>"InputType": "int16",<br/>"OutputType": "int16"<br/>`}`<br/>`}`<br/>- Run on multiple operators:<br/> node_info:<br/>`{"/model.0/conv/Conv": {"ON": "BPU","InputType": "int16","OutputType": "int16"},`<br/>`"/model.0/act/Mul": {"ON": "BPU","InputType": "int16","OutputType": "int16"},`<br/>`"/model.2/Concat": {"ON": "BPU","InputType": "int16","OutputType": "int16"}}`<br/>* `InputType`: 'int16' applies to all inputs. For specifying a particular input's data type, append a number, e.g., `'InputType0': 'int16'` for the first input, `'InputType1': 'int16'` for the second input.<br/>* `OutputType` doesn't support specifying a particular output, applying to all outputs. It doesn't support individual types like `OutputType0` or `OutputType1`.<br/>**Value Range:** Refer to the [model operator support list](./supported_op_list.md) for RDK Ultra for supported int16 ops and those that can run on CPU or BPU.<br/>**Default Configuration:** None | Optional          |
 
 
 
@@ -668,7 +668,7 @@ The following is a description of the specific parameter information. There will
 |--------------|-------------|-------------|------------------|
 | `compile_mode` | **Purpose**: Select the compilation strategy.<br/>**Description**: Choose between `latency` for inference time optimization or `bandwidth` for DDR access bandwidth optimization. For models without significant bandwidth exceedance, use the `latency` strategy is recommended.| **Value Range**: `latency`, `bandwidth`.<br/> **Default**: `latency`. | Required |
 | `debug` | **Purpose**: Enable debug information in the compilation process.<br/>**Description**: Enabling this parameter saves performance analysis results in the model, allowing you to view layer-wise BPU operator performance (including compute, compute time, and data movement time) in the generated static performance assessment files. It is recommended to keep it disabled by default.| **Value Range**: `True`, `False`.<br/> **Default**: `False`. | Optional |
-| `core_num` | **Purpose**: Number of cores for model execution.<br/>**Description**: D-Robotics Platform supports using multiple AI accelerator cores simultaneously for inference tasks. Multiple cores are beneficial for larger input sizes, with double-core speed typically around 1.5 times that of single-core. If your model has large inputs and追求极致速度, set `core_num=2`. **Note**: This option is not supported for RDK Ultra, please do not configure.| **Value Range**: `1`, `2`.<br/> **Default**: `1`. | Optional |
+| `core_num` | **Purpose**: Number of cores for model execution.<br/>**Description**: D-Robotics Platform supports using multiple AI accelerator cores simultaneously for inference tasks. Multiple cores are beneficial for larger input sizes, with double-core speed typically around 1.5 times that of single-core. If your model has large inputs and 追求极致速度, set `core_num=2`. **Note**: This option is not supported for RDK Ultra, please do not configure.| **Value Range**: `1`, `2`.<br/> **Default**: `1`. | Optional |
 | `optimize_level` | **Purpose**: Model compilation optimization level.<br/>**Description**: The optimization levels range from `O0` (no optimization, fastest compile) to `O3` (higher optimization, slower compile). Normal performance models should use `O3` for optimal performance. Lower levels can be used for faster development or debugging processes.| **Value Range**: `O0`, `O1`, `O2`, `O3`.<br/> **Default**: None. | Required |
 | `input_source` | **Purpose**: Set the source of input data for the on-board bin model.<br/>**Description**: This parameter is for engineering environment compatibility. Configure after model validation. Options include `ddr` (memory), `pyramid`, and `resizer`. Note: If set to `resizer`, the model's h*w should be less than 18432. In an engineering environment, adapting `pyramid` and `resizer` sources requires specific configuration, e.g., if the model input name is `data` and the source is memory (ddr), set as ``{`"data": "ddr"`}``.| **Value Range**: `ddr`, `pyramid`, `resizer`<br/> **Default**: None (auto-selected based on `input_type_rt`). | Optional |
 | `max_time_per_fc` | **Purpose**: Maximum continuous execution time per function call (in us).<br/>**Description**: In the compiled data instruction model, each inference on BPU is represented by one or more function calls (BPU execution granularity). A value of 0 means no limit. This parameter limits the max execution time per function call, allowing the model to be interrupted if necessary. See the section on Model Priority Control for details. - This parameter is for implementing model preemption; ignore if not needed.<br/> - Model preemption is only supported on development boards, not PC simulators.| **Value Range**: `0` or `1000-4294967295`.<br/> **Default**: `0`. | Optional |
@@ -682,7 +682,7 @@ The following is a description of the specific parameter information. There will
 | `op_register_files` | **Purpose**: Names of Python files implementing the custom operator(s).<br/>**Description**: Multiple files can be separated by `;`.| **Range**: None.<br/> **Default**: None.| Optional |
 | `custom_op_dir` | **Purpose**: Path to the directory containing the Python files for the custom operator(s).<br/>**Description**: Please use relative path when setting the path.| **Range**: None.<br/> **Default**: None.| Optional |
 
-##### RDK Ultra int16 Configuration Instructions\{#int16_config\}
+#### RDK Ultra int16 Configuration Instructions\{#int16_config\}
 
 In the process of model conversion, most operators in the model will be quantized to int8 for computation. By configuring the "node_info" parameter, you can specify in detail that the input/output data type of a specific op is int16 for computation (the specific supported operator range can be referred to the RDK Ultra operator support list in the "Supported Operator List" chapter).
 The basic principle is as follows:
@@ -690,7 +690,7 @@ The basic principle is as follows:
 After you configure the input/output data type of a certain op as int16, the model conversion will automatically update and check the int16 configuration of the op's input/output context. For example, when configuring the input/output data type of op_1 as int16, it actually implicitly specifies that the previous/next op of op_1 needs to support int16 computation.
 For unsupported scenarios, the model conversion tool will print a log to indicate that the int16 configuration combination is temporarily unsupported and will fallback to int8 computation.
 
-##### Pre-processing HzPreprocess Operator Instructions \{#pre_process\}
+#### Pre-processing HzPreprocess Operator Instructions \{#pre_process\}
 
 The pre-processing HzPreprocess operator is a pre-processing operator node inserted after the model input node during the model conversion process of D-Robotics Model Conversion Tool. It is used to normalize the input data of the model. This section mainly introduces the parameters "norm_type", "mean_value", "scale_value", and the explanation of the HzPreprocess operator node generated by the model pre-processing.
 
@@ -788,7 +788,7 @@ The calculation formula in the HzPreprocess node is: `((input (range [-128,127])
 :::
 
 
-#### Conversion Internal Process Interpretation
+### Conversion Internal Process Interpretation
 
 During the model conversion stage, the floating-point model is transformed into the D-Robotics mixed heterogeneous model. In order to efficiently run this heterogeneous model on embedded devices, the model conversion focuses on solving two key issues: **input data processing** and **model optimization compilation**. This section will discuss these two key issues in detail.
 
@@ -897,7 +897,7 @@ That is, the input layout of input_layout_train, origin.onnx, and calibrated_mod
 
 **Model Compilation Phase** uses the D-Robotics model compiler to convert the quantized model into the computation instructions and data supported by the D-Robotics platform. The output of this phase is a \*.bin model, which is the model that can be run on the D-Robotics embedded platform, and it is the final output of the model conversion.
 
-#### Interpretation of Conversion Results
+### Interpretation of Conversion Results
 This section will introduce the interpretation of the successful conversion status and the analysis methods for unsuccessful conversions. To confirm the successful model conversion, you need to confirm from three aspects: the "makertbin" status information, similarity information, and the "working_dir" output.
 Regarding the "makertbin" status information, the console will output a clear prompt message at the end of the information when the conversion is successful, as follows:
 
@@ -952,7 +952,7 @@ Missing keys: 'caffe_model', 'prototxt'
 If the log information output to the console cannot help you find the problem, please refer to the section [Model Quantization Errors and Solutions](../../../08_FAQ/05_toolchain.md#model_convert_errors_and_solutions) for troubleshooting. If the above steps still cannot solve the problem, please contact the D-Robotics technical support team or submit your issue in the [official D-Robotics developer community](https://developer.d-robotics.cc/), and we will provide support within 24 hours.
 
 
-#### Conversion Output Interpretation{#conversion_output}
+### Conversion Output Interpretation{#conversion_output}
 
 As mentioned earlier, the successful conversion of the model produces four parts, each of which will be introduced in this section:
 
@@ -991,10 +991,10 @@ In general, the model that can be run on the D-Robotics processor can be obtaine
 The model conversion process generates the onnx model, which is an intermediate product for users to verify the model's accuracy. Therefore, it does not guarantee its compatibility between versions. If you use the evaluation script in the example to evaluate the onnx model on a single image or on a test set, please use the onnx model generated by the current version of the tool for operation.
 :::
 
-### Model Performance Analysis{#performance_evaluation}
+## Model Performance Analysis{#performance_evaluation}
 This section introduces how to use the tools provided by D-Robotics to evaluate the model's performance. By using these tools, you can obtain performance results that are consistent with actual on-board execution. If you find that the evaluation results do not meet your expectations, it is recommended that you try to solve the performance issues based on the optimization suggestions provided by D-Robotics, rather than extending the model's performance issues to the application development stage.
 
-#### Performance Evaluation on Development Machine{#hb_perf}
+### Performance Evaluation on Development Machine{#hb_perf}
 
 Use the "hb_perf" tool to evaluate the model's performance. The usage is as follows:
 
@@ -1061,7 +1061,7 @@ Please translate the following content into English, maintaining the original fo
 The results obtained from the "hb_perf" tool can help you understand the subgraph structure of the bin model and the static analysis metrics of the BPU calculation part in the model. It is important to note that the analysis results do not include the performance evaluation of the CPU part. If you need to evaluate the performance of CPU calculation, please test the model performance on the development board.
 :::
 
-#### Performance Testing on Development Board
+### Performance Testing on Development Board
 
 To quickly evaluate the performance of the model on the development board, please use the "hrt_model_exec perf" tool. This tool allows you to evaluate the inference performance of the model and obtain model information directly on the development board.
 
@@ -1249,7 +1249,7 @@ If the model's time consumption is severe, you can also optimize the performance
 
 :::
 
-#### Model Performance Optimization
+### Model Performance Optimization
 
 Based on the performance analysis results above, you may find that the model performance is not as expected. This section introduces D-Robotics's suggestions and measures to improve model performance, including checking YAML configuration parameters, handling CPU operators, high-performance model design suggestions, and using Horizon-friendly structures and models.
 
@@ -1257,7 +1257,7 @@ Based on the performance analysis results above, you may find that the model per
  Some of the modification suggestions in this section may affect the parameter space of the original floating-point model. Therefore, you need to retrain the model. To avoid repeatedly adjusting and training the model during performance tuning, it is recommended that you use random parameters to export the model for performance verification until you obtain satisfactory model performance.
 :::
 
-##### Check YAML parameters that affect model performance
+#### Check YAML parameters that affect model performance
 
 In the YAML configuration file for model conversion, some parameters actually affect the final performance of the model. Please check if they have been correctly configured according to the model expectations. For the specific meanings and functions of each parameter, please refer to the "Compiler Parameters" section.
 
@@ -1268,7 +1268,7 @@ In the YAML configuration file for model conversion, some parameters actually af
 - ``debug``: Setting this parameter to ``True`` will enable the debug mode of the compiler, which can output related information for performance simulation, such as frame rate and DDR bandwidth usage. It is generally used during performance evaluation. When delivering for commercialization, you can turn off this parameter to reduce the model size and improve model execution efficiency.
 - ``max_time_per_fc``: This parameter is used to control the execution duration of the function call of compiled model data instructions, thereby implementing model priority preemption. Modifying this parameter to change the execution duration of the preempted model's function call will affect the performance of the model after deployment.
 
-##### Handling CPU operators
+#### Handling CPU operators
 
 According to the evaluation of the ``hrt_model_exec perf`` tool, if it can be confirmed that the performance bottleneck of the model is caused by CPU operators, in this case, it is recommended that you refer to the contents of the "Supported Operator List" section to check if the current CPU operator running on the CPU has the BPU support capability.
 
@@ -1313,7 +1313,7 @@ If the operator does not have the BPU support capability, you need to perform co
     ```
 
 
-##### Suggestions for High-Performance Model Design
+#### Suggestions for High-Performance Model Design
 
 Based on performance evaluation results, the percentage of time consumed on the CPU may be small, indicating that the bottleneck is the long BPU inference time. In such cases, all BPU computing resources are already being used, so the next step is to improve resource utilization to optimize performance. Each processor has its own hardware characteristics, and how well the computation parameters of the algorithm model match the respective hardware characteristics directly affects the computational resource utilization. The higher the fit, the higher the utilization rate, and vice versa. 
 
@@ -1334,13 +1334,13 @@ This section focuses on the hardware characteristics of D-Robotics Processors. D
 
   We are continually exploring more model structures and business models, and we will provide more diverse models for your reference. These outputs will be periodically updated to https://github.com/D-Robotics/rdk_model_zoo . If you still cannot find a suitable model, please feel free to reach out to us on the [D-Robotics Official Technical Community](https://developer.d-robotics.cc). We will provide more targeted guidance and suggestions based on your specific problems. 
 
-### Model Accuracy Analysis {#accuracy_evaluation}
+## Model Accuracy Analysis {#accuracy_evaluation}
 
 PTQ post-quantization method based on tens or hundreds of calibration data unavoidably incurs certain precision loss. D-Robotics's PTQ conversion tool has been extensively verified through practical use, and in most cases, the precision loss of the model can be kept within 1%.
 
 This section first introduces how to correctly analyze the model precision. If the evaluation shows that the precision is lower than expected, you can refer to the content in the **Precision Optimization** section for model precision optimization.
 
-#### Precision Analysis
+### Precision Analysis
 
 As mentioned earlier, the output of a successfully converted model includes the following four parts:
 
@@ -1359,7 +1359,7 @@ We recommend using the D-Robotics development library to load the ONNX model for
   2. It is recommended to refer to the precision validation method of the sample models in the "horizon_model_convert_sample" package for D-Robotics model conversion, such as caffe, onnx, etc.: "04_inference.sh" and "postprocess.py".
 :::
 
-```
+```python
 # Load D-Robotics dependency libraries
 from horizon_tc_ui import HB_ONNXRuntime
 
@@ -1422,7 +1422,7 @@ When using D-Robotics as the conversion tool for this original floating-point mo
 According to the rules mentioned in the [**Conversion Interpretation**](#conversion_interpretation) section, the input accepted by \*\*\*_quantized_model.onnx should be bgr_128 with NHWC arrangement.
 Based on the previous example code, the data processing in the `your_custom_data_prepare` part would be as follows:
 
-```
+```python
 # This example uses skimage, it may be different if you use OpenCV
 # It is worth noting that the transformers do not include the subtraction of mean and multiplication by scale
 # The mean and scale operations have been integrated into the model, refer to the configuration of norm_type/mean_value/scale_value mentioned earlier
@@ -1449,7 +1449,7 @@ return image
 
 
 
-#### Precision Optimization
+### Precision Optimization
 
 Based on the previous precision analysis, if you determine that the model's quantization accuracy does not meet expectations, the following two main scenarios can be addressed:
 
@@ -1502,7 +1502,7 @@ This part applies mainly to users who prepare calibration data and evaluation co
 
 
 
-##### Minor Accuracy Improvement
+#### Minor Accuracy Improvement
 
 In general, to reduce the difficulty of accuracy tuning, it is recommended that you set the ``calibration_type`` to ``default``. Default is an automatic search function that selects the optimal calibration method based on the cosine similarity of the output nodes of the first calibration data, selecting from methods such as max, max-Percentile 0.99995, and KL. The selected calibration method can be found in the conversion log with a hint like "Select kl method." If the accuracy results of the automatic search still do not meet expectations, the following suggestions can be tried for tuning:
 
@@ -1528,7 +1528,7 @@ In general, to reduce the difficulty of accuracy tuning, it is recommended that 
 
 - If there is an error during model compilation after specifying run_on_cpu, please contact the D-Robotics technical support team.
 
-##### Accuracy Debugging ToolsAfter trying the above two methods for accuracy fine-tuning, if your accuracy still does not meet expectations, we provide an accuracy debug tool to help you locate the problem.
+#### Accuracy Debugging ToolsAfter trying the above two methods for accuracy fine-tuning, if your accuracy still does not meet expectations, we provide an accuracy debug tool to help you locate the problem.
 
 This tool can assist you in analyzing the quantization error of the calibration model at the node level and quickly identify nodes with accuracy issues.
 
@@ -1559,7 +1559,7 @@ The accuracy debug tool provides various analysis functions for your use, such a
 
 - Obtaining box plots of data distribution between input data channels of specified nodes, etc.
 
-###### Instructions for Use
+##### Instructions for Use
 
 Using the accuracy debug tool mainly involves the following steps:
 
@@ -1702,7 +1702,7 @@ The precision debugging tool can also be checked by the command ``hmct-debugger 
 The detailed parameters and usage of each sub-command are described in the "Function Description" section.
 :::
 
-###### Function Description
+##### Function Description
 
 - **get_sensitivity_of_nodes**
 
@@ -1785,7 +1785,7 @@ When verbose=True, the print result is as follows:
 ```
 
 Return:
-```
+```text
 {'Conv_3': `{`'cosine-similarity': '0.999009567957658', 'mse': '0.027825591154396534'`}`, 
   'MaxPool_2': `{`'cosine-similarity': '0.9993462241612948', 'mse': '0.017706592209064044'`}`, 
   'Conv_6': `{`'cosine-similarity': '0.9998359175828787', 'mse': '0.004541242333988731'`}`, 
@@ -2283,7 +2283,7 @@ Based on previous optimization experience, this strategy covers most scenarios. 
 
 
 
-### Other Tool Usage Instructions
+## Other Tool Usage Instructions
 
 This section primarily introduces the usage of debugging tools other than model conversion tools. These tools assist developers in model modification, analysis, and data preprocessing tasks. The list of tools is as follows:
 
@@ -2294,13 +2294,13 @@ This section primarily introduces the usage of debugging tools other than model 
 - hb_model_verifier
 - hb_eval_preprocess
 
-#### **hb_perf** Tool
+### **hb_perf** Tool
 
 **hb_perf** is a tool for analyzing the performance of D-Robotics's quantized mixed models.
 
 - Usage
 
-```
+```text
 hb_perf [OPTIONS] BIN_FILE
 ```
 - Command Line Arguments
@@ -2333,7 +2333,7 @@ The model information will be saved in the `hb_perf_result` folder in the curren
 
 If the model was not compiled in debug mode (`compiler_parameters.debug:True`) during the build process, `hb_perf` may produce the following warning:
 
-```
+```text
 2021-01-12 10:41:40,000 WARNING bpu model don't have per-layer perf info.
 2021-01-12 10:41:40,000 WARNING if you need per-layer perf info, please enable [compiler_parameters.debug:True] when using makertbin.
 ```
@@ -2342,13 +2342,13 @@ This warning indicates that per-layer performance information is not included in
 
 
 
-#### "hb_pack" Tool
+### "hb_pack" Tool
 
 "hb_pack" is a tool used to package multiple mixed model (*.bin) files into one model file.
 
 - Usage
 
-```
+```text
 hb_pack [OPTIONS] BIN_FILE1 BIN_FILE2 BIN_FILE3 -o comb.bin
 ```
 
@@ -2378,7 +2378,7 @@ ERROR exception in command: pack
 ERROR model: xxx.bin is a packed model, it can not be packed again!
 ```
 
-#### "hb_model_info" Tool
+### "hb_model_info" Tool
 
 "hb_model_info" is a tool used to parse the dependency and parameter information of the mixed model (*.bin) during compilation.
 
@@ -2465,7 +2465,7 @@ deleted nodes: spconvretinanethead0_conv105_fwd_chw_HzDequantize
 deleted nodes: spconvretinanethead0_conv109_fwd_chw_HzDequantize
 ```
 
-#### ``hb_model_modifier`` Tool
+### ``hb_model_modifier`` Tool
 
 The ``hb_model_modifier`` tool is used to delete the Transpose, Quantize nodes on the input side and the Transpose, Dequantize, Cast, Reshape, Softmax nodes on the output side in the ``*.bin`` model. 
 The information of the deleted nodes is stored in the BIN model, and can be viewed using ``hb_model_info``.
@@ -2595,7 +2595,7 @@ hb_model_info version 1.7.0
 deleted nodes: data_res2a_branch1_HzQuantize_TransposeInput0
 ```
 
-#### `hb_model_verifier` Tool
+### `hb_model_verifier` Tool
 
 The `hb_model_verifier` tool is used to verify the results of the specified quantized model and the runtime model. 
 This tool performs inference on the specified images using the quantized model, as well as the runtime model on the board and on the x86 simulator. If the IP address of the board is specified and the `hrt_tools` is installed on the board (if not, you can use the `install.sh` script under `package/board` in the toolchain SDK package to install it), the tool will also perform inference on the runtime model on the board. Similarly, if the host has installed `hrt_tools` (if not, you can use the `install.sh` script under `package/host` in the toolchain SDK package to install it), the tool will perform inference on the runtime model on the x86 host. After the inference, the tool compares the results of the three models pairwise and gives a conclusion of whether the results match. If no image is specified, the tool will use default images for inference (random tensor data will be generated for feature map models).
@@ -2674,14 +2674,14 @@ The `mismatch line num` indicates the number of inconsistencies between the two 
   ERROR pack model is not supported
 ```
 
-#### ``hb_eval_preprocess`` Tool {#hb_eval_preprocess}
+### ``hb_eval_preprocess`` Tool {#hb_eval_preprocess}
 
 Used for preprocessing image data in an x86 environment before evaluating model accuracy.
 Preprocessing refers to specific operations on image data before inputting it into the model.
 For example: resizing, cropping, and padding of image data.
 
 - Usage
-```
+```text
   hb_eval_preprocess [OPTIONS]
 ```
 - Command-line Options
@@ -2710,5 +2710,5 @@ Command-line options for hb_eval_preprocess
 The "hb_eval_preprocess" command will generate image binary files in the directory specified by "--output_dir".
 
 :::tip Quick tip
-  For more examples of using the "hb_eval_preprocess" tool in on-board model accuracy evaluation, please refer to the [**Data Preprocessing**](./runtime_sample#data_preprocess) section in the "General Model Evaluation Instructions" of Embedded Application Development.
+  For more examples of using the "hb_eval_preprocess" tool in on-board model accuracy evaluation, please refer to the [**Data Preprocessing**](./runtime_sample.md#data_preprocess) section in the "General Model Evaluation Instructions" of Embedded Application Development.
 :::

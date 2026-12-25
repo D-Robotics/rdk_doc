@@ -53,7 +53,7 @@ Execute the program with the following commands:
 
 ## Expected Result
 After running the program, the display will capture and show the current camera frame, as shown below:
-  ![usbsnap_2025-06-24_15-50-26](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_Image/image/usb_camera/usbsnap_2025-06-24_15-50-26.png)
+  ![usbsnap_2025-06-24_15-50-26](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_Image/image/usb_camera/usbsnap_2025-06-24_15-50-26.png)
 
 :::tip
 

@@ -107,7 +107,7 @@ root@ubuntu:~# hobot-sign-file hello.ko
 Sign Kernel Module File Done.
 ```
 Unsigned modules will fail to load on older systems with the following error:
-```
+```text
 insmod: ERROR: could not insert module hello.ko: Required key not available
 ```
 

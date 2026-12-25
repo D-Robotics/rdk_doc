@@ -10,14 +10,14 @@ The image segmentation sample is a **Python API** example under `/app/pydev_demo
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_runing.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required; power it and boot the system.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_hw_connect.png)
 
 ## Quick start
 
@@ -25,7 +25,7 @@ Only the RDK board is required; power it and boot the system.
 
 Under `/app/pydev_demo/04_segment_sample/`:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_segment_sample# tree 
 .
 ├── segmentation.png
@@ -43,7 +43,7 @@ python3 test_mobilenet_unet.py
 
 The program loads MobileNet-UNet, runs segmentation on `segmentation.png`, and writes `segment_result.png`.
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_segment_sample# ./test_mobilenet_unet.py 
 Matplotlib is building the font cache; this may take a moment.
 [BPU_PLAT]BPU Platform Version(1.3.6)!
@@ -75,7 +75,7 @@ No arguments; `segmentation.png` in the same directory is used by default.
 - Save result image  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_segment_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_segment_sample_software_arch.png)
 </center>
 
 ### API flow
@@ -87,7 +87,7 @@ No arguments; `segmentation.png` in the same directory is used by default.
 - Visualize with palette and save  
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_segment_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_04_segment_sample_api_flow.png)
 </center>
 
 ### FAQ

@@ -203,7 +203,7 @@ The default value for line_delay is 16, the default value for wr_fifo_thred0 is 
 
 The sysfs interface configuration is as follows:
 
-```
+```bash
 echo 0x0 > /sys/devices/platform/soc/a4040000.ipu/wr_fifo_thred0
 echo 0x0 > /sys/devices/platform/soc/a4040000.ipu/wr_fifo_thred1
 echo 255 > /sys/devices/platform/soc/a4040000.ipu/line_delay
@@ -215,7 +215,7 @@ echo 255 > /sys/devices/platform/soc/a4040000.ipu/line_delay
 
 The clock of the IPU is provided by the SIF mclk. The frequency of the IPU can be changed by configuring the SIF clock through sysfs. The default frequency of the IPU is 544MHz, and the configurable frequencies are 544M, 408M, 326M, and 272M.
 
-```
+```bash
 echo 544000000 > /sys/module/hobot_dev_ips/parameters/sif_mclk_freq
 ```
 
@@ -242,7 +242,7 @@ The typical scenario is as follows: 4k DOL2 input, SIF - offline - ISP - GDC - I
 
 SIF hblank and QoS are recommended to be configured as follows:
 
-```
+```bash
 echo 120 > /sys/devices/platform/soc/a4001000.sif/hblank
 echo 0x10100000 > /sys/bus/platform/drivers/ddr_monitor/axibus_ctrl/all
 echo 0x03120000 > /sys/bus/platform/drivers/ddr_monitor/read_qos_ctrl/all
@@ -257,7 +257,7 @@ One route PYM output for encoding (1080P) + display (1080P), and the other route
 
 SIF hblank and QoS suggestions are configured as follows:
 
-```
+```bash
 echo 120 > /sys/devices/platform/soc/a4001000.sif/hblank
 echo 0x40000000 > /sys/bus/platform/drivers/ddr_monitor/axibus_ctrl/all
 ```

@@ -10,7 +10,7 @@ The **dpkg command** is a utility tool used on Debian Linux systems to install, 
 
 ## Syntax
 
-```
+```text
 dpkg [<option> ...] <command>
 ```
 
@@ -54,60 +54,60 @@ The dpkg command has options for setting and requires a command to execute diffe
 
 - Install package
 
-```
+```text
 dpkg -i package.deb
 ```
 
 - Remove package
 
-```
+```text
 dpkg -r package
 ```
 
 - Remove package (including configuration files)
 
-```
+```text
 dpkg -P package
 ```
 
 - List the files associated with the package
 
-```
+```text
 dpkg -L package
 ```
 
 - Show the version of the package
 
-```
+```text
 dpkg -l package
 ```
 
 - Unpack the contents of a deb package
 
-```
+```text
 dpkg --unpack package.deb
 ```
 
 - Search for the package that owns the specified file or keyword
 
-```
+```text
 dpkg -S keyword
 ```
 
 - List all currently installed packages
 
-```
+```text
 dpkg -l
 ```
 
 - List the contents of a deb package
 
-```
+```text
 dpkg -c package.deb
 ```
 
 - Configure the package
 
-```
+```text
 dpkg --configure package
 ```

@@ -512,7 +512,7 @@ For the configuration of model inference DNN API logs, please refer to the "Conf
 
    c. Output dequantization CPU node: completes the int8 to float32 output dequantization operation. The quantization time is proportional to the output shape size.
 
-   d. D-Robotics currently supports manually removing the quantization/dequantization nodes of a model and integrating them into pre- and post-processing code by users to reduce the overhead of duplicate data traversal. Taking the EfficientDet model as an example, after removing the dequantization node and incorporating it into the post-processing, the inference performance is improved from 66 FPS to 100 FPS.
+   d. D-Robotics currently supports manually removing the quantization/dequantization nodes of a model and integrating them into pre- and post-processing code by users to reduce the overhead of duplicate data traversal. Taking the EfficientDet model as an example, after removing the dequantization node and incorporating it into the post-processing, the inference performance is improved from 66 fps to 100 fps.
 
    e. Currently, the post-processing of the D-Robotics sample models has not been specifically optimized for performance. You can use optimization methods such as approximate and efficient implementation according to your actual needs to accelerate the code at the code level.
 
@@ -723,7 +723,7 @@ The bin models in the table below are all compiled and converted using the horiz
 The evaluation examples mainly use datasets such as VOC, COCO, ImageNet, Cityscapes, FlyingChairs, KITTI, Culane, Nuscenes, and Mot17.
 
 Please download them in a Linux environment using the following links:
-```
+```text
   VOC: http://host.robots.ox.ac.uk/pascal/VOC/ (using the VOC2012 version)
 
   COCO: https://cocodataset.org/#download
@@ -1599,15 +1599,15 @@ If ``model_name`` is not specified, all model information in the model will be o
 - Example
 
 1. Single model
-```
+```text
   hrt_model_exec model_info --model_file=xxx.bin
 ```
 2. Multiple models (output all model information)
-```
+```text
   hrt_model_exec model_info --model_file=xxx.bin,xxx.bin  
 ```
 3. Multiple models - pack model (output specific model information)
-```
+```text
   hrt_model_exec model_info --model_file=xxx.bin --model_name=xx
 ```
 ![model_info](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/04_toolchain_development/intermediate/model_info.png)
@@ -1618,11 +1618,11 @@ If ``model_name`` is not specified, all model information in the model will be o
 - Repeat Input
 
 If the same parameter input is specified repeatedly, the parameters will be overwritten. For example, when obtaining model information, if two model files are specified repeatedly, the later parameter input ``yyy.bin`` will be used:
-```
+```text
   hrt_model_exec model_info --model_file=xxx.bin --model_file=yyy.bin
 ```
 If input is repeated without adding the command line parameter ``--model_file``, the value after the command line parameter will be used, and parameters without arguments will not be recognized. For example, in the following example, ``yyy.bin`` will be ignored and the parameter value will be ``xxx.bin``:
-```
+```text
   hrt_model_exec model_info --model_file=xxx.bin yyy.bin
 ```
 
@@ -1640,11 +1640,11 @@ The program runs single-threaded to process one frame of data and outputs the ti
 - Example Explanation
 
 1. Single Model
-```
+```text
   hrt_model_exec infer --model_file=xxx.bin --input_file=xxx.jpg
 ```
 2. Multi Model
-```
+```text
   hrt_model_exec infer --model_file=xxx.bin,xxx.bin --model_name=xx --input_file=xxx.jpg
 ```
 ![infer](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/04_toolchain_development/intermediate/infer.png)
@@ -1672,7 +1672,7 @@ The program runs single-threaded to process one frame of data and outputs the ti
 The ``infer`` function of the tool supports the inference of multi-input models, supports image input, binary file input, and text file input, and the input data is separated by commas.
 The input information of the model can be viewed through ``model_info``.
 
-```
+```text
 hrt_model_exec infer --model_file=xxx.bin --input_file=xxx.jpg,input.txt
 ```
 
@@ -1692,7 +1692,7 @@ Enable classification post-processing. It is only supported in PTQ classificatio
 
 If the model contains a resizer input source, both `infer` and `perf` functions need to set `roi_infer` to true, and configure the `input_file` and `roi` parameters corresponding to the input source. For example, if the model has three inputs with the input source order of [`ddr`, `resizer`, `resizer`], the command line for inferring two sets of input data is as follows:
 
-```
+```text
   // infer
   hrt_model_exec infer --model_file=xxx.bin --input_file="xx0.bin,xx1.jpg,xx2.jpg,xx3.bin,xx4.jpg,xx5.jpg"  --roi="2,4,123,125;6,8,111,113;27,46,143,195;16,28,131,183" 
   // perf
@@ -1705,7 +1705,7 @@ Each `roi` input needs to be separated by a semicolon.
 
 Dump the input data and output data of each layer node in the model. When `dump_intermediate=0`, the default dump function is turned off. When `dump_intermediate=1`, the input data and output data of each layer node in the model are saved in `bin` format, and the output of `BPU` node is saved as `aligned` data. When `dump_intermediate=2`, the input data and output data of each layer node in the model are saved in both `bin` and `txt` formats, and the output of `BPU` node is saved as `aligned` data. When `dump_intermediate=3`, the input data and output data of each layer node in the model are saved in both `bin` and `txt` formats, and the output of `BPU` node is saved as `valid` data. For example, if the model has two inputs with the input source order of [`pyramid`, `ddr`], and the input and output of each layer node in the model are saved as `bin` files, and the output of `BPU` node is saved as `aligned` type, the inference command line is as follows:
 
-```
+```text
   hrt_model_exec infer --model_file=xxx.bin --input_file="xx0.jpg,xx1.bin"  --dump_intermediate=1
 ```
 
@@ -1715,7 +1715,7 @@ The `dump_intermediate` parameter supports both `infer` and `perf` modes.
 
 Control the float type output data in txt format. The `hybrid_dequantize_process` parameter is effective when `enable_dump=true`. When `enable_dump=true`, if `hybrid_dequantize_process=true` is set, the integer output data is dequantized, and all outputs are saved as `txt` files in float format. The output of the model is `valid` data, and it supports configuring `dump_txt_axis` and `dump_precision`. If `hybrid_dequantize_process=false` is set, the `aligned` data of the model output is directly saved without any processing. For example, if the model has three outputs with the order of tensor data types as [`float`, `int32`, `int16`], and the `valid` data of float type in txt format is output, the inference command line is as follows:
 
-```
+```text
    hrt_model_exec infer --model_file=xxx.bin --input_file="xx0.jpg,xx1.bin"  --dump_intermediate=1
 ```
 The `dump_intermediate` parameter supports both `infer` and `perf` modes.// Output float type data
@@ -1740,11 +1740,11 @@ The program prints performance information every 200 frames: maximum, minimum, a
 - Example
 
 1. Single model
-```
+```text
 hrt_model_exec perf --model_file=xxx.bin
 ```
 2. Multiple models
-```
+```text
 hrt_model_exec perf --model_file=xxx.bin,xxx.bin --model_name=xx
 ```
 ![perf](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/04_toolchain_development/intermediate/perf.png)
@@ -1812,7 +1812,7 @@ Number of threads (parallelism), indicating the maximum number of tasks processe
 When testing latency, the value needs to be set to 1, so that there is no resource contention and the latency test is more accurate.
 When testing throughput, it is recommended to set it to a value greater than 2 (number of BPU cores), adjust the number of threads to maximize BPU utilization, and make the throughput test more accurate.
 
-```
+```text
   // Dual-core FPS
   hrt_model_exec perf --model_file xxx.bin --thread_num 8 --core_id 0
   // Latency
@@ -1848,7 +1848,7 @@ See the figure below:
 
 Taking the debug model of MobileNetV1 as an example, create the "outputs" folder and run the following command:
 
-```
+```bash
   ./hrt_bin_dump --model_file=./mobilenetv1_hybrid_horizonrt.bin --conv_mapping_file=./mobilenetv1_quantized_model_conv_output_map.json --conv_dump_path=./outputs --input_file=./zebra_cls.bin
 ```
 The run log is as follows:

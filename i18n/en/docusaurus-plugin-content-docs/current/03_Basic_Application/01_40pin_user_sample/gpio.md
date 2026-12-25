@@ -4,7 +4,7 @@ sidebar_position: 2
 # Using GPIO
 
 
-### Import GPIO Python Library
+## Import GPIO Python Library
 
 The development board is equipped with the GPIO Python library `Hobot.GPIO`. Users can import the GPIO library with the following command.
 
@@ -20,7 +20,7 @@ Get board ID: 0x504
 'RDK_X5'
 ```
 
-### Setting Pin Numbering Mode
+## Setting Pin Numbering Mode
 
 The development board has 4 pin numbering modes:
 
@@ -49,7 +49,7 @@ mode = GPIO.getmode()
 
 The program will output one of the results `BOARD, BCM, CVM, SOC, or None`.
 
-### Warning Messages
+## Warning Messages
 
 The code will produce warning log outputs, but will not affect normal functionality in the following cases:
 
@@ -62,7 +62,7 @@ To suppress the warning messages, you can use the following command:
 GPIO.setwarnings(False)
 ```
 
-### Pin Configuration
+## Pin Configuration
 
 Before using GPIO pins, they need to be configured accordingly. Below are the specific configurations:
 
@@ -92,7 +92,7 @@ channels = [18, 12, 13]
 GPIO.setup(channels, GPIO.OUT)
 ```
 
-### Input Operation
+## Input Operation
 
 To read the value of a channel, use:
 
@@ -102,7 +102,7 @@ GPIO.input(channel)
 
 The command returns either 0 or 1. 0 represents GPIO.LOW, and 1 represents GPIO.HIGH.
 
-### Output Operation
+## Output Operation
 
 To set the output value of a channel, use:
 
@@ -112,7 +112,7 @@ GPIO.output(channel, state)
 
 Where state can be GPIO.LOW or GPIO.HIGH.
 
-### Clearing Pin Usage
+## Clearing Pin Usage
 
 Before exiting the program, it is recommended to perform a channel cleanup operation, use:
 
@@ -130,7 +130,7 @@ GPIO.cleanup((channel1, channel2))
 GPIO.cleanup([channel1, channel2])
 ```
 
-### Checking Pin State
+## Checking Pin State
 
 This function allows you to check the function of the corresponding GPIO channel:
 
@@ -140,7 +140,7 @@ GPIO.gpio_function(channel)
 
 This function returns IN or OUT.
 
-### Edge Detection and Interrupts
+## Edge Detection and Interrupts
 
 Edge refers to the change in the electrical signal from low to high (rising edge) or high to low (falling edge), which can be considered as the occurrence of an event. This event can be used to trigger a CPU interrupt signal.
 
@@ -148,13 +148,13 @@ Edge refers to the change in the electrical signal from low to high (rising edge
 
 On the `RDK Ultra` platform, only a specific few pins on the `40 pin` header can be used as interrupt pins. They are numbered as **13**, **16**, **18**, **22**, **27**, **28**, **32**, **33**, **37** in `BOARD` mode.
 
-Please refer to [Pin Configuration and Definitions](./40pin_define#40pin_define) for pin definitions.
+Please refer to [Pin Configuration and Definitions](./40pin_define.md#40pin_define) for pin definitions.
 
 :::  
 
 The GPIO library provides three methods to detect input events:
 
-#### wait_for_edge() function
+### wait_for_edge() function
 
 This function blocks the calling thread until the corresponding edge change is detected. The function call is as follows:
 
@@ -171,7 +171,7 @@ GPIO.wait_for_edge(channel, GPIO.RISING, timeout=500)
 
 If the external signal changes within the timeout period, the function returns the detected channel number; if a timeout occurs, the function returns None.
 
-#### event_detected() function
+### event_detected() function
 
 This function can be used to periodically check if an event has occurred since the last call. The function can be set and called as follows:
 
@@ -184,7 +184,7 @@ if GPIO.event_detected(channel):
 
 You can detect events of `GPIO.RISING`, `GPIO.FALLING`, or `GPIO.BOTH`.
 
-#### Running a callback function when an edge event is detected
+### Running a callback function when an edge event is detected
 
 This feature can be used to register a callback function, which runs in a separate processing thread. Here is how to use it:
 
@@ -220,7 +220,7 @@ To prevent multiple invocations of the callback function by merging multiple eve
 GPIO.add_event_detect(channel, GPIO.RISING, callback=callback_fn, bouncetime=200)
 ```
 
-#### Disable Interrupts
+### Disable Interrupts
 
 If edge detection is no longer needed, you can remove it as follows:
 
@@ -228,7 +228,7 @@ If edge detection is no longer needed, you can remove it as follows:
 GPIO.remove_event_detect(channel)
 ```
 
-### Test Cases
+## Test Cases
 
 The main test cases are provided in the `/app/40pin_samples/` directory:
 
@@ -425,10 +425,10 @@ if __name__ == '__main__':
     main()
 ```
 
-### Introduction to `hb_gpioinfo` Tool
+## Introduction to `hb_gpioinfo` Tool
 The `hb_gpioinfo` tool is a GPIO helper tool adapted for the X5 platform. It is used to view the mapping relationship between `PinName` and `PinNum` on the current development board.
 
-#### Components of `hb_gpioinfo`
+### Components of `hb_gpioinfo`
 The `hb_gpioinfo` tool consists of two parts:  
 1. **Driver**: Parses the `pinmux-gpio.dtsi` file and exports `PinNode` and `PinName` information to the `debugfs` system.  
 2. **Application**: Parses and displays the information in the terminal.  
@@ -437,7 +437,7 @@ The `hb_gpioinfo` tool consists of two parts:
 
 ---
 
-#### Example Usage of `hb_gpioinfo`
+### Example Usage of `hb_gpioinfo`
 - **PinName:** Refers to the pin name on the SoC, consistent with the X5 SoC pin names in the schematic.  
 - **PinNode:** Refers to the `PinNode` information in the device tree.  
 - **PinNum:** Refers to the actual GPIO number corresponding to the pin on the X5.

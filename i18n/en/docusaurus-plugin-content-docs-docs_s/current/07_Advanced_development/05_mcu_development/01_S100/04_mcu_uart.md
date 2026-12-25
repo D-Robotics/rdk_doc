@@ -2,9 +2,9 @@
 sidebar_position: 4
 ---
 
-# Uart Usage Guide
+# UART Usage Guide
 
-The S100 MCU chip has a total of 3 Uart interfaces, namely Uart4 to Uart6. Among them, Uart4 is used as the debug console (shared by MCU0 and MCU1), with DMA disabled by default. The default configuration is as follows:
+The S100 MCU chip has a total of 3 UART interfaces, namely Uart4 to Uart6. Among them, Uart4 is used as the debug console (shared by MCU0 and MCU1), with DMA disabled by default. The default configuration is as follows:
 
 | **Configuration Item** | **Uart4** | **Uart5** | **Uart6** |
 |------------------------|-----------|-----------|-----------|
@@ -57,7 +57,6 @@ The S100 MCU chip has a total of 3 Uart interfaces, namely Uart4 to Uart6. Among
 
 On the S100 development board, UART5 is exposed for user development and learning purposes. The corresponding pins are located on the MCU Expansion Header of the Main Board.
 
-//TODO Add board image
 
 :::tip
 When Uart5 might be used for IPC passthrough, it can conflict with test cases, causing test failures. You can confirm this using the `ipcbox_set_mode debug` command. If the line corresponding to `uart` shows `Enable`, it means the resource is already occupied.
@@ -115,7 +114,7 @@ Tx: 0 1 2 3 4 5 6 7 8 9 a b c d e f 10 11 12 13 14 15 16 17 18 19 1a 1b 1c 1d 1e
 - `uarttest 4`: Retrieve GPS data (internal RDK test case).
 
 - `uarttest 5`: Set baud rate to 9600
-```
+```text
 D-Robotics:/$ uarttest 5
 [042602.833314 0]Channel 1 Baud: 9600
 
@@ -123,7 +122,7 @@ D-Robotics:/$ uarttest 5
 
 - `uarttest 6`: Set baud rate to 115200
 
-```
+```text
 D-Robotics:/$ uarttest 6
 [042617.473286 0]Channel 1 Baud: 115200
 ```

@@ -328,7 +328,7 @@ Test loop 3 succeeded!
 cd "/app/chip_base_test/output/" && grep -iE 'error|fail|timeout' test_iozone_emmc_performance*.log
 ```
 
-此外，性能应符合实际使用中的通用标准。针对 RDKS100 （ eMMC 5.1 ），其最高支持 HS400 模式。通常，读取速度在 250 MB/s 到 300 MB/s 之间，写入速度略低，通常在 120 MB/s 到 200 MB/s 之间。
+此外，性能应符合实际使用中的通用标准。针对 RDK S100 （ eMMC 5.1 ），其最高支持 HS400 模式。通常，读取速度在 250 MB/s 到 300 MB/s 之间，写入速度略低，通常在 120 MB/s 到 200 MB/s 之间。
 
 ### eMMC 性能测试结果
 

@@ -19,13 +19,13 @@ rtsp2display 是一个位于 /app/cdev_demo 中的 **C 语言接口** 开发代�
 ### 硬件连接
 该示例不需要鼠标和键盘，所以这里连接了 HDMI 显示屏，网线接口，电源线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 /app/cdev_demo/rtsp2display 位置，可以看到 rtsp2display 示例里面包含了 2 个文件
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# tree
 .
 ├── Makefile
@@ -35,7 +35,7 @@ root@ubuntu:/app/cdev_demo/rtsp2display# tree
 
 ### 编译以及运行
 我们直接在该目录下使用 make 即可编译出 rtsp2display 可执行文件。
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# tree
 .
 ├── Makefile
@@ -56,7 +56,7 @@ root@ubuntu:/app/cdev_demo/rtsp2display# tree
 
 - **最后** 使用 ./decoder2display 命令，默认的执行结果是将 1920x1080.h264 的文件，解码之后给到显示器进行显示。
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# cp /opt/tros/humble/lib/hobot_codec/config/1920x1080.h264 ./
 root@ubuntu:/app/cdev_demo/rtsp2display# ./live555MediaServer &
         version 1.01 (LIVE555 Streaming Media library version 2020.07.09).
@@ -90,7 +90,7 @@ root@ubuntu:/app/cdev_demo/rtsp2display#
 同样的，我们还是要 通过 `systemctl stop lightdm` 命令来关闭显示服务，达到最佳显示效果。
 
 然后我们使用 `sudo ./rtsp2display -i rtsp://127.0.0.1/1920x1080.h264 -t tcp` 命令，将通过 rtsp 传输过来的 h264 文件，进行解码，然后显示到连接的显示器上。执行效果如下：
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# systemctl stop lightdm
 root@ubuntu:/app/cdev_demo/rtsp2display# sudo ./rtsp2display -i rtsp://127.0.0.1/1920x1080.h264 -t tcp
 avformat_open_input ok!
@@ -240,14 +240,14 @@ Could not read frame ---(error 'End of file')
 
 在屏幕上显示的内容如下
 
-![HDMI_IMG](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
+![HDMI_IMG](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
 
 ## 详细介绍
 
 ### 示例程序参数选项说明
 
 我们可以直接执行目标文件来确认参数选项说明
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# ./rtsp2display 
 Usage: rtsp2display [OPTION...]
 decode2display sample -- An example of streaming video decoding to the display
@@ -270,13 +270,13 @@ for any corresponding short options.
 将数据通过 vps 给到了显示器做显示。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_software_arch.png)
 </center>
 
 ### API 流程说明
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_api_flow.png)
 </center>
 
 
@@ -284,7 +284,7 @@ for any corresponding short options.
 ### FAQ 
 
 __Q：__ 示例为什么要使用 live555MediaServer ？\
-__A：__ 为了建立流媒体通路，首先我们要对数据流有一个认识，数据流大概是这样的："H.264文件 → live555MediaServer → 网络RTSP流 → rtsp2display → 解码 → 处理 → 显示
+__A：__ 为了建立流媒体通路，首先我们要对数据流有一个认识，数据流大概是这样的："H.264 文件 → live555MediaServer → 网络 RTSP 流 → rtsp2display → 解码 → 处理 → 显示
 " ， live555MediaServer 将静态的 H.264 文件转换成动态的 RTSP 视频流 ，rtsp2display 拿到网络 RTSP 流才能进行解码处理。
 
 __Q：__ live555MediaServer 可以更换吗？\

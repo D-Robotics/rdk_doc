@@ -153,7 +153,7 @@ The following output appears in the terminal during execution:
 [hand_lmk_detection-4] [WARN] [1660269068.679036184] [hand_lmk_det]: input fps: 30.04, out fps: 30.04
 ```
 
-The log output indicates successful program execution. The algorithm processes input and outputs at approximately 30 FPS, with FPS statistics refreshed once per second.
+The log output indicates successful program execution. The algorithm processes input and outputs at approximately 30 fps, with FPS statistics refreshed once per second.
 
 Enter `http://IP:8000` in your PC's web browser to view the rendered images and algorithm results (replace "IP" with the RDK's actual IP address):
 

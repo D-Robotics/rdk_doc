@@ -4,14 +4,14 @@ sidebar_position: 9
 
 # 实例分割-Ultralytics YOLOE11
 
-本示例展示了如何使用 `hbm_runtime` 在 BPU 上运行 Ultralytics YOLOE11 实例分割模型。程序实现了从输入图像的预处理、模型推理、后处理到结果可视化的完整流程，本示例代码位于`/app/pydev_demo/05_open_instance_seg_sample/01_yoloe11_seg/`目录下。
+本示例展示了如何使用 `hbm_runtime` 在 BPU 上运行 Ultralytics YOLOE11 实例分割模型。程序实现了从输入图像的预处理、模型推理、后处理到结果可视化的完整流程，本示例代码位于 `/app/pydev_demo/05_open_instance_seg_sample/01_yoloe11_seg/` 目录下。
 
 ## 模型说明
 - 简介：
 
     Ultralytics YOLOE11 是一款高效能的端侧实例分割模型，适用于开放词汇物体检测与分割任务。该模型通过多尺度特征提取、密集分类和原型掩膜生成，有效识别图像中的物体并输出精细的实例分割结果。本示例使用的是 Ultralytics YOLOE11 的轻量级版本，输入图像为 640x640，支持 4585 类的广义物体分类与分割。
 
-- HBM模型名称：yoloe_11s_seg_pf_nashe_640x640_nv12.hbm
+- HBM 模型名称：yoloe_11s_seg_pf_nashe_640x640_nv12.hbm
 
 - 输入格式：NV12，大小为 640x640
 
@@ -58,7 +58,7 @@ sidebar_position: 9
     - 支持可选的掩膜开运算（形态学处理）与边界轮廓绘制
 
 ## 环境依赖
-本样例无特殊环境需求，只需确保安装了pydev中的环境依赖即可。
+本样例无特殊环境需求，只需确保安装了 pydev 中的环境依赖即可。
 ```bash
 pip install -r ../../requirements.txt
 ```

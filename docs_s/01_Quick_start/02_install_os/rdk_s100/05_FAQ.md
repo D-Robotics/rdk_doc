@@ -9,7 +9,7 @@ sidebar_position: 5
 Q1. **ubuntu 系统笔记本连接开发板后，串口出现乱码**
 
    1. 下载官方串口驱动 [CH340N 驱动](https://www.wch.cn/downloads/CH341SER_LINUX_ZIP.html)
-   2. 修改`ch341_tty_driver->name = "ttyUSB";`
+   2. 修改 `ch341_tty_driver->name = "ttyUSB";`
    3. 重新编译并安装驱动
 
 Q2. **ubuntu24.04 系统需要安装驱动**
@@ -70,18 +70,18 @@ Q2. **ubuntu24.04 系统需要安装驱动**
    ```
 
    3. 使用 Type-C 线连接电脑和开发板的 Type-C 口（靠近 DC 电源接头位置）
-   4. 点击[下载](https://archive.d-robotics.cc/downloads/software_tools/download_tools/)最新的 `Xburn` 工具
+   4. 点击 [下载](https://archive.d-robotics.cc/downloads/software_tools/download_tools/) 最新的 `Xburn` 工具
    5. 安装并启动 `Xburn` 烧录工具。
 
 ## 使用 MacOS 笔记本串口乱码问题
 
 以 MacOs 版本 15.0(芯片 M3)为例，MACOS 系统默认串口驱动以 921600 波特率连接 CH340N 会出现乱码，需要安装最新的 CH340N 的驱动，操作如下：
 
-1. 默认的 CH340N 驱动插上设备显示为`tty.usbserial*`，说明此时为 MACOS 默认串口驱动，需要更新：
+1. 默认的 CH340N 驱动插上设备显示为 `tty.usbserial*`，说明此时为 MACOS 默认串口驱动，需要更新：
    ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-mac-usb-driver-ttyusb.png)
 
-2. 安装流程：(以下安装流程参考[CH340N 最新驱动发布页面](https://github.com/WCHSoftGroup/ch34xser_macos?tab=readme-ov-file)下的 README.md 文档编写)
-   1. 在[CH340N 最新驱动发布页面](https://github.com/WCHSoftGroup/ch34xser_macos?tab=readme-ov-file)点击下载压缩包
+2. 安装流程：(以下安装流程参考 [CH340N 最新驱动发布页面](https://github.com/WCHSoftGroup/ch34xser_macos?tab=readme-ov-file) 下的 README.md 文档编写)
+   1. 在 [CH340N 最新驱动发布页面](https://github.com/WCHSoftGroup/ch34xser_macos?tab=readme-ov-file) 点击下载压缩包
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-mac-usb-driver-install1.png)
    2. 解压并使用 pkg 包进行驱动安装
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-mac-usb-driver-install2.png)
@@ -102,19 +102,19 @@ Q2. **ubuntu24.04 系统需要安装驱动**
 3. 连接设备验证
    :::warning 注意
 
-   CH340N 最新官方驱动仍不支持 MACOS 系统自带的 screen 工具以 921600 波特率通讯，需使用`minicom`工具。
+   CH340N 最新官方驱动仍不支持 MACOS 系统自带的 screen 工具以 921600 波特率通讯，需使用 `minicom` 工具。
 
    :::
 
-   1. 以上图为例，一般编号小的为 ACore 串口，编号大的为 MCU 串口，如上图显示`/dev/tty.wchusbserial1220`是 ACore 串口，`/dev/tty.wchusbserial1230`是 MCU 串口，连接 ACore 串口命令是：`minicom -D /dev/tty.wchusbserial1220 -b 921600 -8`; 连接 MCU 串口命令是：`minicom -D /dev/tty.wchusbserial1230 -b 921600 -8`，请根据实际设备编号 **/dev/tty.wchusbserial** 替换命令中的设备路径
-   2. `minicom`连接 ACore 串口命令如下(`minicom -D /dev/tty.wchusbserial1220 -b 921600 -8`）
+   1. 以上图为例，一般编号小的为 ACore 串口，编号大的为 MCU 串口，如上图显示 `/dev/tty.wchusbserial1220` 是 ACore 串口，`/dev/tty.wchusbserial1230` 是 MCU 串口，连接 ACore 串口命令是：`minicom -D /dev/tty.wchusbserial1220 -b 921600 -8`; 连接 MCU 串口命令是：`minicom -D /dev/tty.wchusbserial1230 -b 921600 -8`，请根据实际设备编号 **/dev/tty.wchusbserial** 替换命令中的设备路径
+   2. `minicom` 连接 ACore 串口命令如下(`minicom -D /dev/tty.wchusbserial1220 -b 921600 -8`）
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-mac-usb-driver-minicom.png)
    3. 连接开发板验证
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/image-mac-usb-driver-minicom-success.png)
 
 4. 如果之前已安装或使用官网下载的 CH340N 驱动后，串口查看还是乱码。
 
-   A：如果已经从官网安装驱动，但是查看到设备仍为`tty.usbserial*`，需要把 CH34xVCPDriverApp 放到废纸篓里，清空废纸篓，**<font color='red'>重启电脑</font>**，根据[上面的步骤](#使用macos系统笔记本串口乱码问题)重新安装。
+   A：如果已经从官网安装驱动，但是查看到设备仍为 `tty.usbserial*`，需要把 CH34xVCPDriverApp 放到废纸篓里，清空废纸篓，**<font color='red'>重启电脑</font>**，根据 [上面的步骤](#使用macos系统笔记本串口乱码问题) 重新安装。
 
 
 :::tip

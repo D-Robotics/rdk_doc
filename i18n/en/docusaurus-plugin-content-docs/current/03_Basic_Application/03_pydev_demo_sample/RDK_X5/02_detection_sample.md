@@ -8,7 +8,7 @@ sidebar_position: 2
 The object detection examples are a set of **Python interface** development code examples located in `/app/pydev_demo/02_detection_sample/`, demonstrating how to use the `hbm_runtime` module for object detection tasks. These examples implement the same object detection functionality based on different YOLO series models.
 Included model examples:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample$ tree -L 1
 .
 ├── 01_ultralytics_yolov5x
@@ -20,20 +20,20 @@ root@ubuntu:/app/pydev_demo/02_detection_sample$ tree -L 1
 ## Effect Demonstration
 The four examples have the same effect, only the models called are different. Here is the effect demonstration of the YOLOv5X model. The effects of other YOLO series models are similar.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_running_yolov5x.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_running_yolov5x.png)
 
 ## Hardware Preparation
 
 ### Hardware Connection
 This example only requires the RDK development board itself, no additional peripheral connections are needed. Ensure the development board is properly powered on and the system is started.
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_hw_connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to `/app/pydev_demo/02_detection_sample/`, where you will see four example folders:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample# tree
 .
 ├── 01_ultralytics_yolov5x
@@ -60,7 +60,7 @@ root@ubuntu:/app/pydev_demo/02_detection_sample# tree
 
 ### Compilation and Execution
 Python examples do not require compilation; run them directly:
-```
+```bash
 cd /app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x
 python ultralytics_yolov5x.py 
 
@@ -79,7 +79,7 @@ python ultralytics_yolo10.py
 
 #### YOLOv5X Execution Effect
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x# python ultralytics_yolov5x.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -95,7 +95,7 @@ Detected 18 objects: person(0.86), person(0.79), person(0.67), person(0.65), per
 
 #### YOLOv11 Execution Effect
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# python ultralytics_yolo11.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -108,7 +108,7 @@ root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# python ul
 ```
 
 #### YOLOv8 Execution Effect
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/03_ultralytics_yolov8# python ultralytics_yolov8.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -122,7 +122,7 @@ Detected 13 objects: person(0.88), person(0.87), person(0.72), person(0.50), per
 ```
 
 #### YOLOv10 Execution Effect
-```
+```bash
 root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python ultralytics_yolo10.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -165,7 +165,7 @@ The object detection examples support command-line parameter configuration. The 
 This section introduces the software architecture and workflow of the object detection examples, explaining the complete execution process from model loading to result output. It helps understand the overall code structure and data flow. Since the architecture of the four examples is the same, only one software architecture diagram is provided here.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_software_arch.png)
 </center>
 
 1. **Model Loading** - Load the pre-compiled model file using the `hbm_runtime` module
@@ -180,7 +180,7 @@ This section introduces the software architecture and workflow of the object det
 This section lists the main API interfaces used in the example programs, explaining the function, input parameters, and return value of each interface. It helps developers quickly understand the code implementation details and interface calling methods. Since the calling interfaces of the four examples are essentially the same, only one API flow diagram is provided here.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

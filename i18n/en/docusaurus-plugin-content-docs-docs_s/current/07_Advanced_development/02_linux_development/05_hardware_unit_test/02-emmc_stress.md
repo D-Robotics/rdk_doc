@@ -332,7 +332,7 @@ The test objective is to ensure the system runs stably for 48 hours without rebo
 cd "/app/chip_base_test/output/" && grep -iE 'error|fail|timeout' test_iozone_emmc_performance*.log
 ```
 
-Additionally, performance should meet general standards for real-world usage. For RDKS100 (eMMC 5.1), which supports HS400 mode at maximum, typical read speeds range from 250 MB/s to 300 MB/s, while write speeds are slightly lower, typically between 120 MB/s and 200 MB/s.
+Additionally, performance should meet general standards for real-world usage. For RDK S100 (eMMC 5.1), which supports HS400 mode at maximum, typical read speeds range from 250 MB/s to 300 MB/s, while write speeds are slightly lower, typically between 120 MB/s and 200 MB/s.
 
 ### eMMC Performance Test Results
 

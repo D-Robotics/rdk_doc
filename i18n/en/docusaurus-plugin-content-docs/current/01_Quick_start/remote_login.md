@@ -7,10 +7,10 @@ This chapter is intended to introduce users who need to remotely access the deve
 
 :::tip
 
-Before remote login via network, the development board needs to be connected to the network via wired Ethernet or wireless WiFi, and the IP address needs to be configured:
+Before remote login via network, the development board needs to be connected to the network via wired Ethernet or wireless Wi-Fi, and the IP address needs to be configured:
 
 - Wired Ethernet: The development board defaults to static IP mode. For the IP address, refer to the [Network Status Confirmation](#network-status-confirmation) section.
-- Wireless WiFi: The development board's IP address is generally assigned by the router and can be viewed in the device command line using the `ifconfig` command for the wlan0 network.
+- Wireless Wi-Fi: The development board's IP address is generally assigned by the router and can be viewed in the device command line using the `ifconfig` command for the wlan0 network.
 
 :::
 
@@ -98,7 +98,7 @@ Before using remote login, it is necessary to confirm that the computer and deve
 
 Configure the IP address of the computer to be on the same subnet as the development board. For example, the development board: `192.168.1.10` and the computer: `192.168.1.100`. Assigning an IP address depends on the Operating System of the computer. Taking the WIN10 system as an example, the method to modify the static IP of the computer is as follows:
 
-![image-setstaticip-en](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-setstaticip-en.png)
+![image-setstaticip-en](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-setstaticip-en.png)
 
 If you want to configure the wired network of the development board to obtain IP dynamically via DHCP mode, please refer to the [Wired Network](../02_System_configuration/01_network_blueteeth.md) chapter for configuration.
 

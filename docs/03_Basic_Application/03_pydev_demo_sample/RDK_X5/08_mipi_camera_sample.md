@@ -8,7 +8,7 @@ sidebar_position: 10
 MIPI 摄像头实时检测示例是一个位于 `/app/pydev_demo/08_mipi_camera_sample` 中的 **Python 接口** 开发代码示例，用于演示如何使用板载 MIPI 摄像头进行实时目标检测。该示例使用 YOLOv5x 目标检测模型对 MIPI 摄像头采集的视频流进行实时推理，并将检测结果通过 HDMI 显示，输出检测框信息。
 
 包含的示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_mipi_camera_sample$ tree
 .
 ├── 01_mipi_camera_yolov5s.py
@@ -21,7 +21,7 @@ root@ubuntu:/app/pydev_demo/08_mipi_camera_sample$ tree
 
 ## 效果展示
 
-### 01实时目标检测效果
+### 01 实时目标检测效果 {#01实时目标检测效果}
 
 :::info 可视化检测效果
 
@@ -37,31 +37,31 @@ root@ubuntu:/app/pydev_demo/08_mipi_camera_sample$ tree
 
 :::
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_yolov5s_runing.jpg)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_yolov5s_runing.jpg)
 
-### 02图像采集保存效果
+### 02 图像采集保存效果 {#02图像采集保存效果}
 
 运行后会在脚本同级目录下保存多个 YUV 格式的图像文件，默认是 1920x1080 的分辨率。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_dump.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_dump.png)
 
-### 03图像缩放处理效果
+### 03 图像缩放处理效果 {#03图像缩放处理效果}
 
 运行后会在脚本同级目录下保存缩放后的 YUV 图像文件，默认是 640x360 的分辨率。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_scale.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_scale.png)
 
-### 04图像裁剪缩放效果
+### 04 图像裁剪缩放效果 {#04图像裁剪缩放效果}
 
 运行后会在脚本同级目录下保存裁剪并缩放后的 YUV 图像文件（NV12 格式），默认是裁剪缩放画面中心，我们调整一下裁剪位置，可以得到如下 YUV 图像。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_crop_scale.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_crop_scale.png)
 
-### 05实时推流显示效果
+### 05 实时推流显示效果 {#05实时推流显示效果}
 
 运行后通过 HDMI 屏幕实时显示摄像头画面（推流测试）, 注意 Desktop 版本需要先执行 `sudo systemctl stop lightdm` 关闭桌面服务。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_stream.gif)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_stream.gif)
 
 
 
@@ -73,7 +73,7 @@ root@ubuntu:/app/pydev_demo/08_mipi_camera_sample$ tree
 3. 通过 HDMI 线连接显示器和开发板
 4. 连接电源线和网线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_hw_connect.png)
 
 ## 快速开始
 
@@ -85,21 +85,21 @@ Python 示例无需编译，直接运行即可：
 
 01_mipi_camera_yolov5s.py 运行:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 01_mipi_camera_yolov5s.py
 ```
 
 02_mipi_camera_dump.py 运行:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 02_mipi_camera_dump.py -f 30 -c 10 -w 1920 -h 1080
 ```
 
 03_mipi_camera_scale.py 运行:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 
 # 该示例需要 input.yuv 作为输入，这里我们以上个运行示例中的 output0.yuv 作为输入，执行拷贝命令
@@ -111,13 +111,13 @@ python 03_mipi_camera_scale.py -i input.yuv -o output_640x360.yuv -w 640 -h 360 
 
 04_mipi_camera_crop_scale.py 运行:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 04_mipi_camera_crop_scale.py -i input.yuv -o output_640x480.yuv -w 640 -h 480 --iwidth 1920 --iheight 1080 -x 304 -y 304 --crop_w 896 --crop_h 592
 ```
 
 05_mipi_camera_streamer.py 运行:
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 05_mipi_camera_streamer.py -w 1920 -h 1080
 ```
@@ -157,7 +157,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 03_mipi_camera_scale 示例参数说明
 | 参数 | 说明 | 类型 | 示例 |
 |------|------|------|--------|
-| `-i` | 输入YUV 文件路径 | str | `input.yuv` |
+| `-i` | 输入 YUV 文件路径 | str | `input.yuv` |
 | `-o` | 输出文件路径 | str | `output_scale.yuv` |
 | `-w` | 输出图像宽度 | int | `640` |
 | `-h` | 输出图像高度 | int | `360` |
@@ -193,7 +193,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 实时目标检测示例软件架构
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch1.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch1.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载模型文件
@@ -210,7 +210,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像采集保存示例软件架构
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch2.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch2.png)
 </center>
 
 1. **摄像头初始化** - 初始化 MIPI 摄像头
@@ -221,7 +221,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像缩放处理示例软件架构
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch3.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch3.png)
 </center>
 
 1. **参数获取** - 解析命令行参数，获取输入输出文件路径和图像尺寸
@@ -234,7 +234,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像裁剪缩放示例软件架构
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch4.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch4.png)
 </center>
 
 1. **参数获取** - 解析命令行参数，获取输入输出文件路径、图像尺寸及裁剪区域坐标
@@ -247,7 +247,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 实时推流显示示例软件架构
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch5.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch5.png)
 </center>
 
 1. **参数获取** - 解析命令行参数，获取显示分辨率
@@ -266,7 +266,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 实时目标检测主要接口：
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow1.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow1.png)
 </center>
 
 1. `srcampy.Camera()`
@@ -298,7 +298,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 
 8. `model.set_scheduling_params(priority, bpu_cores)`
 
-   设置模型调度参数，输入：优先级(0-255)、BPU核心列表
+   设置模型调度参数，输入：优先级(0-255)、BPU 核心列表
 <!-- 9. `common.print_model_info(model)` - 打印模型信息（输入输出维度、量化参数等） -->
 
 9. `load_class_names(class_file)`
@@ -307,7 +307,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 
 10. `cam.get_img(chn, width, height)`
 
-      获取摄像头图像帧，输入：通道号（默认为2）、宽、高，返回：NV12 格式图像数据
+      获取摄像头图像帧，输入：通道号（默认为 2）、宽、高，返回：NV12 格式图像数据
 
 11. `split_nv12_bytes(img, width, height)`
 
@@ -343,7 +343,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 
 19. `draw_detections_on_disp(display, boxes, cls_ids, scores, class_names, color_map, chn)`
 
-      在显示层绘制检测结果，输入：显示对象、检测框、类别ID、置信度、类别列表、颜色映射、通道号
+      在显示层绘制检测结果，输入：显示对象、检测框、类别 ID、置信度、类别列表、颜色映射、通道号
 
 20. `srcampy.unbind(camera, display)`
    
@@ -360,7 +360,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像采集保存主要接口：
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow2.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow2.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -386,7 +386,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像缩放处理主要接口：
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow3.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow3.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -395,7 +395,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 
 2. `vps.open_vps(grp_id, chn_id, input_w, input_h, output_w, output_h)`
 
-   打开 VPS 通道，输入：组ID、通道ID、输入宽高、输出宽高
+   打开 VPS 通道，输入：组 ID、通道 ID、输入宽高、输出宽高
 
 3. `file.read()`
 
@@ -420,7 +420,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 图像裁剪缩放主要接口：
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow4.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow4.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -429,7 +429,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 
 2. `vps.open_vps(grp_id, chn_id, input_w, input_h, output_w, output_h, crop_rect)`
 
-   打开 VPS 通道并设置裁剪区域，输入：组ID、通道ID、输入宽高、输出宽高、裁剪区域[x, y, w, h]
+   打开 VPS 通道并设置裁剪区域，输入：组 ID、通道 ID、输入宽高、输出宽高、裁剪区域[x, y, w, h]
 
 3. `file.read()`
 
@@ -454,7 +454,7 @@ MIPI 摄像头实时检测示例不需要命令行参数，直接运行即可。
 #### 实时推流显示主要接口：
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow5.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow5.png)
 </center>
 
 1. `libsrcampy.Display()`

@@ -37,7 +37,7 @@ RDK S100 MCU Port Expansion Board（含配套 FPC）是地瓜机器人 RDK S100 
 
 | **名称** | **参数**                                                                                 |
 | -------- | ---------------------------------------------------------------------------------------- |
-| 接口     | 5 x CAN FD（最高 8Mbps） <br />1 x 30-pin，具有最多 7x ADC, 2x IIC, 2x SPI<br />1 x RJ45 |
+| 接口     | 5 x CAN FD（最高 8Mbps） <br />1 x 30-pin，具有最多 7x ADC, 2x I2C, 2x SPI<br />1 x RJ45 |
 | 板载模组 | IMU：BMI088                                                                              |
 | 工作温度 | 0℃~45℃                                                                                   |
 
@@ -75,7 +75,7 @@ FPC 正面丝印"MAIN"标识侧对应 RDK S100 主板的 J23 接口，"SUB"标�
 :::
 
 <video controls width="90%" preload="metadata">
-  <source src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/video/mcu_port_expansion_board_assembly_guide.mp4" type="video/mp4" />
+  <source src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/video/mcu_port_expansion_board_assembly_guide.mp4" type="video/mp4" />
   您的浏览器不支持 video 标签。
 </video>
 
@@ -85,7 +85,7 @@ FPC 正面丝印"MAIN"标识侧对应 RDK S100 主板的 J23 接口，"SUB"标�
 
 :::info 信息
 
-扩展板背面标注了每个接口的`CAN_H`、`CAN_L`和`GND`
+扩展板背面标注了每个接口的 `CAN_H`、`CAN_L` 和 `GND`
 
 :::
 

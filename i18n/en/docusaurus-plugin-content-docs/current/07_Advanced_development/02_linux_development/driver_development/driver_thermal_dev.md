@@ -15,7 +15,7 @@ Important files: name and temp1_input.
 -   name refers to the name of the temperature sensor.
 -   temp1_input refers to the temperature value, with a default precision of 0.001 degrees Celsius.
 
-```
+```bash
 # cat /sys/class/hwmon/hwmon0/name
 pvt_ts
 # cat /sys/class/hwmon/hwmon0/temp1_input
@@ -45,13 +45,13 @@ There are a total of three cooling devices in the x3:
 
 Currently, the default strategy can be determined by the following command, which uses step_wise.
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/policy
 ```
 
 The supported policies can be viewed using the following command: user_space and step_wise, a total of two.
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/available_policies
 ```
 
@@ -62,19 +62,19 @@ The specific choice of strategy depends on the needs of the product. It can be s
 
 For example, to dynamically switch to the user_space mode:
 
-```
+```bash
 echo user_space > /sys/class/thermal/thermal_zone0/policy 
 ```
 
 Executing the following command will show three trip points (trigger temperatures).
 
-```
+```bash
 ls -l  /sys/devices/virtual/thermal/thermal_zone0
 ```
 
 Currently, the default trip point selected is trip_point_1_temp (temperature is 75 degrees).
 
-```
+```text
 trip_point_*_hyst (*:0 - 2) # hysteresis temperature
 trip_point_*_temp (*: 0 - 2) # trigger temperature
 trip_point_*_type (*: 0 - 2) # trigger point type
@@ -82,13 +82,13 @@ trip_point_*_type (*: 0 - 2) # trigger point type
 
 If you want to delay frequency reduction until the temperature reaches 85 degrees Celsius:
 
-```
+```bash
 echo 85000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
 ```
 
 If you want to adjust the shutdown temperature to 105 degrees Celsius:
 
-```
+```bash
 echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_2_temp
 ```
 

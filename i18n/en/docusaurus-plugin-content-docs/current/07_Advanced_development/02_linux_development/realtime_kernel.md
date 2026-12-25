@@ -29,7 +29,7 @@ When you need to test the performance of the real-time kernel, a commonly used p
 
 If the `rt-tests` tool has not been installed yet, you can use the following command to install it:
 
-```
+```bash
 sudo apt install rt-tests
 ```
 
@@ -37,7 +37,7 @@ sudo apt install rt-tests
 
 The `cyclictest` test is a commonly used test in `rt-tests`, which is used to evaluate the timing behavior and response time of the system. Execute the following command to run the `cyclictest` test:
 
-```
+```bash
 sudo cyclictest -l50000000 -m -S -p90 -i200 -h400
 ```
 

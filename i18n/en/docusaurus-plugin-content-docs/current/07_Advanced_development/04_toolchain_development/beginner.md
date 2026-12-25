@@ -46,7 +46,7 @@ In order to use the D-Robotics algorithm toolchain smoothly, D-Robotics recommen
 
 :::tip Tip
   1. If you need more examples of public model conversion, you can use: [horizon_model_convert_sample](https://archive.d-robotics.cc/downloads/toolchain/horizon_model_convert_sample.tar.gz) to obtain them.
-  2. D-Robotics also provides a Docker image that supports model conversion. If you need to use the Docker environment, please read the [**Intermediate Guide-Using Docker Environment**](./intermediate/environment_config#using-docker-environment) section.- 
+  2. D-Robotics also provides a Docker image that supports model conversion. If you need to use the Docker environment, please read the [**Intermediate Guide-Using Docker Environment**](./intermediate/environment_config.md#using-docker-environment) section.- 
 :::
 
   2. Create the model conversion environment:
@@ -101,7 +101,7 @@ After successful installation, you can type the command hb_mapper --help to veri
   
 ## Quick Experience {#quick_experiments}
 
-In this chapter, we introduce the basic usage process of the D-Robotics algorithm toolchain PTQ solution, so that you can quickly get started. Here we take yolov5s model running on the RDK X3 development board as an example to demonstrate the usage for you. For more detailed content of the D-Robotics algorithm toolchain PTQ solution, please read the [**Advanced Guide - PTQ Principles and Steps**](./intermediate/ptq_process) chapter.
+In this chapter, we introduce the basic usage process of the D-Robotics algorithm toolchain PTQ solution, so that you can quickly get started. Here we take yolov5s model running on the RDK X3 development board as an example to demonstrate the usage for you. For more detailed content of the D-Robotics algorithm toolchain PTQ solution, please read the [**Advanced Guide - PTQ Principles and Steps**](./intermediate/ptq_process.md) chapter.
 
 :::tip Tips
   To convert models supported by RDK Ultra, replace the ``0x_xx_X3.sh`` script command in the steps of the following chapters with the ``0x_xx_Ultra.sh`` script command for model conversion.
@@ -256,7 +256,7 @@ The table below provides performance and accuracy metrics of typical deep neural
 
 **Note:**
 
-1. The data in the table are measured results on the D-Robotics RDK X3 development board, and the test models are from the [horizon_model_convert_sample](./beginner) model example package.
+1. The data in the table are measured results on the D-Robotics RDK X3 development board, and the test models are from the [horizon_model_convert_sample](./beginner.md) model example package.
 
 2. For the BPU/CPU hybrid heterogeneous models in the model example package, the time consumption of a single frame mainly consists of the following modules: input quantization CPU node, model BPU operator, model CPU operator, output dequantization CPU node, and CPU post-processing. The details are explained as follows:
 
@@ -272,7 +272,7 @@ The table below provides performance and accuracy metrics of typical deep neural
 
    c. Output dequantization CPU node: It performs the output dequantization operation from int8 to float32. The quantization time consumption is proportional to the output shape.
 
-   d. Currently, D-Robotics supports manually removing the quantization/dequantization nodes of the model and integrating them into the pre- and post-processing code by users to reduce the overhead of redundant data traversal. Taking the EfficientDet model as an example, by removing the dequantization node and integrating it into the post-processing, the inference performance has increased from 66 FPS to 100 FPS.
+   d. Currently, D-Robotics supports manually removing the quantization/dequantization nodes of the model and integrating them into the pre- and post-processing code by users to reduce the overhead of redundant data traversal. Taking the EfficientDet model as an example, by removing the dequantization node and integrating it into the post-processing, the inference performance has increased from 66 fps to 100 fps.
 
    e. Currently, the post-processing of D-Robotics example models has not been specifically optimized for performance. You can use optimization methods such as approximate efficient implementation according to your actual requirements for code-level acceleration.
 

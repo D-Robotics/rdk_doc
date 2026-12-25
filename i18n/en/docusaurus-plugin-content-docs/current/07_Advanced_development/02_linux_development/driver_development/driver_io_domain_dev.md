@@ -112,9 +112,9 @@ static int hobot_xxx_probe(struct platform_device *pdev)
 }
 ```
 
-## Modify voltage domain under uboot
+## Modify voltage domain under U-Boot {#modify-voltage-domain-under-uboot}
 
-In the uboot source code, in the file board/hobot/xj3/xj3.c, the init_io_vol interface is called to configure the voltage domain based on the actual hardware voltage conditions. If the power domain of the pins on the hardware is 1.8V, then the bit corresponding to the pins is set to 1. If it is 3.3V, then the bit corresponding to the pins is set to 0. Finally, the hex value value is written to base+0x170 and base+0x174 (base: 0xA6003000). For detailed register information, please refer to "RM-2500-5-X3 Register Reference Manual-GPIO&PIN-V1.1.pdf".
+In the U-Boot source code, in the file board/hobot/xj3/xj3.c, the init_io_vol interface is called to configure the voltage domain based on the actual hardware voltage conditions. If the power domain of the pins on the hardware is 1.8V, then the bit corresponding to the pins is set to 1. If it is 3.3V, then the bit corresponding to the pins is set to 0. Finally, the hex value value is written to base+0x170 and base+0x174 (base: 0xA6003000). For detailed register information, please refer to "RM-2500-5-X3 Register Reference Manual-GPIO&PIN-V1.1.pdf".
 
 ```c
 int init_io_vol(void)

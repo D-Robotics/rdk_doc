@@ -174,15 +174,15 @@ int HB_MIPI_SetPort(MIPI_SENSOR_INFO_S *snsInfo, uint32_t port)
 int HB_MIPI_SensorBindSerdes(MIPI_SENSOR_INFO_S *snsInfo, uint32_t serdesIdx, uint32_t serdesPort)
 ```
 **Function Description**
-> Assigns the sensor to a specific Serdes interface
+> Assigns the sensor to a specific SerDes interface
 
 **Parameter Descriptions**
 
 | Parameter Name | Description | Input/Output |
 | :-------------: | :----------: | :---------: |
 | snsInfo        | Sensor configuration information | Input      |
-| serdesIdx      | Index of the Serdes, 0~1 | Input      |
-| serdesPort     | Serdes port number (954:0~1, 960:0~3) | Input      |
+| serdesIdx      | Index of the SerDes, 0~1 | Input      |
+| serdesPort     | SerDes port number (954:0~1, 960:0~3) | Input      |
 
 **Return Values**
 
@@ -2147,9 +2147,9 @@ typedef struct HB_MIPI_SENSOR_INFO_S {
 
 |   Member   | Meaning                         |
 | :--------: | :------------------------------ |
-| deseEnable | Whether the sensor has serdes |
+| deseEnable | Whether the sensor has SerDes |
 | inputMode  | Sensor connection mode         |
-| deserialInfo | Serdes information             |
+| deserialInfo | SerDes information             |
 | sensorInfo  | Sensor information              |
 
 ### MIPI_HOST_CFG_S
@@ -2920,11 +2920,11 @@ typedef enum HB_VIN_LENS_MOTOR_TYPE_E {
 
 | ISP Application Scenario | SIF_MCLK(MHz) |
 | :----------------------- | :-----------: |
-| 8M 30fps Input           |     326.4     |
-| 2M 30fps 2-Stream TDM   |    148.36     |
-| 2M 30fps Single Stream   |    102.00     |
-| 8M DOL2 30fps            |    544.00     |
-| 2M 15fps 4-Stream TDM   |    148.36     |
+| 8M 30 fps Input           |     326.4     |
+| 2M 30 fps 2-Stream TDM   |    148.36     |
+| 2M 30 fps Single Stream   |    102.00     |
+| 8M DOL2 30 fps            |    544.00     |
+| 2M 15 fps 4-Stream TDM   |    148.36     |
 
 ### VPU CLK
 

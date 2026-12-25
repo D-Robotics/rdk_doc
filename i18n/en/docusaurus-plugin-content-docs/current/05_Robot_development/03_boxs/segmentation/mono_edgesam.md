@@ -116,7 +116,7 @@ ros2 launch mono_edgesam sam.launch.py
 
 After package initialization, the following output appears in the terminal:
 
-```
+```text
 [INFO] [launch]: All log files can be found below /root/.ros/log/2025-07-28-19-51-28-488985-ubuntu-107175
 [INFO] [launch]: Default logging verbosity is set to INFO
 mono_edgesam basic_path is  /root/install/lib/mono_edgesam/config

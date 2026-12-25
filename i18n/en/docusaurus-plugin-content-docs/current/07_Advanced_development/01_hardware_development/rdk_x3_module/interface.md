@@ -80,8 +80,8 @@ The RDK X3 core module only supports one USB3.0 interface. Therefore, the carrie
 
 | Interface Type           | Interface Number | Interface Quantity | Interface Description         |
 | ------------------------ | ---------------- | ------------------ | ----------------------------- |
-| USB3.0 Type A Host       | Interface 3      | 4                  | For connecting USB peripherals |
-| Micro USB2.0 Device Port | Interface 7      | 1                  | For adb debugging and fastboot flashing |
+| USB3.0 Type-A Host       | Interface 3      | 4                  | For connecting USB peripherals |
+| Micro USB2.0 Device Port | Interface 7      | 1                  | For adb debugging and Fastboot flashing |
 
 :::caution Caution
 The USB host and device functions are exclusively switched by the hardware circuit. Users only need to connect the device according to the logic in the table.
@@ -115,7 +115,7 @@ The RDK X3 Module board provides a group of control IO interfaces (interface 13)
 
 | Pin number | Pin name | Function description | Usage |
 | ------ | -------- | ------------------------------ | ----------------------------------- |
-| 1      | BOOT     | Used to enter fastboot burn mode | Short with GND, then power on again |
+| 1      | BOOT     | Used to enter Fastboot burn mode | Short with GND, then power on again |
 | 2      | GL_EN    | Used to turn off the core board power supply | Short with GND, then power off the core board |
 | 3      | R_PG     | Used to indicate the working status of the core board | High level means the core board is working normally |
 | 4      | W_EN     | Used to turn off Wi-Fi function | Short with GND, Wi-Fi will be turned off, restart the system to restore |

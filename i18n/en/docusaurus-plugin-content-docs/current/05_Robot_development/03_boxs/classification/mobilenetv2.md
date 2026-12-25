@@ -186,7 +186,7 @@ The terminal output shows the following logs:
 The logs indicate that:
 - The algorithm inference results are published on the topic `hobot_dnn_detection`.
 - Images are subscribed from the topic `/hbmem_img`.
-- Both the subscribed image stream and inference output run at approximately 30 FPS.
+- Both the subscribed image stream and inference output run at approximately 30 fps.
 
 Enter `http://IP:8000` in your PC's web browser to view the rendered image and inference results (replace `IP` with the RDK’s IP address):
 

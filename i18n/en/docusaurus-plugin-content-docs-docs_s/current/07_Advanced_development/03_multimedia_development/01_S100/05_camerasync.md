@@ -89,7 +89,7 @@ In scenarios requiring simultaneous use and synchronization of cameras and Lidar
 
 - Time synchronization between Lidar and S100, ensuring both operate on the same time axis.
 - Lidar performs periodic scans based on synchronized time—for example, at 10Hz (100ms period), starting scans precisely at every 100ms interval.
-- Cameras use LPWM triggered by the synchronized PPS signal to initiate exposure/readout for each frame, aligning with Lidar scan timing—for example, at 30fps.
+- Cameras use LPWM triggered by the synchronized PPS signal to initiate exposure/readout for each frame, aligning with Lidar scan timing—for example, at 30 fps.
 - Timestamps of camera image data and Lidar data must reside on the same time axis with a defined alignment relationship to enable sensor fusion.
 
 The desired time alignment objective is illustrated below:
@@ -130,7 +130,7 @@ Within Slave mode, multiple synchronization methods exist. The commonly used "sh
 
 Configuration examples:
 
-```
+```text
 // See: source/hobot-camera/drivers/sensor/ar0820/inc/ar0820_setting.h
 uint16_t ar0820_trigger_standard_setting[] = {
     //0x301A, 0x0058, // RESET_REGISTER_RESET,RESET_REGISTER_STDBY_EOF
@@ -223,7 +223,7 @@ Based on the aforementioned hardware connections and software approach, the sync
 
 The following is the synchronization configuration for a single AR0820 channel:
 
-```
+```json
 {
              "deserial_0": {
              "deserial_name": "max96712",
@@ -256,7 +256,7 @@ The following is the synchronization configuration for a single AR0820 channel:
 
 Synchronization is primarily enabled by setting bit 9 (+512) in `config_index`:
 
-```
+```json
 {
     "config_0":{
         "port_0":{
@@ -268,7 +268,7 @@ Synchronization is primarily enabled by setting bit 9 (+512) in `config_index`:
 
 The `trig_pin` under `deserial` configures the MFP index corresponding to the LPWM hardware connection. This requires support from the deserializer library and must also be configured in the JSON as follows:
 
-```
+```text
 "deserial_gpio": {
         "trig_pin": [5]
 },
@@ -282,7 +282,7 @@ The `trig_pin` under `deserial` configures the MFP index corresponding to the LP
 
 LPWM configuration is performed via JSON. Below is a configuration example; for more details, refer to: [LPWM JSON Configuration]
 
-```
+```json
 {
     "lpwm_chn0": {
         "trigger_source": 8,

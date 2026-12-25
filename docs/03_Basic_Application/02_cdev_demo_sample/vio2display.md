@@ -11,7 +11,7 @@ vio2display 是一个位于 /app/cdev_demo 目录中的 **C 语言接口** 开�
 
 可以看到，执行示例时，接到 RDK HDMI 的显示屏拍摄到了显示屏上的执行记录。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_example_effect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_example_effect.png)
 
 ## 硬件准备
 
@@ -19,13 +19,13 @@ vio2display 是一个位于 /app/cdev_demo 目录中的 **C 语言接口** 开�
 
 该示例不需要鼠标和键盘，所以这里连接了摄像头 HDMI 显示屏，网线接口，电源线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 /app/cdev_demo/vio2display 位置，可以看到 vio2display 示例里面包含了 2 个文件
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# tree
 .
 ├── Makefile
@@ -34,7 +34,7 @@ root@ubuntu:/app/cdev_demo/vio2display# tree
 
 ### 编译以及运行
 我们直接在该目录下使用 make 即可编译出 vio2display 可执行文件。
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# tree
 .
 ├── Makefile
@@ -47,7 +47,7 @@ root@ubuntu:/app/cdev_demo/vio2display# tree
 
 我们首先要关闭 light 服务 , 然后再执行 vio2display ，这里我们要注意摄像头的分辨率，根据摄像头的分辨率填写 -h 和 -w 参数。
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# systemctl stop lightdm
 root@ubuntu:/app/cdev_demo/vio2display# ./vio2display -h 1080 -w 1920
 Opened DRM device: /dev/dri/card0
@@ -260,7 +260,7 @@ add mapping dma_buf_fd:60 fb_id:79, mapping_count: 2
 
 ### 示例程序参数选项说明
 我们可以直接执行目标文件来确认参数选项说明
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# ./vio2display 
 Usage: vio2display [OPTION...]
 vio(sensors) display sample -- An example of display sensor's image
@@ -283,12 +283,12 @@ for any corresponding short options.
 本示例主要是从摄像头捕获 YUV 和 RAW 图，逻辑相对简单，打开摄像头之后，调用 libspcdev 库提供的接口之后，可以直接获取到 YUV 和 RAW 图进行保存。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_software_arch.png)
 </center>
 
 ### API 流程说明
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_api_flow.png)
 </center>
 

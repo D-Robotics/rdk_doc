@@ -12,7 +12,7 @@ If a Linux system is in a LAN (Local Area Network) with a gateway that allows ma
 
 ## Syntax
 
-```
+```text
 route [-nNvee] [-FC] [<AF>]           List kernel routing tables
 route [-v] [-FC] {add|del|flush} ...  Modify routing table for AF.
 ```
@@ -40,7 +40,7 @@ route [-v] [-FC] {add|del|flush} ...  Modify routing table for AF.
 
 Display the current routing table:
 
-```
+```bash
 root@ubuntu:~# route
 Kernel IP routing table
 Destination     Gateway         Genmask         Flags Metric Ref    Use Iface
@@ -69,7 +69,7 @@ The Flags column indicates the status of the network node, and the Flags symbols
 
 Adding a gateway / setting a gateway
 
-```
+```text
 route add -net 192.168.2.0 netmask 255.255.255.0 dev eth0
 ```
 

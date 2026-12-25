@@ -69,9 +69,9 @@ sample_name/
 
 RDK S 系列的 Python sample 统一使用 `hbm_runtime` 推理接口，与 RDK X5 的 `hbm_runtime` 接口名称一致，底层依赖不同：RDK S 系列基于 `libhbucp`，RDK X5 基于 `libdnn`。
 
-完整接口参考 👉 [RDK S hbm_runtime Python API 文档](/rdk_s/Algorithm_Application/python-api)
+完整接口参考 [RDK S hbm_runtime Python API 文档](/rdk_s/Algorithm_Application/python-api)
 
-C/C++ 推理接口文档：**UCP（`hb_ucp`）接口文档** 👉 [UCP Overview](https://toolchain.d-robotics.cc/guide/ucp/ucp_overview.html)
+C/C++ 推理接口文档：**UCP（`hb_ucp`）接口文档** [UCP Overview](https://toolchain.d-robotics.cc/guide/ucp/ucp_overview.html)
 
 ### hbm_runtime 基础调用流程
 

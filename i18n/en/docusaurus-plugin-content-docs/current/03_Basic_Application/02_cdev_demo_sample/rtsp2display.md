@@ -19,13 +19,13 @@ Prepare an RDK development board, log in to the desktop via HDMI or VNC
 ### Hardware Connection
 This example does not require a mouse and keyboard, so here we connect an HDMI display, Ethernet cable interface, and power cable
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to `/app/cdev_demo/rtsp2display` location, you can see the rtsp2display example contains 2 files
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# tree
 .
 ├── Makefile
@@ -35,7 +35,7 @@ root@ubuntu:/app/cdev_demo/rtsp2display# tree
 
 ### Compilation and Execution
 We can directly use make in this directory to compile the rtsp2display executable file.
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# tree
 .
 ├── Makefile
@@ -56,7 +56,7 @@ root@ubuntu:/app/cdev_demo/rtsp2display# tree
 
 - **Finally** use the `./decoder2display` command. The default execution result is to decode the 1920x1080.h264 file and display it on the monitor.
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# cp /opt/tros/humble/lib/hobot_codec/config/1920x1080.h264 ./
 root@ubuntu:/app/cdev_demo/rtsp2display# ./live555MediaServer &
         version 1.01 (LIVE555 Streaming Media library version 2020.07.09).
@@ -90,7 +90,7 @@ After executing the above commands, we have effectively started the streaming me
 Similarly, we still need to use the `systemctl stop lightdm` command to stop the display service for optimal display effect.
 
 Then we use the `sudo ./rtsp2display -i rtsp://127.0.0.1/1920x1080.h264 -t tcp` command to decode the h264 file transmitted via rtsp and display it on the connected monitor. The execution effect is as follows:
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# systemctl stop lightdm
 root@ubuntu:/app/cdev_demo/rtsp2display# sudo ./rtsp2display -i rtsp://127.0.0.1/1920x1080.h264 -t tcp
 avformat_open_input ok!
@@ -240,14 +240,14 @@ Could not read frame ---(error 'End of file')
 
 The content displayed on the screen is as follows
 
-![HDMI_IMG](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
+![HDMI_IMG](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
 
 ## Detailed Introduction
 
 ### Example Program Parameter Options Explanation
 
 We can directly execute the target file to confirm the parameter options explanation
-```
+```bash
 root@ubuntu:/app/cdev_demo/rtsp2display# ./rtsp2display 
 Usage: rtsp2display [OPTION...]
 decode2display sample -- An example of streaming video decoding to the display
@@ -270,13 +270,13 @@ then bind the decoder->vps->display pathway, and then transmit the data parsed b
 via vps to the display for display.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_software_arch.png)
 </center>
 
 ### API Process Explanation
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_rtsp2display_api_flow.png)
 </center>
 
 

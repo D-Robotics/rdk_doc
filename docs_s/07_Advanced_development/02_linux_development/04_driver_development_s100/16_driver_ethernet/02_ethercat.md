@@ -1,16 +1,19 @@
 ---
 sidebar_position: 2
 ---
-## EtherCAT使用指南
+
+# EtherCAT
+
+## EtherCAT 使用指南 {#ethercat使用指南}
 :::warning
-<font color="red">**注意：**</font>EtherCAT协议与以太网协议互斥，**无法共存**。
+<font color="red">**注意：**</font>EtherCAT 协议与以太网协议互斥，**无法共存**。
 :::
-1. 启动EtherCAT服务：
-    ```
+1. 启动 EtherCAT 服务：
+    ```bash
     systemctl start ethercat.service
     ```
 2. 使用用户层命令检查主站：
-    ```
+    ```bash
     sudo ethercat master
     # Sample output:
     sunrise@ubuntu:~$ sudo ethercat master
@@ -47,24 +50,24 @@ sidebar_position: 2
       DC reference time: 0
       Application time:  0
     ```
-3. 配置IgH服务自启动：
-   ```
+3. 配置 IgH 服务自启动：
+   ```bash
    sudo cp script/ethercat.service /lib/systemd/system/
    sudo systemctl enable ethercat
    ```
 
-## EtherCAT开发指南
+## EtherCAT 开发指南 {#ethercat开发指南}
 
 ### 软件栈
-地瓜RDK S100 默认提供EtherCAT-IgH 1.5版本软件栈。[EtherCAT-IgH软件栈](https://docs.etherlab.org/ethercat/1.5/pdf/ethercat_doc.pdf)是目前主流的开源EtherCAT主站协议。
+D-RoboticsRDK S100 默认提供 EtherCAT-IgH 1.5 版本软件栈。[EtherCAT-IgH 软件栈](https://docs.etherlab.org/ethercat/1.5/pdf/ethercat_doc.pdf) 是目前主流的开源 EtherCAT 主站协议。
 
-EtherCAT官网：[EtherLab | EtherCAT](https://etherlab.org/en_GB/ethercat)
-EtherCAT开源代码仓库：[Gitlab | EtherLab - EtherCAT](https://gitlab.com/etherlab.org/ethercat)
+EtherCAT 官网：[EtherLab | EtherCAT](https://etherlab.org/en_GB/ethercat)
+EtherCAT 开源代码仓库：[Gitlab | EtherLab - EtherCAT](https://gitlab.com/etherlab.org/ethercat)
 
 ### 编译和部署
-#### Host端构建
-Host端构建支持两种构建方式：
-1. 单独编译debian包并部署
+#### Host 端构建 {#host端构建}
+Host 端构建支持两种构建方式：
+1. 单独编译 debian 包并部署
    ```shell
    # Construct debian package
    ./mk_debs.sh hobot-ethercat
@@ -75,10 +78,10 @@ Host端构建支持两种构建方式：
    dpkg -i /userdata/hobot-ethercat_4.0.4-20250827135836_arm64.deb
    ```
 
-   hobot-ethercat的构建包括内核模块+用户层应用两个大模块。内核模块构建依赖用户本地构建的内核输出物。在用户没有在本地构建过内核时会自动跳过内核模块的构建。
+   hobot-ethercat 的构建包括内核模块+用户层应用两个大模块。内核模块构建依赖用户本地构建的内核输出物。在用户没有在本地构建过内核时会自动跳过内核模块的构建。
 
 2. 整编 \
-   默认rdk-gen构建系统在整编disk镜像后，镜像内会默认集成hobot-ethercat debian 包，内部包括内核模块及用户层应用。
+   默认 rdk-gen 构建系统在整编 disk 镜像后，镜像内会默认集成 hobot-ethercat debian 包，内部包括内核模块及用户层应用。
 
 #### 板端构建
 1. 下载源码：
@@ -106,8 +109,8 @@ Host端构建支持两种构建方式：
    sudo make install
    sudo make modules_install
    ```
-3. 编辑`/usr/local/etc/ethercat.conf`，添加以下内容：
-   ```
+3. 编辑 `/usr/local/etc/ethercat.conf`，添加以下内容：
+   ```text
    MASTER0_DEVICE="eth0" // Device or MAC
    DEVICE_MODULES="generic"
    ```

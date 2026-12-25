@@ -235,4 +235,4 @@ If you encounter issues with the Hobot codec node failing to start, follow these
 
 1. Verify that the tros.b environment has been properly set up.
 2. Check whether the parameters are correct. For details, refer to the Hobot_codec [README.md](https://github.com/D-Robotics/hobot_codec).
-```
+```text

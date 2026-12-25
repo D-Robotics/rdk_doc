@@ -8,7 +8,7 @@ sidebar_position: 2
 目标检测示例是一组位于 `/app/pydev_demo/02_detection_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行目标检测任务。这些示例基于不同的 YOLO 系列模型实现相同的目标检测功能。
 包含的模型示例：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample$ tree -L 1
 .
 ├── 01_ultralytics_yolov5x
@@ -20,20 +20,20 @@ root@ubuntu:/app/pydev_demo/02_detection_sample$ tree -L 1
 ## 效果展示
 四个示例效果一致只是调用的模型不一致,这里给出 YOLOv5X 模型的效果展示,其他 YOLO 系列模型的效果类似。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_running_yolov5x.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_running_yolov5x.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_hw_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/02_detection_sample/` 位置，可以看到包含了四个示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample# tree
 .
 ├── 01_ultralytics_yolov5x
@@ -60,7 +60,7 @@ root@ubuntu:/app/pydev_demo/02_detection_sample# tree
 
 ### 编译以及运行
 Python 示例无需编译，直接运行即可：
-```
+```bash
 cd /app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x
 python ultralytics_yolov5x.py 
 
@@ -77,9 +77,9 @@ python ultralytics_yolo10.py
 ### 执行效果
 <!-- 运行后，程序会加载预训练的 YOLOv3 模型，对 kite.jpg 图像进行目标检测，并生成带有检测框的结果图像 output_image.jpg。 -->
 
-#### YOLOv5X执行效果
+#### YOLOv5X 执行效果 {#yolov5x执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x# python ultralytics_yolov5x.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -93,9 +93,9 @@ root@ubuntu:/app/pydev_demo/02_detection_sample/01_ultralytics_yolov5x# python u
 [Saved] Result saved to: result.jpg
 ```
 
-#### YOLOv11执行效果
+#### YOLOv11 执行效果 {#yolov11执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# python ultralytics_yolo11.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -107,8 +107,8 @@ root@ubuntu:/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11# python ul
 [Saved] Result saved to: result.jpg
 ```
 
-#### YOLOv8执行效果
-```
+#### YOLOv8 执行效果 {#yolov8执行效果}
+```bash
 root@ubuntu:/app/pydev_demo/02_detection_sample/03_ultralytics_yolov8# python ultralytics_yolov8.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -122,8 +122,8 @@ root@ubuntu:/app/pydev_demo/02_detection_sample/03_ultralytics_yolov8# python ul
 ```
 
 
-#### YOLOv10执行效果
-```
+#### YOLOv10 执行效果 {#yolov10执行效果}
+```bash
 root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python ultralytics_yolo10.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -147,7 +147,7 @@ root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python u
 | `--test-img` | 输入测试图像路径 | str | `kite.jpg` |
 | `--label-file` | 类别标签路径（每行一个类别） | str | `coco_classes.names` |
 | `--img-save-path` | 检测结果图像保存路径 | str | `result.jpg` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--nms-thres` | 非极大值抑制（NMS）阈值 | float | `0.45` |
 | `--score-thres` | 置信度阈值 | float | `0.25` |
@@ -166,7 +166,7 @@ root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python u
 本部分介绍目标检测示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向,由于四个示例的架构相同，这里只给出一个软件架构图。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_software_arch.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载预编译的模型文件
@@ -183,7 +183,7 @@ root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python u
 本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。由于四个示例的调用接口基本一致，这里只给出一个 API 流程说明图
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_02_detect_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`
@@ -228,7 +228,7 @@ root@ubuntu:~/app/pydev_demo/02_detection_sample/04_ultralytics_yolo10# python u
 
 11. `draw_boxes(image, detections, class_names)`
 
-    绘制检测结果，输入：图像、检测框、类别ID、置信度、类别列表、颜色映射
+    绘制检测结果，输入：图像、检测框、类别 ID、置信度、类别列表、颜色映射
 
 
 ### FAQ

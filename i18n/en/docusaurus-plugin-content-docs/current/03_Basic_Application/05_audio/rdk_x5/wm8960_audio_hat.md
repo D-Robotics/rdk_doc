@@ -143,7 +143,7 @@ tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
 - Simultaneous headphone and speaker playback
-```
+```shell
 tinymix -D  0 set 'Headphone Playback Volume' 80,80
 tinymix -D  0 set 'Playback Volume' 220,220
 tinymix -D  0 set 'Speaker DC Volume' 4
@@ -153,7 +153,7 @@ tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
 - Headphone playback only (speaker muted)
-```
+```shell
 tinymix -D  0 set 'Headphone Playback Volume' 115,115
 tinymix -D  0 set 'Speaker Playback Volume' 0,0
 tinymix -D  0 set 'Playback Volume' 244,244

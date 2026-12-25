@@ -53,7 +53,7 @@ sunrise@ubuntu:/# cat /sys/class/boardinfo/ddr_type
 LPDDR5
 ```
 
-Currently, the RDKS100 DDR frequency is 6400 MHz.
+Currently, the RDK S100 DDR frequency is 6400 MHz.
 
 **2.** Ensure the `stream` test file exists under `/app/chip_base_test/08_ddr_bandwidth/`. If not present, recompile it in this directory:
 

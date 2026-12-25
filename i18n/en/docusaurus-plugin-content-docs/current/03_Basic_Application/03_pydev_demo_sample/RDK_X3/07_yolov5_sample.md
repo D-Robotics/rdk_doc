@@ -10,20 +10,20 @@ The YOLOv5 sample under `/app/pydev_demo/07_yolov5_sample/` demonstrates object 
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_runing.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_yolov5_sample# tree
 .
 ├── coco_classes.names
@@ -33,13 +33,13 @@ root@ubuntu:/app/pydev_demo/07_yolov5_sample# tree
 
 ### Build and run
 
-```
+```bash
 python3 test_yolov5.py
 ```
 
 ### Sample output
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_yolov5_sample# ./test_yolov5.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -93,7 +93,7 @@ No arguments; uses `kite.jpg` by default.
 5. Draw and save  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_yolov5_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_yolov5_sample_software_arch.png)
 </center>
 
 ### API flow
@@ -106,7 +106,7 @@ No arguments; uses `kite.jpg` by default.
 6. Draw and save  
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_yolov5_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_07_yolov5_sample_api_flow.png)
 </center>
 
 ### FAQ

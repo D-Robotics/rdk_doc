@@ -10,7 +10,7 @@ The MIPI camera sample is a **Python API** example under `/app/pydev_demo/03_mip
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_runing.png)
 
 ## Hardware setup
 
@@ -20,7 +20,7 @@ The MIPI camera sample is a **Python API** example under `/app/pydev_demo/03_mip
 3. HDMI cable to a display  
 4. Power and Ethernet  
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_hw_connect.png)
 
 ## Quick start
 
@@ -49,13 +49,13 @@ No arguments are required; the on-board MIPI camera is detected automatically.
 5. Real-time loop: grab frame → infer → post-process → draw → print FPS  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_software_arch.png)
 </center>
 
 ### API flow
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_api_flow.png)
 </center>
 
 ### FAQ

@@ -2,19 +2,19 @@
 sidebar_position: 3
 ---
 
-# 5.5.3 breakpad使用
+# 5.5.3 breakpad 使用 {#553-breakpad使用}
 
 ## 功能背景
 
-Breakpad是一个比Linux core机制更强大的、用于记录程序崩溃时信息的工具套件，可用来查看被strip，也就是被剔除了编译器调试信息的应用程序的崩溃信息。在程序崩溃时，将崩溃信息记录在一个小巧的“ minidump”文件中，将其发送回服务器。并且可以从这些minidump和符号文件来生成C和C++堆栈跟踪。
+Breakpad 是一个比 Linux core 机制更强大的、用于记录程序崩溃时信息的工具套件，可用来查看被 strip，也就是被剔除了编译器调试信息的应用程序的崩溃信息。在程序崩溃时，将崩溃信息记录在一个小巧的“ minidump”文件中，将其发送回服务器。并且可以从这些 minidump 和符号文件来生成 C 和 C++堆栈跟踪。
 
 ## 前置条件
 
-Breakpad位于[代码仓库](https://github.com/D-Robotics/breakpad.git)，分支为develop，目录内包含了经过交叉编译，可在RDK上运行的bin，lib，includes等文件夹，分别包含了breakpad工具，静态链接库，头文件等内容。
+Breakpad 位于 [代码仓库](https://github.com/D-Robotics/breakpad.git)，分支为 develop，目录内包含了经过交叉编译，可在 RDK 上运行的 bin，lib，includes 等文件夹，分别包含了 breakpad 工具，静态链接库，头文件等内容。
 
 ## 任务内容
-### 1. 创建、编译并运行test程序
-下载源码后，在Breakpad目录下新建测试程序 test.cpp，并编译为可执行程序 test，其中要带上 -g 选项。新建目录 /tmp，再运行可执行程序 test
+### 1. 创建、编译并运行 test 程序 {#1-创建编译并运行test程序}
+下载源码后，在 Breakpad 目录下新建测试程序 test.cpp，并编译为可执行程序 test，其中要带上 -g 选项。新建目录 /tmp，再运行可执行程序 test
 
 ```c++
 //  test.cpp
@@ -54,9 +54,9 @@ Dump path: /tmp/4113ab89-7169-49df-963945b3-383e8364.dmp
 Segmentation fault
 ```
 
-### 2. 使用breakpad生成dump文件  
+### 2. 使用 breakpad 生成 dump 文件 {#2-使用breakpad生成dump文件}
 
-赋予程序可执行权限, 使用 dump_sys工具把可执行程序 test的symbols信息dump为test.sym文件
+赋予程序可执行权限, 使用 dump_sys 工具把可执行程序 test 的 symbols 信息 dump 为test.sym文件
 
 ```shell
 root@ubuntu:~/cc_ws/tros_ws/src/tools/breakpad# chmod +x ./bin/*
@@ -72,7 +72,7 @@ root@ubuntu:~/cc_ws/tros_ws/src/tools/breakpad# mkdir -p ./symbols/test/3816BF71
 root@ubuntu:~/cc_ws/tros_ws/src/tools/breakpad# cp test.sym ./symbols/test/3816BF7138E87673BEE70E2C86F5FAC80 
 ```
 
-运行可执行程序test，生成 minidump.dmp文件，运行下面的命令，可得到程序的堆栈信息。注意 .dmp文件名可能不同，这里的是第一步生成的dmp文件
+运行可执行程序 test，生成 minidump.dmp文件，运行下面的命令，可得到程序的堆栈信息。注意 .dmp 文件名可能不同，这里的是第一步生成的 dmp 文件
 
 ```shell
 root@ubuntu:~/cc_ws/tros_ws/src/tools/breakpad# ./bin/minidump_stackwalk /tmp/4113ab89-7169-49df-963945b3-383e8364.dmp ./symbols
@@ -80,7 +80,7 @@ root@ubuntu:~/cc_ws/tros_ws/src/tools/breakpad# ./bin/minidump_stackwalk /tmp/41
 
 ### 3. 分析
 
- 上一节第四步的命令的输出结果如下所示，可以看到程序在test.cpp的第11行崩溃，符合程序的预期。
+ 上一节第四步的命令的输出结果如下所示，可以看到程序在test.cpp的第 11 行崩溃，符合程序的预期。
 
 ```text
 Thread 0 (crashed)
@@ -125,7 +125,7 @@ Thread 0 (crashed)
 
 ## 本节总结
 
-本章节介绍了如何使用breakpad框架生成崩溃文件并分析堆栈信息。应用程序通过指定dump文件生成的目录，并注册崩溃时的回调函数完成breakpad的初始化。
-再使用breakpad的dump_syms工具生成symbol文件，同时创建symbol目录。最后利用minidump_stackwalk工具解析出dump文件并分析堆栈信息。
+本章节介绍了如何使用 breakpad 框架生成崩溃文件并分析堆栈信息。应用程序通过指定 dump 文件生成的目录，并注册崩溃时的回调函数完成 breakpad 的初始化。
+再使用 breakpad 的 dump_syms 工具生成 symbol 文件，同时创建 symbol 目录。最后利用 minidump_stackwalk 工具解析出 dump 文件并分析堆栈信息。
 
-更详细的内容可以参考breakpad官方网站：https://chromium.googlesource.com/breakpad/breakpad/
+更详细的内容可以参考 breakpad 官方网站：https://chromium.googlesource.com/breakpad/breakpad/

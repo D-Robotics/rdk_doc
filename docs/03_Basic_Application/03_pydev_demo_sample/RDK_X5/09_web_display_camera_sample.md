@@ -10,7 +10,7 @@ Web 显示摄像头示例是一个位于 `/app/pydev_demo/09_web_display_camera_
 ## 效果展示
 运行后通过浏览器访问开发板 IP 地址，可在 Web 页面实时查看摄像头画面和检测结果。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_running.png)
 
 ## 硬件准备
 
@@ -19,14 +19,14 @@ Web 显示摄像头示例是一个位于 `/app/pydev_demo/09_web_display_camera_
 2. 连接官方适配的 MIPI 摄像头
 3. 连接网线到开发板
 4. 连接电源线
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_hw_connect.png)
 
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/09_web_display_camera_sample/` 位置，可以看到 Web 显示摄像头示例包含以下文件：
-```
+```bash
 root@ubuntu:/app/pydev_demo/09_web_display_camera_sample# tree
 .
 ├── coco_classes.names
@@ -79,7 +79,7 @@ python mipi_camera_web_yolov5x.py
 运行后，程序会启动 Web 服务，可以通过浏览器访问开发板的 IP 地址查看实时视频流和目标检测结果。
 
 在浏览器中访问 http:// 开发板 IP ，默认的是 http://192.168.127.10。
-![pydev_05_wb_disp_web_img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_web_img.png)
+![pydev_05_wb_disp_web_img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_web_img.png)
 
 点击浏览器中显示的 `web Display` ，即可看到实时视频流和目标检测结果，效果可以查看文章开头的 [效果展示小节](#效果展示)
 
@@ -92,7 +92,7 @@ python mipi_camera_web_yolov5x.py
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | `--model-path` | BPU 量化模型路径（`.bin`） | str | `/app/model/basic/yolov5x_672x672_nv12.bin` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--label-file` | 类别标签文件路径 | str | `coco_classes.names` |
 | `--nms-thres` | 非极大值抑制的 IoU 阈值 | float | `0.45` |
@@ -103,7 +103,7 @@ python mipi_camera_web_yolov5x.py
 本部分介绍 Web 显示摄像头示例的软件架构和工作流程，说明程序从初始化到 Web 推送的完整执行过程，帮助理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_cam_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_cam_software_arch.png)
 </center>
 
 
@@ -138,7 +138,7 @@ Web 显示摄像头示例涉及的不仅仅是 mipi_camera_web.py 源码 ， 还
 本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_01_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_01_flow.png)
 </center>
 
 1. `load_class_names(class_file)`

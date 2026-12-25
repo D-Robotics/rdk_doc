@@ -10,7 +10,7 @@ The Web Display Camera example is a **Python interface** development code exampl
 ## Effect Demonstration
 After running, access the development board's IP address via a browser to view the camera feed and detection results in real time on the web page.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_running.png)
 
 ## Hardware Preparation
 
@@ -19,13 +19,13 @@ After running, access the development board's IP address via a browser to view t
 2. Connect the officially adapted MIPI camera.
 3. Connect an Ethernet cable to the development board.
 4. Connect the power cable.
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_hw_connect.png)
 
 ## Quick Start
 
 ### Code Location on the Board
 Navigate to `/app/pydev_demo/09_web_display_camera_sample/` to see that the Web Display Camera example includes the following files:
-```
+```bash
 root@ubuntu:/app/pydev_demo/09_web_display_camera_sample# tree
 .
 ├── coco_classes.names
@@ -77,7 +77,7 @@ python mipi_camera_web_yolov5x.py
 After running, the program starts a web service. You can access the development board's IP address via a browser to view the real-time video stream and object detection results.
 
 In the browser, visit http://development-board-IP, defaulting to http://192.168.127.10.
-![pydev_05_wb_disp_web_img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_web_img.png)
+![pydev_05_wb_disp_web_img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_web_img.png)
 
 Click on `web Display` shown in the browser to see the real-time video stream and object detection results. The effect can be seen in the [Effect Demonstration section](#effect-demonstration) at the beginning of the article.
 
@@ -101,7 +101,7 @@ This example supports command-line parameter configuration. If no parameters are
 This section introduces the software architecture and workflow of the Web Display Camera example, describing the complete execution process from initialization to web push, helping to understand the overall code structure and data flow.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_cam_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_wb_disp_cam_software_arch.png)
 </center>
 
 The Web Display Camera example involves not only the `mipi_camera_web.py` source code but also the Nginx server and web receiver. Therefore, the software architecture is slightly more complex than previous examples and includes the following core components:
@@ -122,7 +122,7 @@ The Web Display Camera example involves not only the `mipi_camera_web.py` source
 This section lists the main API interfaces used in the example program, explaining the functionality, input parameters, and return values of each interface to help developers quickly understand the code implementation details and interface invocation methods.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_01_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_11_01_flow.png)
 </center>
 
 1. `load_class_names(class_file)`

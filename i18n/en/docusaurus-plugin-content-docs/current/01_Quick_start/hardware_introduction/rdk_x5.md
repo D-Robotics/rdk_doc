@@ -27,9 +27,9 @@ RDK X5 provides various functional interfaces, including Ethernet, USB, camera, 
 
 | No. | Function                       | No. | Function                  | No. | Function                  |
 | --- | ------------------------------ | --- | ------------------------- | --- | ------------------------- |
-| 1   | Power Interface (USB Type C)   | 2   | RTC Battery Interface<br/>(The pin closer to PWR is B+, the other pin is GND)     | 3   | QuickLink Port (USB Type C) |
+| 1   | Power Interface (USB Type-C)   | 2   | RTC Battery Interface<br/>(The pin closer to PWR is B+, the other pin is GND)     | 3   | QuickLink Port (USB Type-C) |
 | 4   | Debug Serial Port (Micro USB)  | 5   | Dual MIPI Camera Ports    | 6   | Gigabit Ethernet Port with PoE |
-| 7   | 4 USB 3.0 Type A Ports         | 8   | High-Speed CAN FD Interface | 9   | 40-pin GPIO Interface           |
+| 7   | 4 USB 3.0 Type-A Ports         | 8   | High-Speed CAN FD Interface | 9   | 40-pin GPIO Interface           |
 | 10  | HDMI Display Interface         | 11  | Multi-standard Headphone Jack | 12 | Onboard Wi-Fi Antenna     |
 | 13  | TF Card Interface (Bottom)     | 14  | LCD Display Interface (MIPI DSI) |     |                          |
 
@@ -64,7 +64,7 @@ Interfaces output through IO carrier board with peripheral components include:
 | 5   | USB 3.0 HOST interfaces x2    | 13  | RTC battery interface           | 21  | HDMI interface                   |
 | 6   | Gigabit Ethernet port         | 14  | CAN termination resistor switch | 22  | Debug port, USB-to-serial (rear) |
 | 7   | Fan interface                 | 15  | CAN bus interface               | 23  | Sleep button                     |
-| 8   | POE interface                 | 16  | Functional control IO header    | 24  | Power switch                     |
+| 8   | PoE interface                 | 16  | Functional control IO header    | 24  | Power switch                     |
 
 </TabItem>
 </Tabs>
@@ -91,7 +91,7 @@ The core board provides a 300-pin high-speed expansion interface, which can flex
 
 During installation, it is essential to ensure the correct orientation and alignment to avoid damage to the connectors on the core module or the carrier board.
 
-![img-20250418-111059](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/img-20250418-111059-en.png)
+![img-20250418-111059](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/img-20250418-111059-en.png)
 
 Module installation steps:
 
@@ -107,12 +107,12 @@ Module installation steps:
 <Tabs groupId="rdk-type">
 <TabItem value="x5" label="RDK X5">
 
-The development board provides a USB Type C interface (No. 1) as the power interface. It requires a **5V/5A** power adapter for supplying power to the board. Once the adapter is connected, the **green power indicator** and the **orange indicator** will blink, indicating normal power supply.
+The development board provides a USB Type-C interface (No. 1) as the power interface. It requires a **5V/5A** power adapter for supplying power to the board. Once the adapter is connected, the **green power indicator** and the **orange indicator** will blink, indicating normal power supply.
 
 </TabItem>
 <TabItem value="x5md" label="RDK X5 Module">
 
-The development board provides a USB Type C interface (No. 1) as the power interface. It requires a **5V/5A** power adapter for supplying power to the board. Once the adapter is connected, the **green power indicator** and the **orange indicator** will light up, indicating normal power supply.
+The development board provides a USB Type-C interface (No. 1) as the power interface. It requires a **5V/5A** power adapter for supplying power to the board. Once the adapter is connected, the **green power indicator** and the **orange indicator** will light up, indicating normal power supply.
 
 </TabItem>
 </Tabs>
@@ -207,8 +207,8 @@ The development board supports multiple USB interface extensions to accommodate 
 
 | Interface Type     | Interface No. | Quantity | Description                                                     |
 | ------------------ | ------------- | -------- | --------------------------------------------------------------- |
-| USB 2.0 Type C     | No. 3         | 1 port   | USB Device mode for ADB, Fastboot, system flashing, etc.        |
-| USB 3.0 Type A     | No. 7         | 4 ports  | USB Host mode for connecting USB 3.0 peripherals, expanding 4 USB ports through a hub. |
+| USB 2.0 Type-C     | No. 3         | 1 port   | USB Device mode for ADB, Fastboot, system flashing, etc.        |
+| USB 3.0 Type-A     | No. 7         | 4 ports  | USB Host mode for connecting USB 3.0 peripherals, expanding 4 USB ports through a hub. |
 
 </TabItem>
 <TabItem value="x5md" label="RDK X5 Module">
@@ -217,8 +217,8 @@ The development board supports multiple USB interface extensions to accommodate 
 
 | Interface Type     | Interface No. | Quantity | Description                                                     |
 | ------------------ | ------------- | -------- | --------------------------------------------------------------- |
-| USB 2.0 Type C     | No. 3         | 1 port   | USB Device mode for ADB, Fastboot, system flashing, etc.        |
-| USB 3.0 Type A     | No. 4 & 5         | 4 ports  | USB Host mode for connecting USB 3.0 peripherals, expanding 4 USB ports through a hub. |
+| USB 2.0 Type-C     | No. 3         | 1 port   | USB Device mode for ADB, Fastboot, system flashing, etc.        |
+| USB 3.0 Type-A     | No. 4 & 5         | 4 ports  | USB Host mode for connecting USB 3.0 peripherals, expanding 4 USB ports through a hub. |
 
 ### USB 2.0 interface to HOST mode
 
@@ -229,15 +229,15 @@ The development board can be shorted (No. 2) to switch the USB 2.0 interface to 
 
 ### Connecting USB Flash Drives
 
-The USB Type A ports (Interface 7) support USB flash drives, which will be automatically detected and mounted. The default mount directory is `/media/sda1`.
+The USB Type-A ports (Interface 7) support USB flash drives, which will be automatically detected and mounted. The default mount directory is `/media/sda1`.
 
 ### Connecting USB-to-Serial Adapters
 
-The USB Type A ports (Interface 7) support USB-to-serial adapters, which will be automatically detected and create device nodes such as `/dev/ttyUSB*` or `/dev/ttyACM*` (where the asterisk represents a number starting from 0). Refer to the [40-pin UART Usage](../../03_Basic_Application/03_40pin_user_guide/uart.md#40pin_uart_usage) section for details.
+The USB Type-A ports (Interface 7) support USB-to-serial adapters, which will be automatically detected and create device nodes such as `/dev/ttyUSB*` or `/dev/ttyACM*` (where the asterisk represents a number starting from 0). Refer to the [40-pin UART Usage](../../03_Basic_Application/03_40pin_user_guide/uart.md#40pin_uart_usage) section for details.
 
 ### Connecting USB Cameras
 
-The USB Type A ports support USB cameras, which will be automatically detected and create device nodes such as `/dev/video0`.
+The USB Type-A ports support USB cameras, which will be automatically detected and create device nodes such as `/dev/video0`.
 
 ##  IO Voltage Selection
 
@@ -411,7 +411,7 @@ The RDK X5 provides a CAN FD interface for CAN and CAN FD communication. Refer t
 
 The RDK X5 Module development board provides a CAN FD interface (interface No. 15) and a CAN termination resistor switch (interface No. 14).
 For high-speed communication, both termination resistors should be enabled to prevent signal reflections and improve noise immunity.
-This setup supports both CAN and CAN FD communication. For detailed information, please refer to the relevant documentation. [CAN使用](../../07_Advanced_development/01_hardware_development/rdk_x5/can.md)
+This setup supports both CAN and CAN FD communication. For detailed information, please refer to the relevant documentation. [CAN 使用](../../07_Advanced_development/01_hardware_development/rdk_x5/can.md)
 
 </TabItem>
 </Tabs>
@@ -457,7 +457,7 @@ All IO pins on the 40-pin header support switching between 3.3V and 1.8V voltage
 | J7/J8/J10 | FPC-05F-22PH20 | XUNPU | CAM Interface, MIPI DSI |
 | J15 | WAFER-SH1.0-4PLB | XUNPU | Fan Interface |
 | J18 | WAFER-SH1.0-3PLB | XUNPU | CAN |
-| J20 | PH2.54-01-02PZS | XUNPU | POE |
+| J20 | PH2.54-01-02PZS | XUNPU | PoE |
 
 </TabItem>
 </Tabs>

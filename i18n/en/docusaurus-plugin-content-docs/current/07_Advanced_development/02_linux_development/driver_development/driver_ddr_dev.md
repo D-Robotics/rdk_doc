@@ -41,25 +41,25 @@ Download `xj3_ddr_stress_gcc9.3.tar.gz` from the corresponding SDK version direc
 
 3. Uncompress the test file
 
-```
+```bash
 tar -zxvf xj3_ddr_stress_gcc9.3.tar.gz
 ```
 
 4. Grant permission to the xj3_ddr_stress folder
 
-```
+```bash
 chmod 777 xj3_ddr_stress
 ```
 
 5. Enter the directory "cd xj3_ddr_stress"
 
-```
+```bash
 cd xj3_ddr_stress 
 ```
 
 6. Set CPU mode and frequency reduction temperature
 
-```
+```bash
 # If the device restarts, these two commands need to be configured again
 echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor 
 echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
@@ -67,7 +67,7 @@ echo 105000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_1_temp
 
 7. Execute the stress test script, run cpu test and bpu test in the background
 
-```
+```bash
 sh ./scripts/xj3-stress.sh
 ```
 
@@ -77,7 +77,7 @@ sh ./scripts/xj3-stress.sh
 
 9. The cpu test log is stored in /userdata/cpu-stress.log, check the current running status
 
-```
+```bash
 # It will be printed every 10 seconds
 tail /userdata/cpu-stress.log
 ```
@@ -88,7 +88,7 @@ Note: The program runs continuously for 48 hours by default (as shown in the fig
 
 10. The bpu test log is stored in /userdata/bpu-stress.log, check the current running status
 
-```
+```bash
 # As long as the log is being updated, it is still testing, it runs continuously by default
 tail /userdata/bpu-stress.log
 ```

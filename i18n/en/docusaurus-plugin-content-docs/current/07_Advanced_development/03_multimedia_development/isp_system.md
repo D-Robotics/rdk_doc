@@ -2685,7 +2685,7 @@ int HB_ISP_GetAfStatus(uint8_t pipeId, ISP_AF_STATUS_E *pstAfStatusAttr);
 ```
 【功能描述】
 
-获取af状态
+获取 af 状态
 
 【参数描述】
 
@@ -2713,7 +2713,7 @@ int HB_ISP_GetAfInfo(uint8_t pipeId, ISP_AF_LENS_INFO_S *ptrLenInfo);
 ```
 【功能描述】
 
-获取af信息
+获取 af 信息
 
 AF_MANUAL_CONTROL
 
@@ -5306,4 +5306,4 @@ AE_ZONE_WGHT_VER follows a similar pattern for the horizontal axis, with the LUT
 
 **Sample ISP Code Reference:**
 
-The ISP (Image Signal Processor) system code reference can be found in the [sample_isp](./multimedia_samples#sample_isp) section.
+The ISP (Image Signal Processor) system code reference can be found in the [sample_isp](./multimedia_samples.md#sample_isp) section.

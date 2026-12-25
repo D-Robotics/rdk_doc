@@ -2,9 +2,9 @@
 sidebar_position: 4
 ---
 
-# GPIO使用
+# GPIO 使用 {#gpio使用}
 
-S100 Acore芯片内中共有3个sys有gpio设备，分别是peri, cam和video，每个设备最多有32个gpio引脚，并且每个gpio引脚都支持中断。
+S100 Acore 芯片内中共有 3 个 sys 有 gpio 设备，分别是 peri, cam 和 video，每个设备最多有 32 个 gpio 引脚，并且每个 gpio 引脚都支持中断。
 
 ![gpio_devs](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/gpio_devs.png)
 
@@ -20,25 +20,25 @@ GPIO_DWAPB
 
 ![image-GPIO_MENUCONFIG](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_x5/GPIO_MENUCONFIG.png)
 
-### 内核DTS配置
+### 内核 DTS 配置 {#内核dts配置}
 
-S100 GPIO控制器的设备树定义位于SDK包的kernel文件夹下的arch/arm64/boot/dts/hobot/drobot-s100-soc.dtsi文件内。
+S100 GPIO 控制器的设备树定义位于 SDK 包的 kernel 文件夹下的arch/arm64/boot/dts/hobot/drobot-s100-soc.dtsi文件内。
 
 :::info 备注
-s100.dtsi中的节点主要声明SoC共有特性，和具体电路板无关，一般情况下不用修改。
+s100.dtsi中的节点主要声明 SoC 共有特性，和具体电路板无关，一般情况下不用修改。
 :::
 
-## GPIO使用
+## GPIO 使用 {#gpio使用-1}
 
 ### Kernel Space
 
-#### DTS配置
+#### DTS 配置 {#dts配置}
 
-s100所有引脚的GPIO配置位于SDK包的kernel文件夹下路径为`arch/arm64/boot/dts/hobot/drobot-s100-soc.dtsi`的文件内。
+s100 所有引脚的 GPIO 配置位于 SDK 包的 kernel 文件夹下路径为 `arch/arm64/boot/dts/hobot/drobot-s100-soc.dtsi` 的文件内。
 
-用户需要配置特定引脚为GPIO功能时，可以直接引用预定义GPIO配置：
+用户需要配置特定引脚为 GPIO 功能时，可以直接引用预定义 GPIO 配置：
 
-GPIO设备树节点的属性命名方式一般为`<names>-gpios`或`<names>-gpio`，举例如下：
+GPIO 设备树节点的属性命名方式一般为 `<names>-gpios` 或 `<names>-gpio`，举例如下：
 
 ```c
 /**
@@ -82,9 +82,9 @@ int gpio_to_irq(unsigned int gpio);
 
 #### 控制接口
 
-在用户层可以使用/sys/class/gpio节点来进行相关gpio的操作。
+在用户层可以使用/sys/class/gpio节点来进行相关 gpio 的操作。
 
-在sys节点下存在如下节点：
+在 sys 节点下存在如下节点：
 
 ```shell
 #申请gpio
@@ -113,21 +113,21 @@ cat /sys/kernel/debug/gpio
 cat /sys/kernel/debug/pinctrl/<pinctrl_dev>/gpio-ranges
 ```
 
-### sysfs接口介绍
+### sysfs 接口介绍 {#sysfs接口介绍}
 
 #### export&unexport
 
 /sys/class/gpio/export和/sys/class/gpio/unexport，这两个节点只能写不能读。
 
-用户程序通过写入gpio的编号来向内核申请将某个gpio的控制权导出到用户空间，前提是没有内核代码申请这个gpio端口，如用户申请编号为480的GPIO的命令：
+用户程序通过写入 gpio 的编号来向内核申请将某个 gpio 的控制权导出到用户空间，前提是没有内核代码申请这个 gpio 端口，如用户申请编号为 480 的 GPIO 的命令：
 
 ``` {.shell}
 echo 480 > export
 ```
 
-上述操作会为480号gpio创建一个节点gpio480，此时/sys/class/gpio目录下边生成一个gpio480的目录。
+上述操作会为 480 号 gpio 创建一个节点 gpio480，此时/sys/class/gpio目录下边生成一个 gpio480 的目录。
 
-/sys/class/gpio/unexport和导出的效果相反，比如移除gpio480这个节点操作命令：
+/sys/class/gpio/unexport和导出的效果相反，比如移除 gpio480 这个节点操作命令：
 
 ``` {.shell}
 echo 480 > unexport #该操作将会移除gpio480这个节点，释放序号为480的gpio。
@@ -135,19 +135,19 @@ echo 480 > unexport #该操作将会移除gpio480这个节点，释放序号为4
 
 #### direction
 
-其中direction表示gpio端口的方向，读取结果是in或out。也可以对该文件进行写操作，写入out时该gpio设为输出，写入in时该gpio设为输入。
+其中 direction 表示 gpio 端口的方向，读取结果是 in 或 out。也可以对该文件进行写操作，写入 out 时该 gpio 设为输出，写入 in 时该 gpio 设为输入。
 
 #### value
 
-当设置dir为in时，cat value表示输入的值(0-低，1-高)。
+当设置 dir 为 in 时，cat value 表示输入的值(0-低，1-高)。
 
-当设置dir为out时，可以向value中echo 1/0，分别表示输入高低电平。
+当设置 dir 为 out 时，可以向 value 中 echo 1/0，分别表示输入高低电平。
 
 #### edge
 
-用户层设置中断时，direction需要设置为in，然后向edge中设置相应的值。
+用户层设置中断时，direction 需要设置为 in，然后向 edge 中设置相应的值。
 
-| edge的值 | 含义 |
+| edge 的值 | 含义 |
 | --- | --- |
 | none | 表示引脚为输入，不是中断引脚 |
 | rising | 表示引脚为中断输入，上升沿触发 |
@@ -160,7 +160,7 @@ echo 480 > unexport #该操作将会移除gpio480这个节点，释放序号为4
 cat /sys/kernel/debug/gpio
 ```
 
-查询上述节点，可以获取到当前系统中正在使用的gpio和所处的状态（in，out，IRQ）。
+查询上述节点，可以获取到当前系统中正在使用的 gpio 和所处的状态（in，out，IRQ）。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/gpio
@@ -186,23 +186,23 @@ gpio-503 (                    |io-ext-reset        ) out lo
 root@ubuntu:~#
 ```
 
-### 确定gpio-index
+### 确定 gpio-index {#确定gpio-index}
 
 kernel_index = base + offset，base 通过 "/sys/class/gpio"
-或者"/sys/kernel/debug/gpio" 获取，offset通过dts获取。
+或者"/sys/kernel/debug/gpio" 获取，offset 通过 dts 获取。
 
-以pin sensor8_err为例：通过查看
-drobot-s100-pinctrl.dtsi，可以知道sensor8_err对应的gpio chip是
-video_port0: gpio\@360b0000，对应的offset是 13。
+以 pin sensor8_err 为例：通过查看
+drobot-s100-pinctrl.dtsi，可以知道 sensor8_err 对应的 gpio chip 是
+video_port0: gpio\@360b0000，对应的 offset 是 13。
 查看/sys/kernel/debug/gpio，可知"video_port0:
-gpio\@360b0000"对应的base是439 则sensor8_err 对应的gpio kernel
-index是：439+13 = 452
+gpio\@360b0000"对应的 base 是 439 则 sensor8_err 对应的 gpio kernel
+index 是：439+13 = 452
 
-### 查看drobot-s100-pinctrl.dtsi，获取offset和base
+### 查看drobot-s100-pinctrl.dtsi，获取 offset 和 base {#查看drobot-s100-pinctrldtsi获取offset和base}
 
-下面设备树可知sensor8_err对应video_sensor8_err，对应的gpio
-chip是"video_port0: gpio\@360b0000"。
-video_gnss_int的offset为0，递增计数，则video_sensor8_err的offset为13。
+下面设备树可知 sensor8_err 对应 video_sensor8_err，对应的 gpio
+chip 是"video_port0: gpio\@360b0000"。
+video_gnss_int 的 offset 为 0，递增计数，则 video_sensor8_err 的 offset 为 13。
 
 ``` {.shell}
 pinctrl_video: pinctrl@36090000 {
@@ -238,7 +238,7 @@ pinctrl_video: pinctrl@36090000 {
 ```
 
 如这行：gpiochip3: GPIOs 439-455, parent: platform/360b0000.gpio,
-360b0000.gpio: "GPIOs 439-455"代表base是439
+360b0000.gpio: "GPIOs 439-455"代表 base 是 439
 
 ``` {.shell}
 cat /sys/kernel/debug/gpio

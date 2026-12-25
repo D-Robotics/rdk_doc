@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 ## Feature Introduction
 
-DOSOD (Decoupled Open-Set Object Detector) [https://github.com/D-Robotics-AI-Lab/DOSOD] is Digua's self-developed open-vocabulary object detection method. By leveraging input textual features for reparameterization, it enables zero-shot modification of object detection categories—a key distinction from conventional detectors.
+DOSOD (Decoupled Open-Set Object Detector) [https://github.com/D-Robotics-AI-Lab/DOSOD] is D-Robotics's self-developed open-vocabulary object detection method. By leveraging input textual features for reparameterization, it enables zero-shot modification of object detection categories—a key distinction from conventional detectors.
 
 Code repository: (https://github.com/D-Robotics/hobot_dosod)
 

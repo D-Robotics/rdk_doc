@@ -5,14 +5,14 @@ sidebar_position: 14
 
 ## Code Path
 
-```
+```text
 drivers/watchdog/hobot_wdt.c # watchdog driver source file
 include/linux/watchdog.h # watchdog driver header file
 ```
 
 ## DTS Configuration
 
-```
+```dts
 /* arch/arm64/boot/dts/hobot/hobot-xj3.dtsi */
 watchdog: watchdog@0xA1002000 {
     compatible = "hobot,hobot-wdt";
@@ -41,7 +41,7 @@ watchdog: watchdog@0xA1002000 {
 
 ## Kernel Configuration
 
-```
+```bash
 /* arch/arm64/configs/xj3_debug_defconfig */
 CONFIG_WATCHDOG=y
 CONFIG_WATCHDOG_CORE=y
@@ -92,7 +92,7 @@ CONFIG_HOBOT_WATCHDOG_ENABLE=y/*Enable this option for the system to automatical
 
 ## Usage Example
 
-```
+```cpp
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h> //UNIX standard function definitions

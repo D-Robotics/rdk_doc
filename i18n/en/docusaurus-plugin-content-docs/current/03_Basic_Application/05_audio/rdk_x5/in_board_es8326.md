@@ -55,13 +55,13 @@ From the above, you can confirm that sound card 0 is the on-board sound card; th
 Execute the following command:
 
 
-```
+```text
 arecord -Dhw:0,0 -c 2 -r 48000 -f S24_LE -t wav -d 10 /userdata/record1.wav
 ```
 
 The output is as follows, indicating that the audio file should be recorded normally:
 
-```
+```text
 Recording WAVE '/userdata/record1.wav' : Signed 24 bit Little Endian, Rate 48000 Hz, Stereo
 ```
 
@@ -71,13 +71,13 @@ Observe the normal recording log on the screen. Wait approximately 10 seconds (t
 
 Execute the following command:
 
-```
+```text
 aplay -D hw:0,0 /userdata/record1.wav
 ```
 
 The output is as follows, and the audio file should now play normally:
 
-```
+```text
 Playing WAVE '/userdata/record1.wav' : Signed 24 bit Little Endian, Rate 48000 Hz, Stereo
 ```
 Under normal circumstances, you should be able to hear the recently recorded sound through the headphones.

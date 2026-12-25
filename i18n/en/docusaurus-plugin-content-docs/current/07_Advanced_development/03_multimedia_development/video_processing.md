@@ -23,7 +23,7 @@ sidebar_position: 6
 ### Function Description
 ![Func Description](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_ch5_func_description.png)
 
-The `VPS` can be bound to other modules via the system control interface provided by [System Control](./system_control). It can accept inputs from the `VIN` and `VDEC` modules, and its outputs can be connected to the `VOT`, `VENC`, or another `VPS` module for more channels. Input sources are connected to `VPS`, and receivers are connected from `VPS`. Users can manage groups through the `VPS` interface, with each group allowed to bind to only one input source, and each channel capable of binding to different modules. When connecting `VPS` to `VIN`, the `HB_SYS_SetVINVPSMode` function must be called to configure the online or offline mode between `VIN` and `VPS`.
+The `VPS` can be bound to other modules via the system control interface provided by [System Control](./system_control.md). It can accept inputs from the `VIN` and `VDEC` modules, and its outputs can be connected to the `VOT`, `VENC`, or another `VPS` module for more channels. Input sources are connected to `VPS`, and receivers are connected from `VPS`. Users can manage groups through the `VPS` interface, with each group allowed to bind to only one input source, and each channel capable of binding to different modules. When connecting `VPS` to `VIN`, the `HB_SYS_SetVINVPSMode` function must be called to configure the online or offline mode between `VIN` and `VPS`.
 
 ![Func Description Topology](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/video_processing/ss_ch5_func_description_topology.png)
 
@@ -1385,4 +1385,4 @@ typedef struct HB_DIS_MV_INFO_S {
 | -268,696,598 |   HB_ERR_VPS_FRAME_RATE | Incorrect frame rate |
 
 ## Reference Code
-For examples of VPS, please refer to [sample_vps](./multimedia_samples#sample_vps) and [sample_vps_zoom](./multimedia_samples#sample_vps_zoom).
+For examples of VPS, please refer to [sample_vps](./multimedia_samples.md#sample_vps) and [sample_vps_zoom](./multimedia_samples.md#sample_vps_zoom).

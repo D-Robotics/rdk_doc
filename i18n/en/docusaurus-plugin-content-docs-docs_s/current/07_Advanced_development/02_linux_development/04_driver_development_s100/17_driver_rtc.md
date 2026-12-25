@@ -37,7 +37,7 @@ RTC 允许用户更新当前时间，这对于在系统启动时同步时间或�
 
 #### 硬件接口
 
-Linux RTC 框架支持多种硬件接口，包括 I²C、SPI、GPIO 等，这使得它可以与各种 RTC 芯片兼容，如 DS1307、DS3231、YSN8130等。
+Linux RTC 框架支持多种硬件接口，包括 I²C、SPI、GPIO 等，这使得它可以与各种 RTC 芯片兼容，如 DS1307、DS3231、YSN8130 等。
 
 ### RTC 功能原理
 
@@ -47,7 +47,7 @@ RTC 通过精确的晶振（通常采用 32.768 kHz 石英晶振）信号来持�
 
 1. **时间计数器**：
 
-   - RTC 内部集成有一个**计时电路**，通常由一个**高精度晶振**提供时钟信号。常见的晶振频率为32.768 kHz，它的频率非常稳定，适合用于长时间的时间计量。
+   - RTC 内部集成有一个**计时电路**，通常由一个**高精度晶振**提供时钟信号。常见的晶振频率为 32.768 kHz，它的频率非常稳定，适合用于长时间的时间计量。
    - RTC 的计时电路通过晶振生成稳定的时钟信号，通常是秒脉冲（1Hz），然后将其累加。每秒钟，RTC 会增加计数，直到形成分钟、小时、日期等。
 2. **日期和时间的维护**：
 
@@ -68,7 +68,7 @@ RTC 通过精确的晶振（通常采用 32.768 kHz 石英晶振）信号来持�
 
 Linux 的系统时间在系统关机时间就会丢失，而 RTC 可以在系统关闭后，依靠外部电池继续工作，这样就能将时间保存下来，待系统下次启动时候就可以从 RTC 中恢复时间。其流程如下所示：
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_time.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_time.png)
 
 流程详细说明如下：
 
@@ -95,7 +95,7 @@ Linux 的系统时间在系统关机时间就会丢失，而 RTC 可以在系统
 
 RTC 的典型应用是通过 RTC 定时执行任务，该功能仅 YSN8130 支持，其流程如下所示：
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_alarm.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_alarm.png)
 
 S100 芯片上 RTC 定时任务流程说明如下：
 
@@ -126,7 +126,7 @@ RTC 模块的驱动代码位于 `/hobot-drivers/rtc`。
 
 Linux RTC 驱动框架如下图所示：
 
-![RTC_Driver_Frame.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_frame.png)
+![RTC_Driver_Frame.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_frame.png)
 
 下面对各层分别进行介绍。
 
@@ -184,7 +184,7 @@ Linux RTC 驱动框架如下图所示：
 
 #### RTC driver Layer 代码说明
 
-RTC 驱动层的代码主要负责直接操作 RTC 模块，在 Linux 系统中，内核将 RTC 设备抽象为 `rtc_device`结构体，RTC 驱动层的主要工作是申请并初始化 `rtc_device`。
+RTC 驱动层的代码主要负责直接操作 RTC 模块，在 Linux 系统中，内核将 RTC 设备抽象为 `rtc_device` 结构体，RTC 驱动层的主要工作是申请并初始化 `rtc_device`。
 
 Linux 内核中 RTC 设备抽象如下：
 
@@ -269,7 +269,7 @@ struct rtc_device {
 };
 ```
 
-RTC 硬件层驱动依赖于一系列 `ops`函数来操作 RTC 模块，内核已经提供了这些函数的统一接口。这些接口在上述 `rtc_device`结构体中的 `struct rtc_class_ops *ops`成员变量中，`rtc_class_ops`是 RTC 设备的最底层操作函数集合，包括读取 RTC 设备时间、设置 RTC 设备时间等操作：
+RTC 硬件层驱动依赖于一系列 `ops` 函数来操作 RTC 模块，内核已经提供了这些函数的统一接口。这些接口在上述 `rtc_device` 结构体中的 `struct rtc_class_ops *ops` 成员变量中，`rtc_class_ops` 是 RTC 设备的最底层操作函数集合，包括读取 RTC 设备时间、设置 RTC 设备时间等操作：
 
 ```c
 // kernel/include/linux/rtc.h
@@ -300,7 +300,7 @@ struct rtc_class_ops {
 };
 ```
 
-通过函数名，我们可以清晰地理解每个函数的功能，如读取/设置时间、读取/设置闹钟、闹钟中断使能控制等。`rtc_class_ops`具体的操作集需要根据所使用的 RTC 设备来实现。
+通过函数名，我们可以清晰地理解每个函数的功能，如读取/设置时间、读取/设置闹钟、闹钟中断使能控制等。`rtc_class_ops` 具体的操作集需要根据所使用的 RTC 设备来实现。
 
 以源码中的 YSN8130 驱动为例进行说明：
 
@@ -317,9 +317,9 @@ static const struct rtc_class_ops ysn8130_rtc_ops = {
 };
 ```
 
-这些操作函数在 YSN8130 驱动中根据硬件的具体接口实现，这些接口一般会根据实际的硬件直接操作寄存器，并通过 `rtc_class_ops`结构体指针提供给 RTC 子系统。通过这些函数，内核可以实现对 YSN8130 模块的控制。
+这些操作函数在 YSN8130 驱动中根据硬件的具体接口实现，这些接口一般会根据实际的硬件直接操作寄存器，并通过 `rtc_class_ops` 结构体指针提供给 RTC 子系统。通过这些函数，内核可以实现对 YSN8130 模块的控制。
 
-**注意**：`rtc_class_ops`中的这些函数仅是对 RTC 设备的底层操作函数，并非提供给应用层的 `file_operations`操作集。Linux 内核提供了一个通用的 RTC 字符设备驱动文件 `drivers/rtc/rtc-dev.c`，该文件实现了所有 RTC 设备共用的 `file_operations`操作集。
+**注意**：`rtc_class_ops` 中的这些函数仅是对 RTC 设备的底层操作函数，并非提供给应用层的 `file_operations` 操作集。Linux 内核提供了一个通用的 RTC 字符设备驱动文件 `drivers/rtc/rtc-dev.c`，该文件实现了所有 RTC 设备共用的 `file_operations` 操作集。
 
 `rtc_init` 函数实现了 RTC 子系统的初始化，相关源码如下：
 
@@ -339,7 +339,7 @@ static int __init rtc_init(void)
 subsys_initcall(rtc_init);
 ```
 
-在 RTC 子系统初始化过程中，主要完成了 `rtc_class`类的分配以及 RTC 设备的 `rtc_devt`设备初始化。`alloc_chrdev_region`函数用于动态分配设备号。调用过程如下：
+在 RTC 子系统初始化过程中，主要完成了 `rtc_class` 类的分配以及 RTC 设备的 `rtc_devt` 设备初始化。`alloc_chrdev_region` 函数用于动态分配设备号。调用过程如下：
 
 ```bash
 rtc_init
@@ -452,7 +452,7 @@ int __devm_rtc_register_device(struct module *owner, struct rtc_device *rtc)
 EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
 ```
 
-其中调用 `rtc_dev_prepare`函数准备 RTC 设备资源，相关代码如下：
+其中调用 `rtc_dev_prepare` 函数准备 RTC 设备资源，相关代码如下：
 
 ```c
   // kernel/drivers/rtc/dev.c
@@ -488,10 +488,10 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
    - 初始化 RTC 设备的字符设备结构（`cdev`），这个结构包含了文件操作函数（`file_operations`），这些函数定义了用户空间如何与设备文件交互。例如，当用户空间程序打开、读取、写入或执行 I/O 控制操作（ioctl）时，内核会调用这些函数。
 3. **设置文件操作**：
 
-   - 将 `rtc_dev_fops`（一个 `file_operations`结构体）与 RTC 设备的字符设备结构关联起来。这样，当用户空间程序对设备文件进行操作时，内核就会调用这些预定义的函数来执行相应的硬件操作。
+   - 将 `rtc_dev_fops`（一个 `file_operations` 结构体）与 RTC 设备的字符设备结构关联起来。这样，当用户空间程序对设备文件进行操作时，内核就会调用这些预定义的函数来执行相应的硬件操作。
 4. **注册设备**：
 
-   - 通过调用 `cdev_device_add`函数将 RTC 设备的字符设备添加到系统中，这样用户空间程序就可以通过设备文件（如 `/dev/rtcN`）来访问 RTC 设备了。
+   - 通过调用 `cdev_device_add` 函数将 RTC 设备的字符设备添加到系统中，这样用户空间程序就可以通过设备文件（如 `/dev/rtcN`）来访问 RTC 设备了。
 5. **初始化其他功能**：
 
    - 根据需要初始化其他功能，如定时器，一般用于处理特定的 RTC 功能。
@@ -500,7 +500,7 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
 
 - **procfs 接口函数**：
 
-  调用 `rtc_proc_add_device`函数将 RTC 设备添加到 proc 文件系统。
+  调用 `rtc_proc_add_device` 函数将 RTC 设备添加到 proc 文件系统。
 
   ```c
   // kernel/drivers/rtc/proc.c
@@ -514,7 +514,7 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
 
   `rtc_proc_add_device` 函数的主要作用是将 RTC 设备的信息暴露给用户空间，通过 `/proc` 文件系统提供一个接口，使得用户空间程序可以方便地读取 RTC 设备的状态和配置信息。这样，用户空间程序就能以一种标准化的方式获取内核中设备的信息，而无需直接访问设备驱动的内部数据结构。
 
-  `rtc_proc_add_device`函数执行成功后会在 `/proc` 目录下创建一个名为 `driver/rtc` 的文件，这个文件是与 rtc 设备关联的，其中内容一般如下：
+  `rtc_proc_add_device` 函数执行成功后会在 `/proc` 目录下创建一个名为 `driver/rtc` 的文件，这个文件是与 rtc 设备关联的，其中内容一般如下：
 
   ```bash
   root@ubuntu:~/myworkspace# cat /proc/driver/rtc
@@ -547,7 +547,7 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
      - `periodic IRQ frequency` 和 `max user IRQ frequency` 提供了关于周期性中断频率的信息。
   4. 时间格式
 
-     - `24hr` 指示 RTC 设备是否使用24小时制。
+     - `24hr` 指示 RTC 设备是否使用 24 小时制。
 
   `/proc/driver/rtc` 文件的常见使用场景如下：
 
@@ -585,7 +585,7 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
   - `.read`：从 RTC 设备读取数据的函数，用户态程序调用 `read()` 系统调用时会使用。
   - `.poll`：轮询函数，用于非阻塞 I/O 操作，例如，当使用 `select()` 或 `poll()` 系统调用时。
   - `.unlocked_ioctl`：执行设备特定操作的函数，如获取或设置 RTC 时间。`ioctl()` 系统调用会使用此函数。
-  - `.compat_ioctl`：兼容模式下的 `ioctl` 函数，用于支持32位程序在64位系统上的运行。
+  - `.compat_ioctl`：兼容模式下的 `ioctl` 函数，用于支持 32 位程序在 64 位系统上的运行。
   - `.open`：打开 RTC 设备文件时调用的函数。
   - `.release`：关闭 RTC 设备文件时调用的函数。
   - `.fasync`：用于异步 I/O 通知的函数。
@@ -636,11 +636,11 @@ EXPORT_SYMBOL_GPL(__devm_rtc_register_device);
     }
     ```
 
-    当应用程序通过 `ioctl`函数进行时间设置/读取、闹钟设置/读取等操作时，`rtc_dev_ioctl`函数将被调用。`rtc_dev_ioctl`最终会通过调用 `rtc_class_ops`底层操作集中的 `read_time`、`set_time`等函数，执行对具体 RTC 设备的读写操作。
+    当应用程序通过 `ioctl` 函数进行时间设置/读取、闹钟设置/读取等操作时，`rtc_dev_ioctl` 函数将被调用。`rtc_dev_ioctl` 最终会通过调用 `rtc_class_ops` 底层操作集中的 `read_time`、`set_time` 等函数，执行对具体 RTC 设备的读写操作。
 
 将上述代码串连起来，用户态程序与 RTC 设备交互的时序图如下所示：
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_user_interaction.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_ysn8130_user_interaction.png)
 
 具体说明如下：
 

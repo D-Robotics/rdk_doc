@@ -2,10 +2,10 @@
 sidebar_position: 0
 ---
 
-# MCU代码包结构介绍
+# MCU 代码包结构介绍 {#mcu代码包结构介绍}
 
 :::info
-MCU0固件编译/McalCdd/Service/Platform等代码为企业版专有，如有需要，请联系[D-Robotics](mailto:developer@d-robotics.cc)获取支持。
+MCU0 固件编译/McalCdd/Service/Platform等代码为企业版专有，如有需要，请联系 [D-Robotics](mailto:developer@d-robotics.cc) 获取支持。
 :::
 
 :::tip 商业支持
@@ -20,7 +20,7 @@ MCU0固件编译/McalCdd/Service/Platform等代码为企业版专有，如有需
 https://horizonrobotics.feishu.cn/share/base/form/shrcnpBby71Y8LlixYF2N3ENbre
 :::
 
-## MCU社区版
+## MCU 社区版 {#mcu社区版}
 
 ```c
 MCU
@@ -36,7 +36,7 @@ MCU
 ```
 
 
-## MCU企业版
+## MCU 企业版 {#mcu企业版}
 ```c
 MCU
 ├── Build                # Build系统，包含编译/链接脚本

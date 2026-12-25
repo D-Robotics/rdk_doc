@@ -3,9 +3,9 @@ sidebar_position: 3
 ---
 
 
-## Supported Operator Lists and Restrictions{#supported_op_list_and_restrictions}
+# Supported Operator Lists and Restrictions{#supported_op_list_and_restrictions}
 
-### Limitations and Notes
+## Limitations and Notes
 
 This section primarily covers the operators supported by the D-Robotics Processor for both `Caffe` and `ONNX`. Operators not listed are currently unsupported due to hardware limitations on the BPU.
 

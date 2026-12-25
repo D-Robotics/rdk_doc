@@ -133,13 +133,13 @@ ipc_instance6: ipc_instance6 {
 
 - Instances 3–8 have 1 MB of data space pre-allocated by default: 0.5 MB for Acore and 0.5 MB for MCU. Therefore, (number of channels × number of buffers per channel × buffer size) must be ≤ 0.5 MB.
 - Instances 3–8 have 5 KB of control space pre-allocated: 2.5 KB for Acore and 2.5 KB for MCU, used to store ring buffer control and status information. Thus, ((number of buffers + 2) × 16 × number of channels + 8) must be ≤ 2.5 KB.
-- Instances 5–6 are used internally by D-Robotics for testing; users may adopt the above configuration and modify the device tree nodes accordingly. // TODO: Consider fully opening these to customers.
+- Instances 5–6 are used internally by D-Robotics for testing; users may adopt the above configuration and modify the device tree nodes accordingly.
 - The number of channels per instance must be ≤ 32, and the number of buffers per channel must be ≤ 1024, while also satisfying the two constraints above.
 - Using different channels within the same instance or using different instances has minimal impact on transmission performance. The main considerations are whether `buf_size`/`buf_num` are appropriate and whether the design facilitates development and maintenance.
 - Mailbox interrupt allocation at the hardware level is not configurable.
 - The number of channels, number of buffers, and buffer size must be identical on both Acore and MCU sides. Additionally, the `local` and `remote` addresses for data and control segments must be opposite between the two sides.
 - The first address of an instance’s control segment stores the initialization status, which can be used to determine whether the instance has been initialized. By default, Acore completes initialization during kernel boot.
-- If users need to allocate custom data and address segments, they must modify the Acore device tree file, Uboot device tree file, and MCU configuration file.
+- If users need to allocate custom data and address segments, they must modify the Acore device tree file, U-Boot device tree file, and MCU configuration file.
 - Within the same channel, sending (push) and receiving (pop) operations use independent ring buffers and interrupt mechanisms, ensuring that transmit and receive operations are fully independent and do not interfere with each other.
 
 ## Usage of User-Space IPC Applications and Configuration Files
@@ -420,7 +420,7 @@ This sample implements reading the voltage from an ADC channel.
 
 Here, `adc_ch` indicates the corresponding ADC pin, and `adc_mv` represents the measured voltage value.
 
-```
+```bash
 root@ubuntu:/app/ipcbox_sample/ipcbox_runcmd# ./ipcbox_runcmd
 [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 init success.
 [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 config success.
@@ -465,7 +465,7 @@ This sample implements a loopback test for SPI. During the test, the MOSI and MI
 2. Compile: `make`
 3. Run: `./ipcbox_spi`
 4. The test passes when you see the log message `SPI write successful, 128 bytes`. Reference log output:
-        ```
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_spi# ./ipcbox_spi -b 3
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch2 [ins] 7 [id] 2 init success.
         [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch2 [ins] 7 [id] 2 config success.
@@ -496,7 +496,7 @@ This sample implements a loopback test for SPI. During the test, the MOSI and MI
 :::tip
 IpcBox only implements control for SPI Master, with the following limitations:
 - Slave mode is not supported
-- The MCU side底层 defaults to interrupt + asynchronous mode, with synchronous mode supported
+- The MCU side 底层 defaults to interrupt + asynchronous mode, with synchronous mode supported
 - Application layer control of frame length is not supported
 :::
 
@@ -504,8 +504,8 @@ IpcBox only implements control for SPI Master, with the following limitations:
 #### UART Passthrough
 
 **Test Prerequisites**
-Before testing, you need to short-circuit the TX and RX of the `Uart` to be used. The default Uart used by S100 is as follows:
-| Platform | Uart id |
+Before testing, you need to short-circuit the TX and RX of the `Uart` to be used. The default UART used by S100 is as follows:
+| Platform | UART id |
 |----------|---------|
 | S100     | Uart5   |
 
@@ -515,7 +515,7 @@ The test sample implements transparent transmission of `Uart`. The operation ste
 2. Compile: `make`
 3. Run: `./ipcbox_uart`
 4. If the message `tx_data and rx_data are identical.` appears, the test passes. Sample log output is as follows:
-```
+```bash
 # ./ipcbox_uart
 [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch4 [ins] 7 [id] 4 init success.
 [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch4 [ins] 7 [id] 4 config success.
@@ -540,9 +540,9 @@ tx_data and rx_data are identical.
 
 **Test Prerequisites**
 
-Since the Python application calls the Uart in IpcBox, similar to the C++ use cases, the TX and RX of the `Uart` need to be shorted before testing. The default Uart used by S100 is as follows:
+Since the Python application calls the UART in IpcBox, similar to the C++ use cases, the TX and RX of the `Uart` need to be shorted before testing. The default UART used by S100 is as follows:
 
-| Platform | Uart id |
+| Platform | UART id |
 |----------|---------|
 | S100     | Uart5   |
 
@@ -554,7 +554,7 @@ Since the Python application calls the Uart in IpcBox, similar to the C++ use ca
 S100 provides Python library files for using Ipc. The principle is to call the C++ interface through pybind11, with function names and macro definitions remaining consistent on both ends.
 
 1. Importing packages
-```
+```python
 import pyhbipchal as pyipc
 import pyhbipchal_utils as ipc_utils
 from ipcbox_packet import ipcbox_packet
@@ -707,11 +707,11 @@ Acore and MCU IPC communication uses MCU MDMA to transfer data between DDR and M
 
 ### MCU Sending Data to Acore
 
-![MCU sending data to Acore](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imager52a78-en.jpg)
+![MCU sending data to Acore](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imager52a78-en.jpg)
 
 ### Acore Sending Data to MCU
 
-![Acore sending data to MCU](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imagea78r52-en.png)
+![Acore sending data to MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imagea78r52-en.png)
 
 ### IPCFHAL API Usage Sequence
 
@@ -763,7 +763,7 @@ struct ipc_statistic_t {
 };
 ```
 #### [Node Usage]
-```
+```text
 // Method 1: Direct sysfs node operation
 // After channel initialization but before any TX/RX, enable statistics
 echo 0 > /sys/kernel/debug/ipcdrv-ins-5/statistic
@@ -901,7 +901,7 @@ wdump: 0
 Prints received data per channel.
 
 #### 【Node Path】
-```
+```text
 // ins-X represents insid; if insid is 5, it becomes ins-5  
 /sys/kernel/debug/ipcdrv-ins-5/rdump  
 ```

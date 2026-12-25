@@ -4,7 +4,7 @@ sidebar_position: 7
 
 # 使用参考
 
-本章节简单介绍多媒体库开发的多种功能示例，包括摄像头图像采集、视频编解码、视频显示、算法推理等功能，但更建议用户直接购买板子跑示例来进行学习。
+本章节简单介绍多媒体库开发的多种功能示例，包括摄像头图像采集、视频编解码、视频显示、算法推理等功能，但更建议用户直接购买开发板跑示例来进行学习。
 
 ## 摄像头图像采集和显示
 
@@ -172,7 +172,7 @@ sidebar_position: 7
    - **如果需要获取 raw 数据，请先按照以下步骤进行配置**：
       - 编辑摄像头对应的配置文件，以 `IMX219` 为例，编辑 `/etc/camera_configs/Ultra/imx219/1080/vpm.json`
       - 将 `isp_dma_output_format` 字段修改成 `4`，保存更改
-   - **如果需要获取`NV12`格式的图片，请先按照以下步骤进行配置**：
+   - **如果需要获取 `NV12` 格式的图片，请先按照以下步骤进行配置**：
       - 编辑摄像头对应的配置文件，以 `IMX219` 为例，编辑 `/etc/camera_configs/Ultra/imx219/1080/vpm.json`
       - 将 `isp_stream_output_format` 字段修改为 `0`；将 `isp_dma_output_format` 字段修改为 `9`；将 `pym_mode` 字段修改为 `0`；保存更改
 
@@ -379,7 +379,7 @@ sidebar_position: 7
  - **预期效果：**
     程序正确运行后，视频画面会通过开发板的 `HDMI` 接口输出，用户可以通过显示器预览视频画面。运行 log 如下：
 
-    ```
+    ```bash
     sunrise@ubuntu:/app/cdev_demo/rtsp2display$ sudo ./rtsp2display -i rtsp://127.0.0.1/1080P_test.h264 -t tcp
     avformat_open_input ok!
     avformat_find_stream_info ok!

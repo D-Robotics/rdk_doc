@@ -14,7 +14,7 @@ All example source code is stored in the `/app/multimedia_samples` directory on 
 
 The source code directory structure is organized and named according to functionality and scenarios as follows:
 
-```
+```text
 .
 ├── chip_base_test    # Driver functional unit tests; please refer to [BSP Development Guide - Driver Functional Unit Tests] for usage instructions
 ├── Makefile.in       # Makefile parameter configuration, including cross-compilation toolchain, header file and library references, etc.
@@ -37,7 +37,7 @@ Note: The `vp_sensors` directory contains supported `Camera Sensor` drivers and 
 
 All example programs and their dependent resource files are installed by default in the `/app/multimedia_samples` directory on the development board. Users can directly log in to the board and run these examples. For instance, to use the `sample_pym` example, follow these commands:
 
-```
+```bash
 #1. Enter the source code directory
 cd /app/multimedia_samples/sample_pym
 
@@ -65,14 +65,14 @@ All other examples can be used in the same manner.
 Dependencies for the example code in this module are as follows:
 
 1. Depends on header files and libraries generated from BSP source compilation (e.g., hbre), as well as header files and dynamic libraries such as ffmpeg in the root filesystem. Library and path references are specified in the Makefile under each Sample directory:
-```
+```text
 LDFLAGS += -lvpf -lvio -lcam -lhbmem
 LDFLAGS := -L/usr/hobot/lib
 INCDIR := -I/usr/hobot/include -I/usr/include/cjson/
 ```
 
 2. Depends on Sensor configuration files in the `/app/multimedia_samples/vp_sensors` directory. File references are specified in `/app/multimedia_samples/Makefile.in` as follows:
-```
+```text
 INCS += -I . \
 	-I ${PLATFORM_SAMPLES_DIR}/utils/ \
 	-I ${PLATFORM_SAMPLES_DIR}/vp_sensors
@@ -89,12 +89,12 @@ SRC_PATH += $(shell find ${PLATFORM_SAMPLES_DIR}/vp_sensors -maxdepth 1 -type d)
 
 1. Log in to the device.
 2. Navigate to each example directory under `/app/multimedia_samples/` for independent development and compilation. For example, to compile the `sample_vin` example individually:
-	```
+	```bash
 	cd /app/multimedia_samples/sample_vin/get_vin_data
 	make
 	```
 3. The compiled executable resides in the current directory and can be run directly. For example, `get_vin_data` is the compiled executable:
-	```
+	```bash
 	root@ubuntu:/app/multimedia_samples/sample_vin/get_vin_data# ls
 	get_vin_data  get_vin_data.c  get_vin_data.o  Makefile
 	```
@@ -111,6 +111,6 @@ SRC_PATH += $(shell find ${PLATFORM_SAMPLES_DIR}/vp_sensors -maxdepth 1 -type d)
 
 To reduce kernel log verbosity on the board and avoid excessive logging that interferes with observing program execution flow, run the following command:
 
-```
+```bash
 echo 4 > /proc/sys/kernel/printk
 ```

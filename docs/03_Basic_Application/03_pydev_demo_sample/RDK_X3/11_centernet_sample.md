@@ -9,19 +9,19 @@ CenterNet 目标检测示例是一个位于 `/app/pydev_demo/11_centernet_sample
 
 ## 效果展示
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_runing.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_hw_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/11_centernet_sample/` 位置，可以看到 CenterNet 示例包含以下文件：
-```
+```bash
 root@ubuntu:/app/pydev_demo/11_centernet_sample# tree
 .
 ├── kite.jpg
@@ -31,13 +31,13 @@ root@ubuntu:/app/pydev_demo/11_centernet_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可：
 
-```
+```bash
 python3 test_centernet.py
 ```
 
 ### 执行效果
 运行后，程序会加载预训练的 CenterNet 模型，对 kite.jpg 图像进行目标检测，并生成带有检测框的结果图像 output_image.jpg。
-```
+```bash
 root@ubuntu:/app/pydev_demo/11_centernet_sample# ./test_centernet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -104,7 +104,7 @@ CenterNet 目标检测示例不需要命令行参数，直接运行即可。程�
 7. 结果保存：将可视化结果保存为图像文件
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_software_arch.png)
 </center>
 
 ### API 流程说明
@@ -123,7 +123,7 @@ CenterNet 目标检测示例不需要命令行参数，直接运行即可。程�
 7. 结果保存：将结果保存为图像文件
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_api_flow.png)
 </center>
 
 ### FAQ

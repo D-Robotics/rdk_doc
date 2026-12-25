@@ -15,7 +15,7 @@ The X5 chip has a total of 8 UART ports: UART0, UART1, UART2, UART3, UART4, UART
 ### Code Path
 
 
-```
+```text
 drivers/tty/serial/8250/8250_dw.c
 drivers/tty/serial/8250/8250_dwlib.c
 drivers/tty/serial/8250/8250_dwlib.h
@@ -105,14 +105,14 @@ Compile the `uart_duplex.c` code (see Appendix A for the code).
 Please make sure to modify the cross-compilation toolchain path in the following commands.
 
 
-```
+```text
 /opt/arm-gnu-toolchain-11.3.rel1-x86_64-aarch64-none-linux-gnu -o uart_duplex uart_duplex.c  -lpthread
 ```
 
 Loopback Test Command: Open `/dev/ttyS1` with the default baud rate of 4Mbps. The test sends and receives 1MB of data per round by default, running for 100 rounds. Reading and writing occur simultaneously, with data verification performed every 512 bytes sent or received. At the end of a complete test round, if no errors occur, the program prints a "verification correct" message.
 
 
-```
+```bash
 # ./uart_duplex -c 100 -d /dev/ttyS1
 test size:1024 Kbytes, baud:4000000
 Start receive thread
@@ -130,7 +130,7 @@ This is receive test 2 times
 ### Check the received data is correct ###
 ```
 
-uart_duplex命令是测试uart的，可以阅读它的帮助信息获取更多使用方法。
+uart_duplex 命令是测试 UART 的，可以阅读它的帮助信息获取更多使用方法。
 
 ## Appendix (Test Code)
 

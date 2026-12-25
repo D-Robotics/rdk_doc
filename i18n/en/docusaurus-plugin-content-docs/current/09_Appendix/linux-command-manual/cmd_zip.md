@@ -8,7 +8,7 @@ The **zip command** can be used to decompress files or perform packaging operati
 
 ## Syntax
 
-```
+```text
 zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 ```
 
@@ -52,18 +52,18 @@ zip [-options] [-b path] [-t mmddyyyy] [-n suffixes] [zipfile list] [-xi list]
 
 Pack all files and folders under the `/app` directory into a `app.zip` file in the current directory:
 
-```
+```text
 zip -q -r app.zip /app
 ```
 
 If we are in the `/app` directory, we can execute the following command:
 
-```
+```text
 zip -q -r app.zip *
 ```
 
 Delete the file `a.c` from the compressed file `cp.zip`:
 
-```
+```text
 zip -dv cp.zip a.c
 ```

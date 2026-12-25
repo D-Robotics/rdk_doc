@@ -2,10 +2,10 @@
 sidebar_position: 15
 ---
 
-# 视频解码及YOLOv5x 推理
+# 视频解码及 YOLOv5x 推理 {#视频解码及yolov5x-推理}
 
 本示例演示如何在 RDK S100 等平台上，使用 SP 解码/显示/VIO 与 BPU 组合完成：
-本地 H.264 文件 → 硬件解码 (NV12) → YOLOv5X 推理 → 叠加框到显示图层 的端到端流程，本示例代码位于`/app/cdev_demo/bpu/11_decode_yolov5x_display_sample`目录下。
+本地 H.264 文件 → 硬件解码 (NV12) → YOLOv5X 推理 → 叠加框到显示图层 的端到端流程，本示例代码位于 `/app/cdev_demo/bpu/11_decode_yolov5x_display_sample` 目录下。
 
 ## 功能说明
 
@@ -77,7 +77,7 @@ sudo apt install libgflags-dev
 
 ## 快速运行
 - 运行模型
-    - 确保在`build`目录中
+    - 确保在 `build` 目录中
     - 使用默认参数
         ```bash
         ./decode_yolov5x_display
@@ -95,7 +95,7 @@ sudo apt install libgflags-dev
 
 - 退出运行
 
-    在命令行输入Ctrl C
+    在命令行输入 Ctrl C
 
 - 查看结果
 

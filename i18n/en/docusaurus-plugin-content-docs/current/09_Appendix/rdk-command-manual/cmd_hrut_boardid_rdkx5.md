@@ -9,7 +9,7 @@ sidebar_position: 1
 ## Syntax Description
 
 
-```
+```bash
 hrut_boardid -h
 Usage:
         hrut_boardid: prints current boardid

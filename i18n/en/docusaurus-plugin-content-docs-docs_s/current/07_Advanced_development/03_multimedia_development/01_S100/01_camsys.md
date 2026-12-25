@@ -39,7 +39,7 @@ The S100 camsys subsystem includes the Camera sensor (including SerDes), VIN (in
 CIM (Camera Interface Manager) is a dedicated hardware block for receiving MIPI-RX IPI image data. CIM handles simultaneous input of multiple image streams and adjusts the timing of the MIPI IPI interface to match the timing requirements of downstream hardware or DDR, delivering images directly via hardware or through DDR to the ISP and PYM.
 
 - The S100 has three CIM modules: CIM0, CIM1, and CIM4.
-- A single CIM supports a maximum input of 4V * 8M * 30fps and supports RAW8, RAW10, RAW12, RAW14, RAW16, RAW20, and YUV422-8Bit image formats.
+- A single CIM supports a maximum input of 4V * 8M * 30 fps and supports RAW8, RAW10, RAW12, RAW14, RAW16, RAW20, and YUV422-8Bit image formats.
 - CIM0 and CIM1 support direct hardware (OTF) output to ISP and PYM and also support offline output to DDR; CIM4 supports only offline output.
 - The maximum input width for IPI0 of CIM0 is 5696; all other IPIs in CIM0 and all IPIs in other CIMs support a maximum input width of 4096.
 
@@ -92,7 +92,7 @@ Typical supported input resolutions include: 3840×2160, 2688×1944, 1920×1080,
 Hardware specifications:
 - Maximum resolution: 3840×2160
 - Minimum resolution: 96×96 (odd-numbered rows or columns are not supported)
-- Performance: 3840×2160 @ 60fps
+- Performance: 3840×2160 @ 60 fps
 - Operating mode: DDR → GDC → DDR
 - Input format: YUV420 semi-planar
 - Output format: YUV420 semi-planar
@@ -220,7 +220,7 @@ All transformation types share three common parameters: **Pan**, **Tilt**, and *
 
         rotation debugging effect: value range (-180, +180). As shown below:
 
-        ![alt text](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/image-12-en.png)
+        ![alt text](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/image-12-en.png)
 
 
         :::info Note!
@@ -1028,7 +1028,7 @@ The Stitch hardware supports maximum input and output resolutions of 4096x4096.
 
 Here, the "LUT table" refers to the buffer storing blending weight parameters.
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/stitch_work-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/stitch_work-en.jpg)
 
 **Hardware Stitching Diagram**
 
@@ -1040,7 +1040,7 @@ By using the two source ROIs shown in the image with different blend modes, the 
 The hardware stitching function can merge and blend multiple images into a single output image. Designed flexibly, it uses ROIs as the basic processing unit and employs the alpha blending algorithm. Different ROI partitions and configurations can be defined via configuration parameters to generate various stitching schemes. Additionally, LUT tables are used to optimize transition zones during stitching. In autonomous driving and ADAS Automated Parking Assist (APA) scenarios, this hardware can stitch four IPM (Inverse Perspective Mapping) images—already distortion-corrected from four cameras—into a single 360-degree surround-view image for parking space detection, allowing users to easily view parking lines and surroundings.
 
 **Typical Scenario**  
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/stitch1-en.jpg)  
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/stitch1-en.jpg)  
 In an APA scenario with four surround-view cameras, GDC fetches four back-projected images and reference points (CFG BIN) from DDR, outputs four IPM images after distortion correction, and then uses the STITCH hardware module with a pre-defined stitching configuration (CPG PARAM) to generate a bird's-eye-view output.
 
 **Placement Layout**  
@@ -1133,12 +1133,12 @@ If slow synchronization is disabled or completed, LPWM must finish the current h
 This may result in fewer waveforms than expected per trigger cycle, causing the sensor frame rate to deviate from the target in exposure-synchronized mode.
 In such cases, **increase `offset` appropriately** to ensure PPS always falls in the low-level region and outputs the expected waveform.
 
-```
+```text
 Period = 1000000 / fps
 Offset = 1000000 - Period * fps + 1
 ```
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/lpwm_01.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/lpwm_01.png)
 
 Recommended Configurations
 | Usage Scenario       | trigger_source       | trigger_mode | duty_time | offset | period        |
@@ -1161,13 +1161,13 @@ In actual use, ensure PPS stably falls in the **low-level region** by appropriat
 
 ### Data Flow and Performance Metrics
 
-After RDK-S100 connects to cameras, the data flows through subsequent processing modules as shown below:
+After RDK S100 connects to cameras, the data flows through subsequent processing modules as shown below:
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/47ab7cc928ceb5b8e03de23bb95d057b.png)
 
 - **MIPI RX**: 3 CDPHY lanes, each supporting either DPHY up to 4.5 Gbps/lane × 4 lanes or CPHY up to 3.5 Gbps/trio × 3 trios. Each lane supports 4 virtual channels (VCs), theoretically allowing up to 12 camera inputs.
 
-| RDK-S100 software is expected to support up to 6 cameras: RX4 can connect up to 4 cameras via SerDes, while RX0 and RX1 each connect to 1 camera. For non-standard configurations, please consult an FAE for confirmation. |
+| RDK S100 software is expected to support up to 6 cameras: RX4 can connect up to 4 cameras via SerDes, while RX0 and RX1 each connect to 1 camera. For non-standard configurations, please consult an FAE for confirmation. |
 |:---------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 
@@ -1222,7 +1222,7 @@ Validated maximum input configurations include:
 
 ### Module Description
 
-The RDK-S100 HBN Camera consists of three components: Camera Sensor, Deserializer, and Serializer. The Serializer encapsulates the MIPI TX functionality.  
+The RDK S100 HBN Camera consists of three components: Camera Sensor, Deserializer, and Serializer. The Serializer encapsulates the MIPI TX functionality.  
 Each component provides `attach` and `detach` interfaces and supports binding/unbinding with VIN. For example, binding a camera to VIN determines which MIPI RX and I2C controller on the SoC the camera uses, followed by sensor initialization.
 
 ### API Reference
@@ -1934,13 +1934,13 @@ In software, the Camera uses a dedicated set of APIs. Modules downstream of the 
 Multiple vnodes form a vflow (similar to a pipeline). The Camera and VIN are bound together via the attach interface.  
 Users only need to call HBN APIs to initialize and bind modules. Once the vflow is created and started, users do not need to manage frame data transfer—the SDK internally passes frames from upstream to downstream.
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/28afb7cb9d1a5de6c889657a0e548e82-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/28afb7cb9d1a5de6c889657a0e548e82-en.jpg)
 
 A vflow consists of one or more vnodes. Each vnode has one input channel and one or more output channels.
 
 Example API usage:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/492ed46bde119b791326f621b9f5b064-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/492ed46bde119b791326f621b9f5b064-en.jpg)
 
 ### API Reference
 
@@ -3883,7 +3883,7 @@ Final stitched output image:
 
 Corresponding ROI region division for stitching:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/sample_stitch9-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/sample_stitch9-en.jpg)
 
   |ROI   |Range                              | SRC0     | Start Point | Size        | SRC1     | Start Point | Size        | Destination Start | Mode           | Direction    |
   |----- |-----------------------------------| ---------| -----------| ------------| ---------| -----------| ------------| ------------------| ---------------| --------|
@@ -4101,7 +4101,7 @@ sunrise@ubuntu:/app/multimedia_demo/camsys_demo/sample_2v_219_stitch_codec$ ./sa
 
 The generated `cim-isp-pym-stitch.h264` file playback is shown below:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/sth_codec_2025-06-24_20-37-19.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camsys/sth_codec_2025-06-24_20-37-19.png)
 
 
 STITCH configuration parameters:

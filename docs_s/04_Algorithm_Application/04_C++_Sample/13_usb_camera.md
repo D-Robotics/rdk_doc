@@ -4,7 +4,7 @@ sidebar_position: 13
 
 # USB Camera YOLOv5x 推理
 
-基于BPU的 Ultralytics YOLOv5x 实时推理示例，支持通过 USB 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于`/app/cdev_demo/bpu/09_usb_camera_sample/`目录下。
+基于 BPU 的 Ultralytics YOLOv5x 实时推理示例，支持通过 USB 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于 `/app/cdev_demo/bpu/09_usb_camera_sample/` 目录下。
 
 ## 功能说明
 - 模型加载
@@ -13,7 +13,7 @@ sidebar_position: 13
 
 - 摄像头采集
 
-    自动扫描 /dev/video* 下的设备，打开第一个可用的 USB 摄像头，设置为 MJPEG 编码、1080p 分辨率、30 FPS。
+    自动扫描 /dev/video* 下的设备，打开第一个可用的 USB 摄像头，设置为 MJPEG 编码、1080p 分辨率、30 fps。
 
 - 图像预处理
 
@@ -74,7 +74,7 @@ sudo apt install libgflags-dev
 ## 快速运行
 注意：该程序需运行在桌面环境。
 - 运行模型
-    - 确保在`build`目录中
+    - 确保在 `build` 目录中
     - 使用默认参数
         ```bash
         ./usb_camera
@@ -90,7 +90,7 @@ sudo apt install libgflags-dev
         ```
 - 退出运行
 
-    把鼠标放置在显示框中，按q键退出
+    把鼠标放置在显示框中，按 q 键退出
 
 - 查看结果
 

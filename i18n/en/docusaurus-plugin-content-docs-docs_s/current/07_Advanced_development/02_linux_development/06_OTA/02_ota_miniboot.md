@@ -53,7 +53,7 @@ After updating the miniboot package, there are two ways to initiate the upgrade:
 
         | Parameter            | Description                                                        |
         | -------------------- | ------------------------------------------------------------------ |
-        | `--build` / `--type` | Specifies the Miniboot upgrade version type, options `release` or `debug`, optional **Default: release** |
+        | `--build` / `--type` | Specifies the miniboot upgrade version type, options `release` or `debug`, optional **Default: release** |
         | `--reboot`           | Specifies whether to reboot immediately after upgrade completion, values `y` or `n`, optional, if omitted, confirmation will be interactive |
 
     - Examples

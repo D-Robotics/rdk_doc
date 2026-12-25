@@ -11,7 +11,7 @@ For using a USB camera, you can directly refer to the "USB Camera Real-time Dete
 The USB camera real-time detection example is located in `/app/pydev_demo/07_usb_camera_sample/`. It provides a **Python interface** for real-time object detection, demonstrating how to use `hbm_runtime` with the YOLOv5X model to perform inference on USB camera feeds and display the detection results in a window in real time.
 
 Included model example:
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample$ tree -L 1
 .
 ├── coco_classes.names
@@ -21,9 +21,9 @@ root@ubuntu:/app/pydev_demo/07_usb_camera_sample$ tree -L 1
 ## Effect Demonstration
 > **Note**: Since this example pops up a window to display detection results, it needs to be run in a graphical environment. For server version images, it is recommended to use remote tools that support X11 forwarding, such as **MobaXterm**, to connect to the development board, allowing the pop-up display window to appear on your local computer.
 
-The example reads the USB camera feed in real time, detects objects in the画面, and overlays bounding boxes, class labels, and confidence scores on the window in real time.
+The example reads the USB camera feed in real time, detects objects in the 画面, and overlays bounding boxes, class labels, and confidence scores on the window in real time.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_07_usb_camera_sample_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_07_usb_camera_sample_running.png)
 
 ## Hardware Preparation
 
@@ -32,14 +32,14 @@ The example reads the USB camera feed in real time, detects objects in the画面
 - One USB camera (connected to the USB port of the development board)
 - Connect the power cable and network cable
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_hw_connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to `/app/pydev_demo/07_usb_camera_sample/` to see the example files:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample# tree
 .
 ├── coco_classes.names
@@ -49,7 +49,7 @@ root@ubuntu:/app/pydev_demo/07_usb_camera_sample# tree
 ### Compilation and Execution
 Python examples do not require compilation; you can run them directly:
 
-```
+```bash
 cd /app/pydev_demo/07_usb_camera_sample
 python usb_camera_yolov5x.py
 ```
@@ -59,7 +59,7 @@ Press the `q` key to exit (you need to focus the mouse on the display window).
 ### Execution Effect
 After running, the program will automatically find an available USB camera device and start real-time object detection. The detection results will be displayed in a window. Focus the mouse on the display window and press `q` to exit the entire program.
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample# python usb_camera_yolov5x.py
 Opening video device: /dev/video0
 Open USB camera successfully

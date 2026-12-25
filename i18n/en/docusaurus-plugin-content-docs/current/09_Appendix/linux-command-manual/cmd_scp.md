@@ -12,7 +12,7 @@ scp is encrypted, while [rcp](https://www.runoob.com/linux/linux-comm-rcp.html) 
 
 ## Syntax
 
-```
+```bash
 scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
             [-J destination] [-l limit] [-o ssh_option] [-P port]
             [-S program] source ... target
@@ -20,7 +20,7 @@ scp [-346BCpqrTv] [-c cipher] [-F ssh_config] [-i identity_file]
 
 Simplified form:
 
-```
+```bash
 scp [option] file_source file_target
 ```
 
@@ -53,7 +53,7 @@ scp [option] file_source file_target
 
 Command format:
 
-```
+```bash
 scp local_file remote_username@remote_ip:remote_folder 
 or 
 scp local_file remote_username@remote_ip:remote_file 
@@ -68,7 +68,7 @@ scp local_file remote_ip:remote_file
 
 Example:
 
-```
+```bash
 scp /home/sunrise/test.c root@192.168.1.10:/userdata 
 scp /home/sunrise/test.c root@192.168.1.10:/userdata/test_01.c
 scp /home/sunrise/test.c 192.168.1.10:/userdata
@@ -77,7 +77,7 @@ scp /home/sunrise/test.c 192.168.1.10:/userdata/test_01.c
 
 Copying directory command format:
 
-```
+```bash
 scp -r local_folder remote_username@remote_ip:remote_folder 
 or 
 scp -r local_folder remote_ip:remote_folder 
@@ -88,7 +88,7 @@ scp -r local_folder remote_ip:remote_folder
 
 Example:
 
-```
+```bash
 scp -r /home/sunrise/app/ root@192.168.1.10:/userdata/app/ 
 scp -r /home/sunrise/app/ 192.168.1.10:/userdata/app/ 
 ```

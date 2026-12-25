@@ -8,7 +8,7 @@ The **ps command** is used to display the current system process status. Ps is t
 
 ## Syntax
 
-```
+```bash
 ps [options]
 ```
 
@@ -91,7 +91,7 @@ ps [options]
 
 List the PID and related information belonging to the currently logged-in user:
 
-```
+```bash
 sunrise@ubuntu:~$ ps -l
 F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
 4 S  1000    4295    4294  8  80   0 -  3304 do_wai pts/0    00:00:00 bash
@@ -121,7 +121,7 @@ F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
 
 List all the currently running programs in memory:
 
-```
+```bash
 sunrise@ubuntu:~$ ps aux
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
 root           1  0.4  0.4 167592 10076 ?        Ss   10:16   0:02 /sbin/init
@@ -163,7 +163,7 @@ sunrise@ubuntu:~$ ps -axjf
 
 Other commands
 
-```
+```bash
 ps axo pid,comm,pcpu # View PID, name, and CPU usage of processes
 ps aux | sort -rnk 4 # Sort processes by memory usage
 ps aux | sort -nk 3  # Sort processes by CPU usage

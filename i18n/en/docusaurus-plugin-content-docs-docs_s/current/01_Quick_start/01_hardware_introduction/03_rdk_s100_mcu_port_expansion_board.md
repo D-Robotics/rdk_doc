@@ -75,7 +75,7 @@ The side of the FPC marked with the silkscreen label "MAIN" corresponds to the J
 :::
 
 <video controls width="90%" preload="metadata">
-  <source src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/video/mcu_port_expansion_board_assembly_guide.mp4" type="video/mp4" />
+  <source src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/video/mcu_port_expansion_board_assembly_guide.mp4" type="video/mp4" />
   Your browser does not support the video tag.
 </video>
 

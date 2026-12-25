@@ -19,7 +19,7 @@ Description: `sample_matrix_multiply` performs the same matrix multiplication op
 ##### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_gpu_3d/cl/sample_matrix_multiply`  
 - Directory structure:  
-```
+```text
 └── sample_matrix_multiply
     ├── Makefile
     └── matrix_multiply.c
@@ -63,7 +63,7 @@ Description: `sample_bezier` uses the 3D GPU to draw a Bézier curve, displayed 
 ##### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_gpu_3d/gles/sample_bezier`  
 - Directory structure:  
-```
+```text
 sample_bezier/
 ├── bezier.c
 └── Makefile
@@ -76,8 +76,8 @@ sample_bezier/
 #### Execution  
 ##### How to Run the Program  
 Before running the program, complete the following preparations:  
-1. Connect the RDKS100 to a monitor via HDMI.  
-2. Connect a mouse and keyboard to the RDKS100, and log into the Ubuntu system through the monitor's graphical interface.  
+1. Connect the RDK S100 to a monitor via HDMI.  
+2. Connect a mouse and keyboard to the RDK S100, and log into the Ubuntu system through the monitor's graphical interface.  
 
 To run the program:  
 1. Navigate to the directory: `cd /app/multimedia_samples/sample_gpu_3d/gles/sample_bezier`  

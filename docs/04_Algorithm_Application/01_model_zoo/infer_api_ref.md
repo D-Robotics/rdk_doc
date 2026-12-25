@@ -59,7 +59,7 @@ result = outputs[model_name][output_names[0]]
 
 #### 详细 API 文档
 
-👉 [RDK X5 hbm_runtime Python API 文档](../../03_Basic_Application/06_multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/pydev_hbdnn_demo.md)
+[RDK X5 hbm_runtime Python API 文档](../../03_Basic_Application/06_multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/pydev_hbdnn_demo.md)
 
 ### RDK S 系列调用流程
 
@@ -98,7 +98,7 @@ result = outputs[model_name][output_names[0]]
 
 #### 详细 API 文档
 
-👉 [RDK S hbm_runtime Python API 文档](/rdk_s/Algorithm_Application/python-api)
+[RDK S hbm_runtime Python API 文档](/rdk_s/Algorithm_Application/python-api)
 
 ## bpu_infer_lib 接口
 

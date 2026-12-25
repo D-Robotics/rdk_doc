@@ -9,7 +9,7 @@ sidebar_position: 1
 图像分类示例是一组位于 `/app/pydev_demo/01_classification_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行图像分类任务。这些示例基于不同的神经网络模型实现相同的图像分类功能。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample$ tree -L 1
 .
 ├── 01_resnet18
@@ -19,14 +19,14 @@ root@ubuntu:/app/pydev_demo/01_classification_sample$ tree -L 1
 ## 效果展示
 两个示例效果一致只是调用的模型不一致,这里给出 resnet18 模型的效果展示, MobileNetV2 的效果类似。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_running.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -34,7 +34,7 @@ root@ubuntu:/app/pydev_demo/01_classification_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/01_classification_sample/` 位置，可以看到包含了两个示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample# tree
 .
 ├── 01_resnet18
@@ -50,7 +50,7 @@ root@ubuntu:/app/pydev_demo/01_classification_sample# tree
 ### 编译以及运行
 Python 示例无需编译，进入到示例目录直接运行即可 .
 
-```
+```bash
 cd /app/pydev_demo/01_classification_sample/01_resnet18
 python resnet18.py 
 
@@ -60,9 +60,9 @@ python mobilenetv2.py
 
 ### 执行效果
 
-#### resnet18执行效果
+#### resnet18 执行效果 {#resnet18执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample/01_resnet18# python resnet18.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -81,9 +81,9 @@ warthog: 0.0004
 root@ubuntu:/app/pydev_demo/01_classification_sample/01_resnet18# 
 ```
 
-#### mobilenetv2执行效果
+#### mobilenetv2 执行效果 {#mobilenetv2执行效果}
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample/02_mobilenetv2# python mobilenetv2.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -111,7 +111,7 @@ impala, Aepyceros melampus: 0.0003
 | `--model-path` | BPU 量化模型路径（`.bin`） | str | 各示例不同，见下表"各示例默认模型路径" |
 | `--test-img` | 输入测试图像路径 | str | `zebra_cls.jpg` |
 | `--label-file` | 类别标签映射文件路径（dict 格式） | str | `imagenet1000_clsidx_to_labels.txt` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 
 **各示例默认模型路径：**
@@ -126,7 +126,7 @@ impala, Aepyceros melampus: 0.0003
 本部分介绍基础图像分类示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_software_arch1.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_software_arch1.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载预编译的模型文件
@@ -142,7 +142,7 @@ impala, Aepyceros melampus: 0.0003
 本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_api_flow1.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_api_flow1.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

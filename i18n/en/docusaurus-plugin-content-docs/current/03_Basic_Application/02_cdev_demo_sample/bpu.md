@@ -12,11 +12,11 @@ The BPU sample supports two scenarios: one with a camera, which fixedly uses the
 
 The following shows the effect of using a camera with YOLOv5 for inference. The monitor displays that a water bottle has been detected:
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_yolo5v.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_yolo5v.png)
 
 The following shows the effect of using FCOS for inference. The monitor displays the inference results using an H264 file as input data:
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_fcos.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_fcos.png)
 
 
 ## Hardware Preparation
@@ -27,21 +27,21 @@ The following shows the effect of using FCOS for inference. The monitor displays
 
 This example does not require a mouse or keyboard, so only a camera, HDMI display, Ethernet port, and power cable are connected here:
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
 
 
 (2) Inference without camera using H264 stream, with results displayed on monitor
 
 This example does not require a mouse or keyboard, so only an HDMI display, Ethernet port, and power cable are connected here:
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
 
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to the `/app/cdev_demo/bpu` location, where you can see two directories and a README.md file. The `include` directory contains the header files required for the sample models, while the `src` directory contains the program entry point and implementations of pre-processing, inference, post-processing, etc., for various models.
-```
+```bash
 root@ubuntu:/app/cdev_demo/bpu# tree -L 1
 .
 ├── include
@@ -51,7 +51,7 @@ root@ubuntu:/app/cdev_demo/bpu# tree -L 1
 
 ### Compilation and Execution
 We need to enter the `src` directory and execute `make`. The output will appear in the `src/bin` directory.
-```
+```bash
 
 root@ubuntu:/app/cdev_demo/bpu/src/bin# tree
 .
@@ -68,7 +68,7 @@ We need to execute in the `/app/cdev_demo/bpu/src/bin` directory. Here, we use t
 (2) YOLOv5 inference with camera  
 
 In the directory `root@ubuntu:/app/cdev_demo/bpu/src/bin#`, run the command `./sample -f /app/model/basic/yolov5s_672x672_nv12.bin -m 0`.
-```
+```bash
 root@ubuntu:/app/cdev_demo/bpu/src/bin# ./sample -f /app/model/basic/yolov5s_672x672_nv12.bin -m 0
 Opened DRM device: /dev/dri/card0
 [BPU_PLAT]BPU Platform Version(1.3.6)!
@@ -92,12 +92,12 @@ Camera 0:
 ```
 
 You will see the same effect as shown in the image at the beginning of the document:
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_yolo5v.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_yolo5v.png)
 
 (3) Inference using FCOS model after decoding H264  
 
 In the `root@ubuntu:/app/cdev_demo/bpu/src/bin#` directory, use the `./sample -f /app/model/basic/fcos_512x512_nv12.bin -m 1 -i 1080p_.h264 -w 1920 -h 1080` command.
-```
+```bash
 root@ubuntu:/app/cdev_demo/bpu/src/bin# ./sample -f /app/model/basic/fcos_512x512_nv12.bin -m 1 -i 1080p_.h264 -w 1920 -h 1080
 Opened DRM device: /dev/dri/card0
 [BPU_PLAT]BPU Platform Version(1.3.6)!
@@ -115,7 +115,7 @@ Output count: 15Output[0]: tensorLayout: 0 tensorType: 14 validShape:(1, 64, 64,
 ```
 
 You will see the same effect as shown in the image at the beginning of the document:
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_fcos.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_running_fcos.png)
 
 
 ## Detailed Introduction
@@ -123,7 +123,7 @@ This sample code is relatively extensive, but there are fixed correspondences du
 
 ### Sample Program Parameter Options Description
 
-```
+```bash
 
 root@ubuntu:/app/cdev_demo/bpu/src/bin# ./sample
 Usage: sample [OPTION...]
@@ -157,13 +157,13 @@ Where:\
 This Sample is implemented based on the spcdev interface. It parses the parameters passed to main, uses the libspcdev.so API to obtain the display resolution, then initializes the model module, display module, and video input module. Based on the adapted resolution and the display resolution, it determines whether to use VPS for scaling. Through appropriate pre-processing and post-processing threads, the inference results are converted into coordinates and presented on the display. Since this sample code includes inference examples for multiple models, we have extracted the main core logic for display in the software architecture diagram.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_single_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_single_software_arch.png)
 </center>
 
 ### API Flow Description
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_bpu_api_flow.png)
 </center>
 
 ### FAQ

@@ -4,7 +4,7 @@ sidebar_position: 12
 
 # 文本检测与识别-PaddleOCR
 
-本示例基于 `hbm_runtime` 推理引擎运行 PaddleOCR 模型进行文本检测与识别，支持中文场景的 OCR 识别与可视化，本示例代码位于`/app/pydev_demo/08_OCR_sample/01_paddleOCR/`目录下，本示例代码位于/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ 目录下。
+本示例基于 `hbm_runtime` 推理引擎运行 PaddleOCR 模型进行文本检测与识别，支持中文场景的 OCR 识别与可视化，本示例代码位于 `/app/pydev_demo/08_OCR_sample/01_paddleOCR/` 目录下，本示例代码位于/app/pydev_demo/02_detection_sample/02_ultralytics_yolo11/ 目录下。
 
 
 ## 模型说明
@@ -70,11 +70,11 @@ sidebar_position: 12
     最终将识别结果以红色文字标注在空白图中，与原图拼接可视化。
 
 ## 环境依赖
-- 确保安装了pydev中的环境依赖
+- 确保安装了 pydev 中的环境依赖
     ```bash
     pip install -r ../../requirements.txt
     ```
-- 安装OCR处理所需的包
+- 安装 OCR 处理所需的包
     ```bash
     pip install pyclipper==1.3.0.post6 Pillow==9.0.1 paddlepaddle
     ```

@@ -14,7 +14,7 @@ The X5 has three temperature sensors used to display the temperatures of the DDR
 The temperature accuracy is 0.001°C.
 
 
-```
+```bash
 cat /sys/class/hwmon/hwmon0/temp1_input
 46643
 ```
@@ -42,14 +42,14 @@ In the X5, there are four cooling devices:
 
 Among these, the DDR cooling device is associated with `thermal_zone0`, while the CPU/BPU/GPU cooling devices are associated with `thermal_zone1`. The default policy, as identified by the following command, is **step_wise**.
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/policy
 ```
 
 You can see the supported policies through the following command: `user_space` and `step_wise`, a total of two options.
 
 
-```
+```bash
 cat /sys/class/thermal/thermal_zone0/available_policies
 ```
 
@@ -59,7 +59,7 @@ cat /sys/class/thermal/thermal_zone0/available_policies
 The choice of which strategy to use depends on the product requirements. It can be specified during compilation or dynamically switched via sysfs. For example, to dynamically switch the strategy for `thermal_zone0` to `user_space` mode, use the following command:
 
 
-```
+```bash
 echo user_space > /sys/class/thermal/thermal_zone0/policy
 ```
 
@@ -67,14 +67,14 @@ In `thermal_zone0`, there is 1 trip point used to control the frequency scaling 
 
 You can check the DDR frequency scaling temperature through sysfs. The current configured value is 95°C.
 
-```
+```bash
 cat /sys/devices/virtual/thermal/thermal_zone0/trip_point_0_temp
 ```
 
 If you want to adjust the DDR frequency scaling temperature to 85°C, you can use the following command:
 
 
-```
+```bash
 echo 85000 > /sys/devices/virtual/thermal/thermal_zone0/trip_point_0_temp
 ```
 
@@ -86,14 +86,14 @@ In `thermal_zone1`, there are 3 trip points:
 To set the temperature at which the CPU/BPU/GPU should start frequency scaling to 85°C, you can adjust **trip_point_1_temp** in `thermal_zone1`. Use the following command:
 
 
-```
+```bash
 echo 85000 > /sys/devices/virtual/thermal/thermal_zone1/trip_point_1_temp
 ```
 
 If you want to adjust the shutdown temperature to 105°C in `thermal_zone1`, you can modify **trip_point_2_temp**. Use the following command:
 
 
-```
+```bash
 echo 105000 > /sys/devices/virtual/thermal/thermal_zone1/trip_point_2_temp
 ```
 
@@ -104,7 +104,7 @@ echo 105000 > /sys/devices/virtual/thermal/thermal_zone1/trip_point_2_temp
 The following paths are based on the kernel source directory:
 
 
-```
+```bash
 ./Documentation/devicetree/bindings/thermal
 ./Documentation/driver-api/thermal
 ```

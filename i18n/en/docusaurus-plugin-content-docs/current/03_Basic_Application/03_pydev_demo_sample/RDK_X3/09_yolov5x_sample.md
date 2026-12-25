@@ -10,20 +10,20 @@ The YOLOv5X sample under `/app/pydev_demo/09_yolov5x_sample/` demonstrates high-
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_runing.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/09_yolov5x_sample# tree
 .
 ├── coco_classes.names
@@ -33,13 +33,13 @@ root@ubuntu:/app/pydev_demo/09_yolov5x_sample# tree
 
 ### Build and run
 
-```
+```bash
 python3 test_yolov5x.py
 ```
 
 ### Sample output
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/09_yolov5x_sample# ./test_yolov5x.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -82,7 +82,7 @@ No arguments; uses `kite.jpg` by default.
 5. Draw and save  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_yolov5x_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_yolov5x_sample_software_arch.png)
 </center>
 
 ### API flow
@@ -90,7 +90,7 @@ No arguments; uses `kite.jpg` by default.
 `models = dnn.load('../models/yolov5x_672x672_nv12.bin')` → preprocess → `forward` → post-process → visualize → save.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_yolov5x_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_09_yolov5x_sample_api_flow.png)
 </center>
 
 ### FAQ

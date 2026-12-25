@@ -67,12 +67,12 @@ Select `UNSET` to uninstall the audio driver and related configurations.
 Check if the sound card exists and verify the device number.
 
 To confirm the sound card is registered, run:
-```
+```shell
 cat /proc/asound/cards 
 ```
 
 Output example:
- ```
+ ```bash
  root@ubuntu:~# cat /proc/asound/cards
      0 [hobotsnd5      ]: hobotsnd5 - hobotsnd5
                           hobotsnd5
@@ -80,12 +80,12 @@ Output example:
 If you can see an entry similar to "hobotsnd5," it indicates that the sound card has been recognized.
 
 To check the location of functional devices, run:
-```
+```shell
 cat /proc/asound/devices
 ```
 
 Output example:
-```
+```bash
 root@ubuntu:~# cat /proc/asound/devices
     2: [ 0]   : control
     3: [ 0- 0]: digital audio playback
@@ -101,14 +101,14 @@ root@ubuntu:~# cat /proc/asound/devices
 **2-channel microphone recording**  
 
 Use tinycap to record 2-channel audio:
-```
+```shell
 tinycap ./2chn_test.wav -D 0 -d 1 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
 **4-channel microphone recording**
 
 
-```
+```shell
 tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
@@ -117,7 +117,7 @@ tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 **Dual-channel audio playback (4-channel playback is not supported)**
 
 Use tinyplay to play the recorded audio file:
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 
@@ -134,7 +134,7 @@ tinycap ./8chn_test.wav -D 0 -d 1 -c 8 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
 **Start dual-channel audio playback**
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 

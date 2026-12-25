@@ -15,6 +15,6 @@ Use `srpi-config` to change boot order; see [srpi-config — Advanced Options](.
 After Ubuntu Desktop boots, the desktop is shown as below:
 
 <img
-  src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/boot_system.png"
+  src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/boot_system.png"
   style={{ width: '100%', height: 'auto', align: 'center' }}
 />

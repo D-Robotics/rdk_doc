@@ -15,7 +15,7 @@
 
 ## get_isp_data
 
-#### Code Location and Directory Structure
+### Code Location and Directory Structure
 
 The source code for `get_isp_data` is located at `/app/multimedia_samples/sample_isp/get_isp_data`, with the following structure:
 
@@ -125,7 +125,7 @@ After execution, YUV images will be saved with filenames following the format:
 
 ## isp_feedback
 
-#### Code Location and Directory Structure
+### Code Location and Directory Structure
 
 The source code for `isp_feedback` is located at `/app/multimedia_samples/sample_isp/isp_feedback`, with the following structure:
 

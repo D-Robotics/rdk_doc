@@ -28,34 +28,34 @@ S100 audio is developed based on the standard ALSA framework. In user space, the
 
   - List sound cards and digital audio devices
 
-  ```
+  ```text
   arecord -l
   aplay -l
   ```
 
   - Query hardware capabilities
 
-  ```
+  ```text
   arecord --dump-hw-params -Dhw:0,0
   aplay --dump-hw-params -Dhw:0,1 /dev/zero
   ```
 
   - Loopback test command
 
-  ```
+  ```text
   arecord -Dhw:0,0 -c 2 -r 48000 -f S16_LE -t wav -d 10 | aplay -Dhw:0,1
   ```
 
   - Non-interleaved data storage. Note: Non-interleaved data is raw PCM.
 
-  ```
+  ```text
   arecord -Dhw:0,0 -c 2 -r 48000 -f S16_LE -t wav -d 5 -I 0
   aplay -Dhw:0,1 -c 2 -r 48000 -f S16_LE -t wav -I 0
   ```
 
   - Interleaved data storage
 
-  ```
+  ```text
   arecord -Dhw:0,0 -c 2 -r 16000 -f S16_LE -t wav -d 5 test.wav
   aplay -Dhw:0,1 test.wav
   ```
@@ -64,7 +64,7 @@ S100 audio is developed based on the standard ALSA framework. In user space, the
 
 - Query all control parameters and their current values for the current codec
 
-```
+```text
 amixer scontrols
 amixer scontents
 ```
@@ -73,7 +73,7 @@ amixer scontents
 
 For example, adjusting playback volume:
 
-```
+```text
 amixer sset 'DAC' 120 // Set
 amixer sget 'DAC' // Get
 ```
@@ -87,7 +87,7 @@ How to confirm the current sound card/device number:
 
 - arecord -l
 
-```
+```text
 **** List of CAPTURE Hardware Devices ****
 card 0: s100snd2 [s100snd2], device 0: s100dailink0 ES7210 4CH ADC 0-0 []
   Subdevices: 1/1
@@ -96,7 +96,7 @@ card 0: s100snd2 [s100snd2], device 0: s100dailink0 ES7210 4CH ADC 0-0 []
 
 - /proc/asound/cards node
 
-```
+```bash
 root@ubuntu:/userdata# cat /proc/asound/cards
  0 [s100snd2       ]: s100snd2 - s100snd2
                       s100snd2
@@ -126,7 +126,7 @@ After the audio HAT is connected to the S100 and the driver is loaded, the follo
 
 - Recording
 
-```
+```text
 arecord -Dhw:0,0 -c 2 -r 48000 -f S16_LE -t wav -d 5 test.wav
 ```
 
@@ -134,7 +134,7 @@ This command records a 5-second WAV audio file with 48 kHz sampling rate, 2 chan
 
 - Playback
 
-```
+```text
 aplay -Dhw:0,1 test.wav
 ```
 

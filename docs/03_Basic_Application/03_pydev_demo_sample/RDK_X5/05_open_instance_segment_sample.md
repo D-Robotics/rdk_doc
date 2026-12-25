@@ -8,7 +8,7 @@ sidebar_position: 5
 开放域实例分割示例是一组位于 `/app/pydev_demo/05_open_instance_seg_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行开放域目标检测任务。该示例使用 YOLO-World 模型，支持通过文本提示词（prompts）进行灵活的目标检测，无需预定义类别列表。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample$ tree -L 1
 .
 └── 01_yolo_world
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample$ tree -L 1
 ## 效果展示
 示例会检测图像中与文本提示词匹配的目标，并绘制检测框、类别名称和置信度。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_running_yoloworld.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_running_yoloworld.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -32,7 +32,7 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/05_open_instance_seg_sample/` 位置，可以看到包含了开放域实例分割示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample# tree
 .
 └── 01_yolo_world
@@ -46,14 +46,14 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可。
 
-```
+```bash
 cd /app/pydev_demo/05_open_instance_seg_sample/01_yolo_world
 python yoloworld.py
 ```
 
 ### 执行效果
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yoloworld.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -76,7 +76,7 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yo
 | `--label-file` | 词汇表嵌入文件路径（JSON 格式） | str | `offline_vocabulary_embeddings.json` |
 | `--prompts` | 文本提示词，逗号分隔（如 `dog,cat`） | str | `dog` |
 | `--img-save-path` | 检测结果图像保存路径 | str | `result.jpg` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--nms-thres` | 非极大值抑制（NMS）阈值 | float | `0.45` |
 | `--score-thres` | 置信度阈值 | float | `0.05` |
@@ -86,7 +86,7 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yo
 本部分介绍开放域实例分割示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_software_arch.png)
 </center>
 
 1. **词汇表加载** - 从 JSON 文件加载词汇表嵌入向量
@@ -103,7 +103,7 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yo
 本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中， `cv2.` 开头的是 OPENCV 的通用接口，`np.` 开头的是 Numpy 的通用接口，其余为 hbm_runtime 及其相关接口。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_api_flow.png)
 </center>
 
 1. `json.load(file)`
@@ -140,7 +140,7 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yo
 
 9. `draw_boxes(img, boxes, cls_ids, scores, classes, rdk_colors)`
 
-    绘制检测结果，输入：图像、检测框、类别ID、置信度、类别列表、颜色映射
+    绘制检测结果，输入：图像、检测框、类别 ID、置信度、类别列表、颜色映射
    
 10. `cv2.imwrite(img_path,img)`
 

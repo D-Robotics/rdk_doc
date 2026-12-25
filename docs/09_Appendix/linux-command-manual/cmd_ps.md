@@ -4,11 +4,11 @@ sidebar_position: 1
 
 # ps
 
-**ps命令** 用于显示当前系统的进程状态。ps命令是最基本同时也是非常强大的进程查看命令，使用该命令可以确定有哪些进程正在运行和运行的状态、进程是否结束、进程有没有僵死、哪些进程占用了过多的资源等。
+**ps 命令** 用于显示当前系统的进程状态。ps 命令是最基本同时也是非常强大的进程查看命令，使用该命令可以确定有哪些进程正在运行和运行的状态、进程是否结束、进程有没有僵死、哪些进程占用了过多的资源等。
 
 ## 语法说明
 
-```
+```bash
 ps [options]
 ```
 
@@ -91,7 +91,7 @@ ps [options]
 
 将目前属于您自己这次登入的 PID 与相关信息列示出来
 
-```
+```bash
 sunrise@ubuntu:~$ ps -l
 F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
 4 S  1000    4295    4294  8  80   0 -  3304 do_wai pts/0    00:00:00 bash
@@ -113,7 +113,7 @@ F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
 - `C`：CPU 使用百分比，表示进程占用的 CPU 时间的百分比。
 - `PRI`：进程的优先级。
 - `NI`：进程的 nice 值，通常用于调整进程的优先级。
-- `ADDR`：进程的地址空间。这个是 kernel function，指出该程序在内存的那个部分。如果是个 running的程序，一般就是 "-"
+- `ADDR`：进程的地址空间。这个是 kernel function，指出该程序在内存的那个部分。如果是个 running 的程序，一般就是 "-"
 - `SZ`：进程的虚拟内存大小（以页为单位）。
 - `WCHAN`：进程当前正在等待的事件或锁。若为 - 表示正在运作
 - `TTY`：与进程关联的终端（如果有的话）。
@@ -122,7 +122,7 @@ F S   UID     PID    PPID  C PRI  NI ADDR SZ WCHAN  TTY          TIME CMD
 
 列出目前所有的正在内存当中的程序
 
-```
+```bash
 sunrise@ubuntu:~$ ps aux
 USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
 root           1  0.4  0.4 167592 10076 ?        Ss   10:16   0:02 /sbin/init
@@ -166,7 +166,7 @@ sunrise@ubuntu:~$ ps -axjf
 
 其他命令
 
-```
+```bash
 ps axo pid,comm,pcpu # 查看进程的PID、名称以及CPU 占用率
 ps aux | sort -rnk 4 # 按内存资源的使用量对进程进行排序
 ps aux | sort -nk 3  # 按 CPU 资源的使用量对进程进行排序

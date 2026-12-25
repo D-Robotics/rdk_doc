@@ -2,19 +2,19 @@
 sidebar_position: 5
 ---
 
-# Pinctrl调试指南
+# Pinctrl 调试指南 {#pinctrl调试指南}
 
-## Pinctrl使用
+## Pinctrl 使用 {#pinctrl使用}
 
-S100芯片中3个sys包含可软件控制的pin脚，根据用户的需要，可以对pin脚进行功能复用，属性设置和电压域设置。
+S100 芯片中 3 个 sys 包含可软件控制的 pin 脚，根据用户的需要，可以对 pin 脚进行功能复用，属性设置和电压域设置。
 
-### Pinmux功能
+### Pinmux 功能 {#pinmux功能}
 
-soc中的pin脚可以被设置为不同的功能，通过pinmux设置可以根据用户需要配置为相应的功能，每个引脚有四种复用功能可选。
+soc 中的 pin 脚可以被设置为不同的功能，通过 pinmux 设置可以根据用户需要配置为相应的功能，每个引脚有四种复用功能可选。
 
-### Pinconf功能
+### Pinconf 功能 {#pinconf功能}
 
-soc中的pin脚可以被设置为不同的状态，共包含以下几种属性：
+soc 中的 pin 脚可以被设置为不同的状态，共包含以下几种属性：
 
 - 上下拉设置
 - 驱动强度设置
@@ -24,13 +24,13 @@ soc中的pin脚可以被设置为不同的状态，共包含以下几种属性�
 - 压摆率选择
 
 
-### io-domain功能
+### io-domain 功能 {#io-domain功能}
 
-S100中共存在两种电压域，分别为1.8v和3.3v，不同的pin脚需要工作在合适的电压域中。手册中将pin脚划分入power group中，在手册中可以看到每个power group控制着一组pin脚。
+S100 中共存在两种电压域，分别为 1.8v 和 3.3v，不同的 pin 脚需要工作在合适的电压域中。手册中将 pin 脚划分入 power group 中，在手册中可以看到每个 power group 控制着一组 pin 脚。
 
 ## 源码说明
 
-pinctrl-hobot.c文件中包含了所有S100系列pinctrl的主逻辑代码，向pinctrl注册S100的pinctrl设备，并向下提供S100 pinctrl设备的注册。
+pinctrl-hobot.c文件中包含了所有 S100 系列 pinctrl 的主逻辑代码，向 pinctrl 注册 S100 的 pinctrl 设备，并向下提供 S100 pinctrl 设备的注册。
 
 ``` {.shell}
 /* 路径 */
@@ -38,8 +38,8 @@ hobot-drivers/pinctrl/pinctrl-hobot.c     #pinctrl 驱动代码源文件
 hobot-drivers/pinctrl/pinctrl-hobot.h     #pinctrl 驱动代码头文件
 ```
 
-pinctrl-hobot-s100.c文件中包含了所有s100的pin，pin group，pin
-function信息。
+pinctrl-hobot-s100.c文件中包含了所有 s100 的 pin，pin group，pin
+function 信息。
 
 ``` {.shell}
 /* 路径 */
@@ -47,9 +47,9 @@ hobot-drivers/pinctrl/pinctrl-hobot-s100.c     # S100 驱动数据代码
 ```
 
 ## Pinctrl 驱动使用说明
-### Pinmux和pinconf的设置
+### Pinmux 和 pinconf 的设置 {#pinmux和pinconf的设置}
 
-pinmux和pinconf一般是在设备dts里配置，具体如下：
+pinmux 和 pinconf 一般是在设备 dts 里配置，具体如下：
 
 ``` C
 &pinctrl_peri {
@@ -96,7 +96,7 @@ pinmux和pinconf一般是在设备dts里配置，具体如下：
 };
 ```
 
-### Pinconf支持设置的属性与设置树中对应关键字
+### Pinconf 支持设置的属性与设置树中对应关键字 {#pinconf支持设置的属性与设置树中对应关键字}
 | 关键字 | 属性 |
 | --- | --- |
 | bias-pull-up | 上拉设置 |
@@ -112,23 +112,23 @@ pinmux和pinconf一般是在设备dts里配置，具体如下：
 
 ### 电压域设置
 
-pin脚io-domain的设置，会直接影响到模块功能的正常运行，甚至电压域的设置错误，造成元器件损坏，使电路板无法工作。
+pin 脚 io-domain 的设置，会直接影响到模块功能的正常运行，甚至电压域的设置错误，造成元器件损坏，使电路板无法工作。
 
-因此结合之前bringup支持经验，给出如下硬件电压值和软件io-domain设置一致性确认的实践经验：
+因此结合之前 bringup 支持经验，给出如下硬件电压值和软件 io-domain 设置一致性确认的实践经验：
 
-1.  首先各个模块的软硬件负责人进行拉通，确认模块中相关pin脚适用的io-domain范围，保证需求一致性，并且输出《pin脚io-domain设置手册》中的参考值部分；（文档名仅供参考）
-2.  然后根据第一步中确认的信息，在设备树中进行相应的io-domain设置；
-3.  在完成第二步操作后，在样板上抓取所有pin脚的io-domain值，并且将获得的值填入《pin脚io-domain设置手册》中的实际值部分，识别存在的gap；
-4.  由于S100中一个group power控制一组pin脚，一个pin脚的设置可能会影响同组中其它的pin。因此拉通对齐会议，根据第三步中识别出来的gap信息，进行讨论和修复，直到gap消除。
+1.  首先各个模块的软硬件负责人进行拉通，确认模块中相关 pin 脚适用的 io-domain 范围，保证需求一致性，并且输出《pin 脚 io-domain 设置手册》中的参考值部分；（文档名仅供参考）
+2.  然后根据第一步中确认的信息，在设备树中进行相应的 io-domain 设置；
+3.  在完成第二步操作后，在样板上抓取所有 pin 脚的 io-domain 值，并且将获得的值填入《pin 脚 io-domain 设置手册》中的实际值部分，识别存在的 gap；
+4.  由于 S100 中一个 group power 控制一组 pin 脚，一个 pin 脚的设置可能会影响同组中其它的 pin。因此拉通对齐会议，根据第三步中识别出来的 gap 信息，进行讨论和修复，直到 gap 消除。
 
-### Pinctrl节点参考设置
-S100 acore中pinctrl设备树文件路径为: hobot-drivers/kernel-dts/drobot-s100-pinctrl.dtsi。
+### Pinctrl 节点参考设置 {#pinctrl节点参考设置}
+S100 acore 中 pinctrl 设备树文件路径为: hobot-drivers/kernel-dts/drobot-s100-pinctrl.dtsi。
 
-pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个子节点.
+pinctrl 节点中将一组 pin 组合到一起，每个节点的配置包含多个子节点.
 
 第一个子节点"pinmux"中包括引脚复用的信息，其中"function"表示设备复用引脚的功能，"pins"表示该复用功能下所需要的引脚。
 
-第二个子节点"pinconf"包括了引脚的配置信息（使用默认值的情况下可以不加pinconf节点），"pins"表示需要进行配置的引脚，"pinconf_*"即为配置的内容，主要包括了驱动强度，上下拉，电压模式等。
+第二个子节点"pinconf"包括了引脚的配置信息（使用默认值的情况下可以不加 pinconf 节点），"pins"表示需要进行配置的引脚，"pinconf_*"即为配置的内容，主要包括了驱动强度，上下拉，电压模式等。
 
 ``` C
 &pinctrl_peri {
@@ -168,7 +168,7 @@ pinctrl节点中将一组pin组合到一起，每个节点的配置包含多个�
 
 ### 节点引用
 
-驱动在使用pinctrl的接口前，需要在DTS里配置相应的pinctrl节点，当驱动probe的时候，会将"default"对应的这组pinctrl配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。
+驱动在使用 pinctrl 的接口前，需要在 DTS 里配置相应的 pinctrl 节点，当驱动 probe 的时候，会将"default"对应的这组 pinctrl 配置到寄存器里面，而其它组的配置需要在代码里面显示调用，进行切换使用。
 
 ```dts
 pinctrl_test: pinctrl_test {
@@ -181,7 +181,7 @@ pinctrl_test: pinctrl_test {
 };
 ```
 
-显示切换pinctrl state需要调用pinctrl_select_state接口。
+显示切换 pinctrl state 需要调用 pinctrl_select_state 接口。
 
 ```C
 /**
@@ -191,15 +191,15 @@ pinctrl_test: pinctrl_test {
  */
 int pinctrl_select_state(struct pinctrl *p, struct pinctrl_state *state)
 ```
-## Pinctrl debugfs使用说明
+## Pinctrl debugfs 使用说明 {#pinctrl-debugfs使用说明}
 :::info
-注意：非root用户需要在命令前添加“sudo”
+注意：非 root 用户需要在命令前添加“sudo”
 :::
-### Pin信息查询
+### Pin 信息查询 {#pin信息查询}
 
 #### /sys/kernel/debug/pinctrl/pinctrl-devices
 
-查看系统中都有哪些pinctrl设备，是否使用pinmux和pinconf模块。
+查看系统中都有哪些 pinctrl 设备，是否使用 pinmux 和 pinconf 模块。
 
 ```shell
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/pinctrl-devices
@@ -247,7 +247,7 @@ root@ubuntu:~# cat /sys/kernel/debug/pinctrl/pinctrl-handles
 
 #### /sys/kernel/debug/pinctrl/pinctrl-maps
 
-查看被使用的引脚maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个pinctrl状态下，处于那一组引脚，被复用为什么功能。
+查看被使用的引脚 maps，包含每个被使用的引脚所在的控制器，哪些设备在使用，处于哪个 pinctrl 状态下，处于那一组引脚，被复用为什么功能。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/pinctrl-maps
@@ -280,7 +280,7 @@ root@ubuntu:~#
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/gpio-ranges
 
-查看pinctrl系统中引脚序号和gpio子系统中引脚的映射关系。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看 pinctrl 系统中引脚序号和 gpio 子系统中引脚的映射关系。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/gpio-ranges
@@ -292,7 +292,7 @@ root@ubuntu:~#
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/pinconf-pins
 
-查看每个引脚的信息，包含pinmux对应的寄存器地址和值和pinconf对应的寄存器地址和值，是否支持电压转换以及电压值。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看每个引脚的信息，包含 pinmux 对应的寄存器地址和值和 pinconf 对应的寄存器地址和值，是否支持电压转换以及电压值。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pinconf-pins
@@ -342,7 +342,7 @@ pin 39 (PCM0_DATA1): type 2, pwr 0, funs:(19,20,20,3,), mux(39ff50fc: 3), cfg(39
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/pinconf-groups
 
-查看每个引脚的电气属性配置，上下拉，输入使能，施密特，压摆率等等。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看每个引脚的电气属性配置，上下拉，输入使能，施密特，压摆率等等。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pinconf-groups
@@ -392,7 +392,7 @@ Format: group (name): configs
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/pingroups
 
-查看每个引脚组内引脚的配置，S100是每个引脚是一个group。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看每个引脚组内引脚的配置，S100 是每个引脚是一个 group。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pingroups
@@ -522,7 +522,7 @@ root@ubuntu:~#
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/pinmux-functions
 
-引脚按照function进行分组。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+引脚按照 function 进行分组。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pinmux-functions
@@ -551,7 +551,7 @@ root@ubuntu:~#
 
 #### /sys/kernel/debug/pinctrl/\<pinctrl_dev>/pinmux-pins
 
-查看哪些引脚被占用了，是MUX占用还是GPIO占用。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看哪些引脚被占用了，是 MUX 占用还是 GPIO 占用。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pinmux-pins
@@ -601,9 +601,9 @@ pin 39 (PCM0_DATA1): (MUX UNCLAIMED) (GPIO UNCLAIMED)
 
 #### /sys/kernel/debug/\<pinctrl_dev>/pinmux-select
 
-可以通过节点pinmux-functions来查询需要每个pin的group和function，
-通过pinmux-select节点设置pinmux， 参数group name和func name。
-以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+可以通过节点 pinmux-functions 来查询需要每个 pin 的 group 和 function，
+通过 pinmux-select 节点设置 pinmux， 参数 group name 和 func name。
+以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 ``` {.shell}
 cd /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/
 echo  "peri_spi0_csn0 peri_gpio"  > pinmux-select
@@ -613,7 +613,7 @@ echo  "peri_i2c5_sda peri_i2c5"  > pinmux-select
 
 #### /sys/kernel/debug/\<pinctrl_dev>/pins
 
-查看每个引脚的信息，包含引脚名称和对应的gpio管脚。以下命令以`<pinctrl_dev>`为`39ff5000.pinctrl-peri`为例。
+查看每个引脚的信息，包含引脚名称和对应的 gpio 管脚。以下命令以 `<pinctrl_dev>` 为 `39ff5000.pinctrl-peri` 为例。
 
 ``` {.shell}
 root@ubuntu:~# cat /sys/kernel/debug/pinctrl/39ff5000.pinctrl-peri/pins

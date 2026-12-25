@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## Syntax
 
-```
+```bash
 mount [-l|-h|-V]
 mount -a [-fFnrsvw] [-t fstype] [-O optlist]
 mount [-fnrsvw] [-o options] device|dir
@@ -54,18 +54,18 @@ mount /dev/hda1 /mnt
 
 Mount /dev/hda1 under /mnt in read-only mode.
 
-```
+```bash
 mount -o ro /dev/hda1 /mnt
 ```
 
 Remount the root directory "/" in read-write mode.
 
-```
+```bash
 mount -o remount,rw /
 ```
 
 Mount nfs network file system.
 
-```
+```bash
 mount -t nfs -o nolock 192.168.1.20:/home/ /tmp/nfs
 ```

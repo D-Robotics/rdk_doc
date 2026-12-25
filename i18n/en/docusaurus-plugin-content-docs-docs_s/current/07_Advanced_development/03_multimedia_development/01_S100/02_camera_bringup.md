@@ -8,19 +8,19 @@ sidebar_position: 2
 
 ### Scope
 
-This section provides an overview of the RDK-S100 camera bring-up process, helping readers quickly understand and master the RDK-S100 camera framework, how to rapidly add new camera configurations, and successfully bring up the camera.
+This section provides an overview of the RDK S100 camera bring-up process, helping readers quickly understand and master the RDK S100 camera framework, how to rapidly add new camera configurations, and successfully bring up the camera.
 
-This documentation uses the RDK-S100 development board with an imx219 camera module as an example for configuration instructions. For other hardware platforms or camera modules, please refer to actual hardware specifications.  
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_01-en.jpg)
+This documentation uses the RDK S100 development board with an imx219 camera module as an example for configuration instructions. For other hardware platforms or camera modules, please refer to actual hardware specifications.  
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_01-en.jpg)
 
 ### Preparation
 
-**Hardware resources**: RDK-S100 development board, camera module.  
+**Hardware resources**: RDK S100 development board, camera module.  
 **Software resources**: System SDK, camera driver source code, sensor datasheet, sensor initialization settings, etc.
 
-The camera-related hardware resources of the RDK-S100 development board are listed below:
+The camera-related hardware resources of the RDK S100 development board are listed below:
 
-| RDK-S100                       | MIPI host    | I2C   | gpio_en                          | gpio_lpwm_mclk                           | Others                                                          |
+| RDK S100                       | MIPI host    | I2C   | gpio_en                          | gpio_lpwm_mclk                           | Others                                                          |
 |--------------------------------|------------------|-------|-----------------------------------|-----------------------------------|-----------------------------------------------------------------|
 | RX0<br /> Supports imx219 module | **0**<br />  4 lane | **1** | SPI1_CSN0<br />  gpio_number:502 | Selectable via DIP switch<br />  • LPWM0_DOUT0<br />  gpio_number:456<br />  • mclk 24MHz  | Note: The imx219 module has an external 24MHz crystal oscillator, so SOC-side mclk output is not required |
 | RX1<br /> Supports imx219 module | **1**<br />   4 lane | **2** | SD_WPROT<br />  gpio_number:494 | Selectable via DIP switch<br />  • LPWM0_DOUT1<br /> gpio_number:457<br />  • mclk 24MHz  | Note: The imx219 module has an external 24MHz crystal oscillator, so SOC-side mclk output is not required |
@@ -33,7 +33,7 @@ Hardware connection diagram:
 
 ### Steps to Add and Bring Up a New Sensor
 
-When adapting **new hardware** and a **new camera** to the RDK-S100 platform, you only need to modify the platform device tree (DTS), camera driver library, and related configuration files. System libraries generally do not require modification.
+When adapting **new hardware** and a **new camera** to the RDK S100 platform, you only need to modify the platform device tree (DTS), camera driver library, and related configuration files. System libraries generally do not require modification.
 
 #### DTS Modifications
 
@@ -43,7 +43,7 @@ Ensure that the GPIOs used by the new sensor hardware are configured in the `dro
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_03.png)
 
-`vcon` is the RDK-S100 camera DTS node used to manage sensor hardware. If the sensor requires specific timing signals to start correctly, the corresponding GPIOs must be configured in this node. Configure these settings according to your actual hardware connections; relevant information can be obtained from schematics and pin lists.
+`vcon` is the RDK S100 camera DTS node used to manage sensor hardware. If the sensor requires specific timing signals to start correctly, the corresponding GPIOs must be configured in this node. Configure these settings according to your actual hardware connections; relevant information can be obtained from schematics and pin lists.
 
 ```c
 // DTS: Set GPIOs in the corresponding vcon node. Note that vcon port numbers correspond one-to-one with MIPI RX ports:
@@ -79,7 +79,7 @@ The I2C bus number must be bound to the MIPI RX port in the DTS `vcon` node. Con
 
 ##### MCLK Configuration
 
-The RDK-S100 baseboard hardware currently does not support SOC-generated MCLK signals connected directly to the sensor module. Only modules with external crystal oscillators are supported.
+The RDK S100 baseboard hardware currently does not support SOC-generated MCLK signals connected directly to the sensor module. Only modules with external crystal oscillators are supported.
 
 ##### DTS Modification Verification
 
@@ -127,7 +127,7 @@ The system SDK includes a sensor driver template file (`imx219_utility.c`) and a
  };
 ```
 
-As shown above, the sensor driver interface in the RDK-S100 camera framework is encapsulated in the `sensor_module_t` structure. The filename, structure name, and `module` field must be consistent. For example, if the filename is `imx219_utility.c`, both the structure name and `module` field must be `imx219`. When bringing up a new sensor, users must implement the following functions:
+As shown above, the sensor driver interface in the RDK S100 camera framework is encapsulated in the `sensor_module_t` structure. The filename, structure name, and `module` field must be consistent. For example, if the filename is `imx219_utility.c`, both the structure name and `module` field must be `imx219`. When bringing up a new sensor, users must implement the following functions:
 
 - **init**: Sensor initialization and setting configuration  
 - **deinit**: Sensor de-initialization  
@@ -365,7 +365,7 @@ Create the tuning_imx219_cim_isp_1080p folder under the /app/tuning_tool/cfg/mat
 Compile the SDK system code to ensure the board includes the modified and added files.
 
 **Execute Tuning Program on Board**
-```
+```bash
 cd /app/tuning_tool/scripts
 bash run_tuning.sh 
 # Follow the interactive prompts to select the corresponding sensor
@@ -712,7 +712,7 @@ ar0820@11 {
 
 ### Sensor DTBO File Configuration Guide
 
-The S100 Uboot supports Device Tree Blob Overlay (DTBO) functionality, allowing users to add or modify (but not delete) nodes in the currently loaded DTB without changing the original DTS file.
+The S100 U-Boot supports Device Tree Blob Overlay (DTBO) functionality, allowing users to add or modify (but not delete) nodes in the currently loaded DTB without changing the original DTS file.
 
 #### Generating Sensor DTBO Files
 
@@ -799,11 +799,11 @@ dtc -q -@ -I dts -O dtb -o sample.dtbo sample.dtso
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_13.png)
 
 Edit `config.txt` as follows:
-```
+```text
 dtbo_file_path=/overlays/v0p5_d457_2v_depth_color.dtbo
 ```
 
-3. Reboot the board to apply the DTBO configuration. In debug builds of Uboot, you can verify DTBO loading from the boot logs.
+3. Reboot the board to apply the DTBO configuration. In debug builds of U-Boot, you can verify DTBO loading from the boot logs.
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_14.png)
 

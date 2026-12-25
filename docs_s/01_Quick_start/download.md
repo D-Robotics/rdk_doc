@@ -13,11 +13,11 @@ sidebar_position: 6
 
 
 
-# 工具下载
+## 工具下载
 
 | 名称                                                                                   | 最新版本    | 上传日期   | 说明文档                                                             |
 | -------------------------------------------------------------------------------------- | ----------- | ---------- | -------------------------------------------------------------------- |
-| [Xburn](https://archive.d-robotics.cc/downloads/software_tools/download_tools/) | V1.1.9      | 2026-02-09 | 系统镜像烧录工具，包含 windows-x64、linux-x64 和 darwin-arm64 版本。 |
+| [XBurn](https://archive.d-robotics.cc/downloads/software_tools/download_tools/) | V1.1.9      | 2026-02-09 | 系统镜像烧录工具，包含 windows-x64、linux-x64 和 darwin-arm64 版本。 |
 | [MCU 交叉编译工具链](https://archive.d-robotics.cc/downloads/software_tools/mcu_toolchain/gcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.bz2) | -      | 2026-01-27 | MCU 交叉编译工具链。 |
 | [hbplayer](https://archive.d-robotics.cc/downloads/hobotplayer/hbplayerv2.7.zip) | V2.7      | 2026-01-27 | 图像浏览工具。 |
 | [CH340 串口驱动程序](https://archive.d-robotics.cc/downloads/software_tools/serial_to_usb_drivers/CH34x_Install_Windows_v3_4.zip) | V3.4      | 2026-03-17 | 串口驱动程序。 |
@@ -57,7 +57,7 @@ sidebar_position: 6
 
 | 名称                                                                                                            | 版本   | 上传日期   | 说明文档                                                  |
 | --------------------------------------------------------------------------------------------------------------- | ------ | ---------- | --------------------------------------------------------- |
-| [RDK S100规格书](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100/d_robotics_rdk_s100_board_zh_v1_2.pdf)    | V1.2 | 2026-02-10 | 产品规格、特色、尺寸及型号等详细信息。 |                |
+| [RDK S100 规格书](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100/d_robotics_rdk_s100_board_zh_v1_2.pdf)    | V1.2 | 2026-02-10 | 产品规格、特色、尺寸及型号等详细信息。 |                |
 
 ### RDK S100 Camera Expansion Board
 
@@ -69,12 +69,12 @@ sidebar_position: 6
 
 | 名称                                                                                                                                                                          | 版本   | 上传日期   | 说明文档                                                      |
 | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ---------- | ------------------------------------------------------------- |
-| [MCU接口扩展板规格书](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100_mcu_port_expansion_board/d_robotics_rdk_s100_mcu_port__expansion_board_zh_v1_1.pdf)            | V1.1 | 2025-12-16 | 产品规格、特色、尺寸及型号等详细信息。   |
+| [MCU 接口扩展板规格书](https://archive.d-robotics.cc/downloads/hardware/rdk_s100/rdk_s100_mcu_port_expansion_board/d_robotics_rdk_s100_mcu_port__expansion_board_zh_v1_1.pdf)            | V1.1 | 2025-12-16 | 产品规格、特色、尺寸及型号等详细信息。   |
 
 ## 认证资料
 
 :::tip 认证资料总仓
-📁 [Certification](https://archive.d-robotics.cc/downloads/certification/) - 包含所有产品的认证文件
+[Certification](https://archive.d-robotics.cc/downloads/certification/) - 包含所有产品的认证文件
 :::
 
 <div class="table-wrapper">

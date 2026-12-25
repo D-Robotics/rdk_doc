@@ -5,11 +5,11 @@ sidebar_position: 2
 # 1.2.4.2 Bootloader 固件烧录
 
 
-Bootloader 固件烧录是指将启动相关的底层固件（如 Miniboot、U-Boot 等 Bootloader）写入开发板板载 NAND Flash 的过程。该固件负责设备上电后的初始化与启动流程，包括硬件初始化和引导加载操作系统，是系统能够正常启动的前提。一般在设备无法启动、启动固件损坏或需要升级底层引导程序时进行，用于决定设备“能否启动”。
+Bootloader 固件烧录是指将启动相关的底层固件（如 miniboot、U-Boot 等 Bootloader）写入开发板板载 NAND Flash 的过程。该固件负责设备上电后的初始化与启动流程，包括硬件初始化和引导加载操作系统，是系统能够正常启动的前提。一般在设备无法启动、启动固件损坏或需要升级底层引导程序时进行，用于决定设备“能否启动”。
 
 :::warning 固件烧录说明
 
-- RDK 最小系统存储于 NAND Flash 中，包含 Bootloader（Miniboot、U-Boot）等关键启动组件。
+- RDK 最小系统存储于 NAND Flash 中，包含 Bootloader（miniboot、U-Boot）等关键启动组件。
 - 设备出厂时已预装与硬件匹配的最新 NAND 固件。
 - 为确保兼容性与设备稳定性，严禁降级刷入旧版本固件，否则可能导致设备无法正常启动。
 - 若您已遇到设备无法启动的情况，请重新烧录 NAND 固件。
@@ -24,7 +24,7 @@ Bootloader 固件烧录是指将启动相关的底层固件（如 Miniboot、U-B
 [[点击此处]](https://archive.d-robotics.cc/downloads/miniboot/rdk_x5/) 下载最新的 `product_发布日期.zip`，具体文件名以所选版本目录内文件为准。
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/miniboot_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/miniboot_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -46,7 +46,7 @@ RDK X5 可借助 PC 端工具 **XBurn** 来完成 Bootloader 固件的烧录工�
 - Mac 系统下载 `XBurn-gui_版本号_x64-setup.dmg`。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -57,56 +57,56 @@ RDK X5 可借助 PC 端工具 **XBurn** 来完成 Bootloader 固件的烧录工�
 1. 双击安装包 “XBurn-gui_1.1.9_x64-setup.exe” 进行安装，点击 `next`。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_01.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_01.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 2. 选择 `Uninstall before installing/Do not uninstall`，然后点击 `Next`：
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_02.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_02.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 3. 选择卸载路径。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_03.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_03.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 4. 点击 `Browse` 选择安装路径。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_04.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_04.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 5. 点击 `Install` 开始安装。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_05.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_05.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 6. 安装完成后，出现 `Setup was completed successfully` 即说明安装成功，此时点击 `Next`。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_06.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_06.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 7. 勾选 `Run xburn-gui` 以及 `Create desktop shortcut`，然后点击 Finish 完成安装。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_07.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_07.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 8. XBurn-gui 界面随后会自动打开，后续可以直接双击桌面上的 “ XBurn-gui ” 图标即可启动软件。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_08.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_08.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
@@ -141,7 +141,7 @@ User xpj added to plugdev group
 双击安装包 `XBurn-gui_1.1.5_x64-setup.dmg`，随即会出现一个弹窗，单击并按住 XBurn-gui 图标拖到 Applications 图标中，XBurn-gui 便安装完成，此时可以双击 XBurn-gui 的图标来打开该程序。
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_mac.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_mac.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -157,7 +157,7 @@ User xpj added to plugdev group
 - **扫描驱动**：提供扫描驱动程序的按钮，用于检测和安装新的驱动程序。如果提示驱动未安装，则需点击 “安装驱动” 按钮，根据提示安装驱动。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_check_driver.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_check_driver.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -168,7 +168,7 @@ User xpj added to plugdev group
 - 连接电源线：USB Type-C，使用支持 5V/5A 的电源适配器。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5_module/nand_insatll_hardware_connection.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5_module/nand_insatll_hardware_connection.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -185,28 +185,28 @@ User xpj added to plugdev group
     - **波特率**：RDK X5 Module 选择 921600。
 
         <img 
-            src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5_module/xburn_parameter_config.png" 
+            src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5_module/xburn_parameter_config.png" 
             style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 2. 点击开始升级，看到提示后插拔电源，如果插拔电源后，串口丢失，可以先不上电，看到提示后再给板卡上电。
 
         <img 
-                src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_power.png" 
+                src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_power.png" 
                 style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 3. 上电后开始升级。
 
         <img 
-                src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_start.png" 
+                src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_start.png" 
                 style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 4. 升级成功。
 
         <img 
-                    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_success.png" 
+                    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_success.png" 
                     style={{ width: '100%', height: 'auto', align:'center'}}
         />
 

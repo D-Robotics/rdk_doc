@@ -16,14 +16,14 @@ sidebar_position: 1
 - test_vargconvnet.py - 使用 VargConvNet 模型进行图像分类
 
 ## 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_running.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -31,7 +31,7 @@ sidebar_position: 1
 
 进入到 `/app/pydev_demo/01_basic_sample/` 位置，可以看到基础示例包含了多个模型测试文件：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_basic_sample# tree
 .
 ├── imagenet1000_clsidx_to_labels.txt
@@ -51,7 +51,7 @@ Python 示例无需编译，直接运行即可 .
 ### 执行效果
 
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_basic_sample# ./test_resnet18.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -93,12 +93,12 @@ root@ubuntu:/app/pydev_demo/01_basic_sample#
 
 5. 结果输出：输出分类结果和置信度
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_software_arch.png)
 </center>
 
 ### API 流程说明
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_01_basic_api_flow.png)
 </center>
 
 ### FAQ

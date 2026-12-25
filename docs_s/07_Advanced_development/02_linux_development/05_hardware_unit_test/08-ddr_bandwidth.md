@@ -53,7 +53,7 @@ sunrise@ubuntu:/# cat /sys/class/boardinfo/ddr_type
 LPDDR5
 ```
 
-目前 RDKS100 DDR 频率为 6400MHz。
+目前 RDK S100 DDR 频率为 6400MHz。
 
 **2.** 确认在 /app/chip_base_test/08_ddr_bandwidth/ 路径下存在 stream 测试文件，如不存在，可在路径下重新编译生成：
 

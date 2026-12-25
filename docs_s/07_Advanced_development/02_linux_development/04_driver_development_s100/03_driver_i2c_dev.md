@@ -2,13 +2,13 @@
 sidebar_position: 3
 ---
 
-# I2C调试指南
+# I2C 调试指南 {#i2c调试指南}
 
 ## 前言
 
-S100芯片提供了标准的I2C总线，I2C总线控制器通过串行数据线（SDA）和串行时钟（SCL）线在连接到总线的器件间传递信息。每个器件都有一个唯一的地址（无论是微控制器——MCU、LCD控制器、存储器或键盘接口），而且都可以作为一个发送器和一个接收器（由器件的功能决定）。
+S100 芯片提供了标准的 I2C 总线，I2C 总线控制器通过串行数据线（SDA）和串行时钟（SCL）线在连接到总线的器件间传递信息。每个器件都有一个唯一的地址（无论是微控制器——MCU、LCD 控制器、存储器或键盘接口），而且都可以作为一个发送器和一个接收器（由器件的功能决定）。
 
-I2C控制器支持以下功能：
+I2C 控制器支持以下功能：
 
 - 支持四种速度模式：
     - standard mode(0-100Kb/s)
@@ -16,7 +16,7 @@ I2C控制器支持以下功能：
     - fast mode plus(400-1000Kb/s)
     - high-speed mode(1000Kb/s-3.4Mb/s)
 - 支持主从模式配置
-- 支持7位和10位寻址模式
+- 支持 7 位和 10 位寻址模式
 
 ## 驱动代码
 
@@ -34,7 +34,7 @@ CONFIG_I2C_CHARDEV=y 			# I2C驱动应用层配置宏
 CONFIG_I2C_DESIGNWARE_PLATFORM=y 	# DW I2C驱动配置宏
 ```
 
-### 内核DTS节点配置
+### 内核 DTS 节点配置 {#内核dts节点配置}
 
 
 ``` {.text}
@@ -59,17 +59,17 @@ i2c0: i2c@39420000 {
 };
 ```
 
-## I2C使用
+## I2C 使用 {#i2c使用}
 
-对于I2C的使用说明在kernel/Documentation/i2c目录下有详细的说明，本文主要列出S100 I2C驱动接口特殊的部分。
+对于 I2C 的使用说明在kernel/Documentation/i2c目录下有详细的说明，本文主要列出 S100 I2C 驱动接口特殊的部分。
 
 ### Kernel Space
 
-S100 I2C驱动在Kernel Space下提供了可以设置I2C传输频率的接口，使用方法如下：
+S100 I2C 驱动在 Kernel Space 下提供了可以设置 I2C 传输频率的接口，使用方法如下：
 
-#### I2C速度配置
+#### I2C 速度配置 {#i2c速度配置}
 
-默认的I2C速率为400K，支持100k/400k/1M/3.4M四种速率，可通过修改dts中相应i2c节点的clock-frequency完成速率修改。对应到代码中有关实际速率选择代码如下：
+默认的 I2C 速率为 400K，支持100k/400k/1M/3.4M四种速率，可通过修改 dts 中相应 i2c 节点的 clock-frequency 完成速率修改。对应到代码中有关实际速率选择代码如下：
 
 ``` {.text}
 kernel/drivers/i2c/busses/i2c-designware-common.c
@@ -137,13 +137,13 @@ int i2c_dw_validate_speed(struct dw_i2c_dev *dev)
 
 ### User Space
 
-通常，I2C设备由内核驱动程序控制，但也可以从用户态访问总线上的所有设备，通过/dev/i2c-%d接口来访问，Kernel下面的Documentation/i2c/dev-interface.rst文档里有详细的介绍。
+通常，I2C 设备由内核驱动程序控制，但也可以从用户态访问总线上的所有设备，通过/dev/i2c-%d 接口来访问，Kernel 下面的Documentation/i2c/dev-interface.rst文档里有详细的介绍。
 
 #### Debug 接口
 
 **寄存器信息获取**
 
-查看I2C寄存器信息，以i2c-0为例
+查看 I2C 寄存器信息，以 i2c-0 为例
 
 ``` {.text}
 root@ubuntu:/# cat /sys/kernel/debug/dw_i2c0/registers
@@ -171,7 +171,7 @@ TYPE:           0x44570140
 
 **reldump_en 接口**
 
-实时dump使能接口，可通过dmesg查看I2C实时传输的数据。
+实时 dump 使能接口，可通过 dmesg 查看 I2C 实时传输的数据。
 
 ``` {.text}
 # enable
@@ -183,8 +183,8 @@ echo 0 > /sys/kernel/debug/dw_i2c0/reldump_en
 
 **fifodump_en 接口**
 
-fifodump使能接口，可以dump最近多次I2C读写数据，每个通道单独配置，仅支持master
-7位地址模式。
+fifodump 使能接口，可以 dump 最近多次 I2C 读写数据，每个通道单独配置，仅支持 master
+7 位地址模式。
 
 ``` {.text}
 # enable
@@ -196,7 +196,7 @@ echo 0 > /sys/kernel/debug/dw_i2c0/fifodump_en
 
 **fifodump 接口**
 
-临时存储I2C数据，fifodump_en使能条件下通过cat打印。
+临时存储 I2C 数据，fifodump_en 使能条件下通过 cat 打印。
 
 传输正常：
 
@@ -277,24 +277,24 @@ root@ubuntu:~# cat /sys/kernel/debug/dw_i2c0/whitelist
 whitelist: 01 02
 ```
 
-1.  通过echo命令可设置白名单，cat命令可打印白名单。
-2.  白名单支持reldump以及fifodump的地址过滤。
-3.  默认为16进制，输入异常数据或者超过128的地址会报错；写入0会关闭白名单。
+1.  通过 echo 命令可设置白名单，cat 命令可打印白名单。
+2.  白名单支持 reldump 以及 fifodump 的地址过滤。
+3.  默认为 16 进制，输入异常数据或者超过 128 的地址会报错；写入 0 会关闭白名单。
 
 ### i2c-tools
 
-i2c-tools是一套开源工具，该工具已经被交叉编译并包含在S100系统软件的rootfs中，客户可以直接使用：
+i2c-tools 是一套开源工具，该工具已经被交叉编译并包含在 S100 系统软件的 rootfs 中，客户可以直接使用：
 
--   i2cdetect --- 用来列举I2C bus及该bus上的所有设备
--   i2cdump --- 显示i2c设备的所有register值
--   i2cget --- 读取i2c设备某个register的值
--   i2cset --- 写入i2c设备某个register的值
+-   i2cdetect --- 用来列举 I2C bus 及该 bus 上的所有设备
+-   i2cdump --- 显示 i2c 设备的所有 register 值
+-   i2cget --- 读取 i2c 设备某个 register 的值
+-   i2cset --- 写入 i2c 设备某个 register 的值
 
-## I2C测试
+## I2C 测试 {#i2c测试}
 
-### 检查i2cdev节点
+### 检查 i2cdev 节点 {#检查i2cdev节点}
 
-查看是否产生i2c-dev节点，以下设备均配置为主设备
+查看是否产生 i2c-dev 节点，以下设备均配置为主设备
 
 ``` {.text}
 root@ubuntu:~# ls /sys/class/i2c-dev/
@@ -304,7 +304,7 @@ root@ubuntu:~# cat /sys/class/i2c-dev/i2c-0/name
 Synopsys DesignWare I2C adapter
 ```
 
-查看i2c设备节点是否产生
+查看 i2c 设备节点是否产生
 
 ``` {.text}
 root@ubuntu:~# ls /sys/class/i2c-dev/i2c-0/device/

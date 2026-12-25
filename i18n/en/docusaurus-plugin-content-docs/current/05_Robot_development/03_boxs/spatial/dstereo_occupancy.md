@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## Feature Introduction
 
-**Digua Stereo OCC Algorithm** subscribes to binocular images, performs inference using the BPU, and publishes occupancy grid information.
+**D-Robotics Stereo OCC Algorithm** subscribes to binocular images, performs inference using the BPU, and publishes occupancy grid information.
 
 Stereo OCC algorithm code repository: https://github.com/D-Robotics/dstereo_occnet
 

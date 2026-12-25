@@ -8,7 +8,7 @@ The RDK Ultra development kit provides two 15-pin MIPI CSI interfaces, `CAM0` an
 
 A program called `mipi_camera.py` is installed on the development board for testing the MIPI camera data path. This sample program collects image data from the MIPI camera in real-time and runs a target detection algorithm. Finally, the program combines the image data with the detection results and outputs them via the HDMI interface.
 
-### Execution:
+## Execution:
 
 Run the program with the following command:
 

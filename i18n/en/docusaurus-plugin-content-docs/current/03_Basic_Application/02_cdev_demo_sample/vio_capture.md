@@ -10,11 +10,11 @@ This sample is used to capture YUV format images and RAW data from the camera an
 
 ## Effect Demonstration
 We execute this sample through vscode to observe the images captured by the camera.
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_example_effect_1.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_example_effect_1.png)
 
 We use yuvplayer to check the captured images to see if they meet our expectations.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/yuv0_img.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/yuv0_img.png)
 
 
 ## Hardware Preparation
@@ -23,12 +23,12 @@ We use yuvplayer to check the captured images to see if they meet our expectatio
 
 This sample does not require a mouse and keyboard, so here we connect the camera, HDMI display, Ethernet port, and power cable.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_hardware_connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# tree
 .
 ├── capture.c
@@ -37,7 +37,7 @@ root@ubuntu:/app/cdev_demo/vio_capture# tree
 
 ### Compilation and Execution
 We can directly use make in this directory to compile the capture executable file.
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# tree
 .
 ├── capture
@@ -49,7 +49,7 @@ root@ubuntu:/app/cdev_demo/vio_capture# tree
 
 ### Execution Effect
 
-```
+```bash
 
 root@ubuntu:/app/cdev_demo/vio_capture# ./capture -b 16 -c 10 -h 1080 -w 1920
 2000/01/01 08:32:50.675 !INFO [OpenCamera][0450]hbn module
@@ -195,7 +195,7 @@ root@ubuntu:/app/cdev_demo/vio_capture#
 
 We use the ls -la command to check if RAW and YUV images are captured.
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# ls -la
 total 70964
 drwxrwxr-x  2 root video    4096 Jan  1 08:07 .
@@ -232,7 +232,7 @@ RAW images are generally darker, while YUV images have undergone ISP processing 
 ## Detailed Introduction
 
 ### Sample Program Parameter Options Description
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# ./capture 
 Usage: capture [OPTION...]
 capture sample -- An example of capture yuv/raw
@@ -264,14 +264,14 @@ Here we can list some example parameters for standard sensors for reference.
 This sample mainly captures YUV and RAW images from the camera. The logic is relatively simple, after opening the camera, call the interfaces provided by the libspcdev library to directly obtain YUV and RAW images for saving.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_software_arch.png)
 </center>
 
 
 ### API Flow Description
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_api_flow.png)
 </center>
 
 

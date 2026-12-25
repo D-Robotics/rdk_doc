@@ -4,7 +4,7 @@ sidebar_position: 15
 
 # Audio Codec Adaptation Guide
 
-### Overview
+## Overview
 
 This chapter primarily explains the concept of audio and provides instructions for debugging and adding sound card configurations.
 
@@ -15,11 +15,11 @@ Related concepts:
 - `DAI LINK`: Binds the `CPU DAI` and the `CODEC DAI`.
 - `PLATFORM`: Specifies the platform driver on the CPU side, typically a `DMA` driver.
 
-### Audio Development Instructions
+## Audio Development Instructions
 
 A complete sound card configuration consists of `CPU DAI`, `CODEC DAI`, `PLATFORM`, and `DAI LINK`. These correspond respectively to the `i2s` driver, the `codec` driver, the `dma` driver, and the sound card driver (e.g., `source/kernel/sound/soc/hobot/hobot-snd-wm8960.c`). This section uses the addition of a new **full-duplex stereo** `Codec` – `WM8960` as an example to demonstrate how to add a sound card.
 
-### I2S Parameters
+## I2S Parameters
 
 The I2S on the X3 chip has the following characteristics:
 - Channel support: Supports `1/2/4/8/16` channel inputs for audio input and `1/2` channel outputs for audio output.
@@ -44,13 +44,13 @@ It is crucial to remember that when I2S operates as a **Slave**, **it is mandato
 
 :::
 
-### Adding a New Codec
+## Adding a New Codec
 
-#### Adding codec driver
+### Adding codec driver
 
 After obtaining the `Codec` driver code, copy it to the `source/kernel/sound/soc/codecs/` directory.
 
-#### Adding build options
+### Adding build options
 
 Modify the `Kconfig` and `Makefile` files in the `source/kernel/sound/soc/codecs/` directory to include the `WM8960` driver in the driver compilation process.
 
@@ -68,7 +68,7 @@ Add the following to `Makefile`:
 snd-soc-wm8960-objs := wm8960.o
 ```
 
-#### Enabling the driver in Kernel
+### Enabling the driver in Kernel
 
 ```bash
 Device Drivers --->
@@ -81,7 +81,7 @@ Device Drivers --->
 
 Save the kernel configuration.
 
-### Modifying dts File
+## Modifying dts File
 
 In the corresponding `i2c` section, add `codec` information. For instance, if `WM8960` is connected to the `i2c0` bus, add the following configuration under `i2c0`:
 
@@ -165,7 +165,7 @@ In the `dts` file, configure the sound card information required for the corresp
 };
 ```
 
-### Writing DAI LINK Driver
+## Writing DAI LINK Driver
 
 This part of the driver is quite generic, and you can refer to `source/kernel/sound/soc/hobot/hobot-snd-wm8960.c` for guidance when writing it. Be sure to match your implementation with the device tree configuration.
 

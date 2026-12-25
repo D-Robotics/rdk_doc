@@ -2,10 +2,10 @@
 sidebar_position: 16
 ---
 
-# RTSP视频拉流及YOLOv5x 推理
+# RTSP 视频拉流及 YOLOv5x 推理 {#rtsp视频拉流及yolov5x-推理}
 
 本示例演示如何在 RDK S100 等平台上，结合 SP 硬件模块（解码器、VIO、显示）和 BPU，实现：
-RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测框 → 实时显示，本示例代码位于`/app/cdev_demo/bpu/12_rtsp_yolov5x_display_sample/`目录下。
+RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测框 → 实时显示，本示例代码位于 `/app/cdev_demo/bpu/12_rtsp_yolov5x_display_sample/` 目录下。
 
 ## 功能说明
 
@@ -23,7 +23,7 @@ RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测
 
 - 后处理 (Postprocess)
 
-    调用 yolov5x.post_process完成置信度过滤、NMS，并将检测框坐标映射回显示分辨率。
+    调用 yolov5x.post_process 完成置信度过滤、NMS，并将检测框坐标映射回显示分辨率。
 
 - RTSP 拉流与解码 (SP Decoder / FFmpeg)
 
@@ -84,16 +84,16 @@ sudo apt install libgflags-dev
 
 
 ## 快速运行
-- 准备rtsp码流
+- 准备 rtsp 码流
 
-    使用系统预置的推流服务,准备rtsp码流作为输入源，该服务会把1080P_test.h264视频文件处理成 rtsp 流，url 地址为rtsp://127.0.0.1/assets/1080P_test.h264，用户可通过如下命令启动推流服务：
+    使用系统预置的推流服务,准备 rtsp 码流作为输入源，该服务会把1080P_test.h264视频文件处理成 rtsp 流，url 地址为 rtsp://127.0.0.1/assets/1080P_test.h264，用户可通过如下命令启动推流服务：
     ```bash
     cd /app/res
     sudo chmod +x live555MediaServer
     sudo ./live555MediaServer &
     ```
 - 运行模型
-    - 确保在`build`目录中
+    - 确保在 `build` 目录中
     - 使用默认参数
         ```bash
         ./rtsp_yolov5x_display
@@ -111,7 +111,7 @@ sudo apt install libgflags-dev
 
 - 退出运行
 
-    在命令行输入Ctrl C
+    在命令行输入 Ctrl C
 
 - 查看结果
 

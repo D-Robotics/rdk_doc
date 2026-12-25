@@ -183,7 +183,7 @@ The terminal outputs the following logs during execution:
 [example-3] [WARN] [1655095282.744084511] [example]: Smart fps 30.00
 ```
 
-The log indicates that the algorithm publishes inference results on the topic `hobot_dnn_detection` and subscribes to images on the topic `/hbmem_img`. Both the subscribed image stream and the inference output run at approximately 30 FPS.
+The log indicates that the algorithm publishes inference results on the topic `hobot_dnn_detection` and subscribes to images on the topic `/hbmem_img`. Both the subscribed image stream and the inference output run at approximately 30 fps.
 
 Enter `http://IP:8000` in your PC’s web browser to view the rendered images and detection results (replace "IP" with the RDK’s actual IP address):
 
@@ -201,7 +201,7 @@ The terminal outputs the following logs during execution:
 [example-1] [INFO] [1654930510.201672794] [PostProcessBase]: det rect: 227.27 101.873 299.219 223.667, det type: pottedplant, score:0.995207  
 [example-1] [INFO] [1654930510.201778415] [PostProcessBase]: det rect: 62.3792 155.731 221.676 223.179, det type: sofa, score:0.982129  
 
-```
+```text
 The output log shows that the algorithm inferred two objects from the input image and output the bounding box coordinates (the coordinate order corresponds to the top-left x and y, and bottom-right x and y of each detection box) along with their categories. The rendered image is saved as "render_feedback_0_0.jpeg". Rendered image result:
 
 ![render_feedback](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/detection/image/box_basic/mobilenet_ssd_render_feedback.jpeg)

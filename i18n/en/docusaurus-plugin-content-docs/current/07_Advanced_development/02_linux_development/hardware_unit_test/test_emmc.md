@@ -1,11 +1,11 @@
 ---
 sidebar_position: 2
 ---
-# EMMC Related Testing
+# eMMC Related Testing
 
-For EMMC, the main concerns are its stability and performance.
+For eMMC, the main concerns are its stability and performance.
 
-## EMMC Stability Testing
+## eMMC Stability Testing
 
 ### Testing Method
 
@@ -18,11 +18,11 @@ For EMMC, the main concerns are its stability and performance.
 2. There should be no abnormal prints in the LOG file, such as "fail", "error", "timeout", etc.
 3. The system should run stably for 48 hours.
 
-## EMMC Performance Testing
+## eMMC Performance Testing
 
 ### Testing Method
 
-1. Use the open source tool "iozone" to test the read and write speeds of the EMMC file system.
+1. Use the open source tool "iozone" to test the read and write speeds of the eMMC file system.
 2. Read limit: 172.8MB/s, Write limit: 35MB/s.
 3. Go to the "test_tools/02_emmc" folder and execute the script "sh emmc_performance_test.sh &".
 

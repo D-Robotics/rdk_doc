@@ -79,13 +79,13 @@ The onboard sound card corresponds to 1, with device number `1-0`, which is not 
 
 - 2-channel microphone recording:
 
-```
+```shell
 tinycap ./2chn_test.wav -D 0 -d 1 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
 - 4-channel microphone recording:
 
-```
+```shell
 tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
@@ -93,7 +93,7 @@ tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
 
 - Dual-channel audio playback (4-channel playback is not supported):
 
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 0
 ```
 

@@ -64,7 +64,7 @@ The `vio_capture` example captures images from a MIPI camera and saves them loca
 
 Example flow diagram:
 
-![image-vio_capture.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/04_multi_media/image/cdev_demo/s100/image-vio_capture.png)
+![image-vio_capture.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/04_multi_media/image/cdev_demo/s100/image-vio_capture.png)
 
 - **Environment Setup:**
 
@@ -173,7 +173,7 @@ The `decoder2display` example decodes a video file and outputs it via the `HDMI`
 
 Example flow diagram:
 
-![image-decoder_to_display](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/04_multi_media/image/cdev_demo/s100/image-decoder_to_display-en.jpg)
+![image-decoder_to_display](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/04_multi_media/image/cdev_demo/s100/image-decoder_to_display-en.jpg)
 
 - **Environment Setup:**
 
@@ -252,7 +252,7 @@ Example workflow diagram:
 - **Expected Result:**
   After the program runs correctly, the video will be output through the development board's `HDMI` interface, and users can preview the video on a monitor. The runtime log is as follows:
 
-  ```
+  ```bash
   sunrise@ubuntu:/app/cdev_demo/rtsp2display$ ./rtsp2display -i rtsp://127.0.0.1/assets/1080P_test.h264 -t tcp
   [UCP]: log level = 3
   [UCP]: UCP version = 3.7.3

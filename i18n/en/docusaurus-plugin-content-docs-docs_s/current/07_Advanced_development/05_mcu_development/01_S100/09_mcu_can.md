@@ -47,11 +47,11 @@ Key features of this solution:
 
 - CAN bus pins are located on the S100 MCU expansion board, providing 5 CAN interfaces via green screw-type 3-pin connectors. Pin 1 (marked with a triangle) is GND, the middle pin is CAN_L, and the remaining pin is CAN_H.
 
-![MCU CAN Physical Diagram](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/mcu_can_phy-en.jpg)
+![MCU CAN Physical Diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/mcu_can_phy-en.jpg)
 
 - The MCU daughterboard uses 2-pin jumpers to optionally connect a 120-ohm resistor between CAN_H and CAN_L. Inserting the jumper connects the resistor, providing the termination impedance required for closed-loop networks; removing the jumper disconnects the termination resistor, suitable for open-loop networks or repeater node scenarios.
 
-![MCU CAN Schematic Diagram](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/mcu_can_sche-en.jpg)
+![MCU CAN Schematic Diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/mcu_can_sche-en.jpg)
 
 Using two 120-ohm resistors in a CAN closed-loop network is the standard CAN bus configuration. Below are examples using the S100 to illustrate correct resistor placement:
 
@@ -326,7 +326,7 @@ Using the same method, parameters for the 1 Mbps case can also be calculated. No
 
 #### 6. Update Results to Configuration File
 Configuration file path:
-```
+```text
 ${mcu_sdk}/Config/McalCdd/gen_s100_sip_B_mcu1/Can/src/Can_PBcfg.c
 ```
 
@@ -633,7 +633,7 @@ The CAN send/receive functions depend on IPC resources. When the transmission ra
 #### Simple CAN Send/Receive Sample
 
 ##### Directory Structure
-```
+```text
 // /app/Can/can_send
 .
 ├── Makefile // Main build script
@@ -713,7 +713,7 @@ Send end, send package total: 1 frame total: 1
  0x0  0xaa  0xaa  0xaa  0xaa  0xaa  0xaa  0xfc
 ```
 4. If the following output appears, the test succeeds:
-```
+```text
 [canhal_get] [bypass] [canframe] canid is 0x00000131 timestamp is 0x10b221 data is:
  0x0  0xaa  0xaa  0xaa  0xaa  0xaa  0xaa  0xfc
 ```
@@ -829,7 +829,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     ```
 
 - Hardware configuration used: CAN controllers, IPC instances, and channels
-    ```
+    ```text
     group name is can6_ins0ch6
     group name is can7_ins0ch7
     group name is can8_ins0ch2
@@ -838,7 +838,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     ```
 
 - Hardware configuration used: CAN controllers, IPC instances, and channels
-    ```
+    ```text
     group name is can6_ins0ch6
     group name is can7_ins0ch7
     group name is can8_ins0ch2
@@ -861,7 +861,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     ```
 
 - Data printed by the sending thread, showing how many frames were successfully forwarded to the MCU and the transmission rate
-    ```
+    ```text
     [send_frame_data 266] [INFO]: Target can5_ins0ch4 Time: 0.005230s
     [send_frame_data 268] [INFO]: Send success count: 5 Total:5
     [send_frame_data 271] [INFO]: 61185.468750 byte/s -> 59.751434kb/s
@@ -879,7 +879,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     ```
 
 - Receive timeout: After the receive thread starts, it waits for incoming data. If no data is received for an extended period, error code -303 is reported. Depending on the actual situation, one can determine whether an anomaly exists. If no data is received for over 100 seconds, the thread exits.
-    ```
+    ```text
     [recv_frame_data 307] [ERR]: canRecvMsgFrame failed ret: -303
     [recv_frame_data 307] [ERR]: canRecvMsgFrame failed ret: -303
     [recv_frame_data 307] [ERR]: canRecvMsgFrame failed ret: -303
@@ -896,7 +896,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     ```
 
 - After exiting with Ctrl+C, the number of packets received by each receive thread and the maximum transmission latency (supported only for CAN FD) can be observed. Since CAN5 is not connected to any device, the number of received packets is 0.
-    ```
+    ```text
     Target :can7_ins0ch7 recv frame num: 5 Total recv frame num: 5 Maximum transmission time:32209 us
     Target :can6_ins0ch6 recv frame num: 5 Total recv frame num: 5 Maximum transmission time:41182 us
     Target :can8_ins0ch2 recv frame num: 5 Total recv frame num: 5 Maximum transmission time:22676 us
@@ -904,7 +904,7 @@ Taking the execution of `./can_multi_ch -t 2 -l 64 -n 5` as an example:
     Target :can5_ins0ch4 recv frame num: 0 Total recv frame num: 5 Maximum transmission time:0 us
     ```
 - Resource release
-    ```
+    ```text
     [INFO][hb_ipcf_hal.cpp:553] [channel] can5_ins0ch4 [ins] 0 [id] 4 deinit success.
     [INFO][hb_ipcf_hal.cpp:553] [channel] can8_ins0ch2 [ins] 0 [id] 2 deinit success.
     [INFO][hb_ipcf_hal.cpp:553] [channel] can9_ins0ch3 [ins] 0 [id] 3 deinit success.
@@ -927,7 +927,7 @@ Continuously being updated
 ### Library Log Output Control
 
 CAN_HAL_DEBUG_LEVEL is an environment variable used to control the log output level of the library file libhbcanhal.so. Its different values represent different log levels, which determine which log messages will be recorded.
-```
+```text
 0 (log_trace): Trace level.
 1 (log_debug): Debug level.
 2 (log_info): Info level.
@@ -942,12 +942,12 @@ By setting the value of CAN_HAL_DEBUG_LEVEL, you can control the verbosity of lo
 1. Enter the MCU1 console.
 2. Input the command: can_tran_debug
    
-```
+```text
 can_tran_debug
 ```
 3. Check the results using `cat log` in the `/sys/class/remoteproc/remoteproc_mcu1` directory.
 
-    ![Debug log](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/s100_debug.jpg)
+    ![Debug log](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/s100_debug.jpg)
 
 ### Application Programming Interface (API)
 

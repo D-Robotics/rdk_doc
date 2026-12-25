@@ -8,7 +8,7 @@ The **hrut_somstatus** command retrieves temperature sensor readings, CPU/BPU op
 
 ## Syntax
 
-```
+```bash
 sudo hrut_somstatus
 ```
 

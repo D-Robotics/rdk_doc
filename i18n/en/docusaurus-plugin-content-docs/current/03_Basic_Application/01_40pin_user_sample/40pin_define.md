@@ -23,7 +23,7 @@ The 40-pin are enabled with default configurations for UART, SPI, I2C, I2S, and 
 
 Note that the `srpi-config` program needs to run in a **full-screen command-line window**. Perform the following steps:
 
-```
+```bash
 sudo srpi-config
 ```
 
@@ -54,7 +54,7 @@ Examples of multiplexed functions:
 - **`disabled`:** Disables the pin's dedicated function, allowing it to be used as a GPIO.  
 - **Note:** Configuration changes take effect **after a restart**.
 
-#### Navigation Instructions
+### Navigation Instructions
 - Use **Up/Down keys** on the keyboard to select a function item, press **Enter** to toggle the function.  
 - Use **Left/Right keys** on the keyboard to choose between `Select` and `Exit`, press **Enter** to confirm.
 

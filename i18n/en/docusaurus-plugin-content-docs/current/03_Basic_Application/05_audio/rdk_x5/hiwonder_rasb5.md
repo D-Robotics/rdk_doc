@@ -70,13 +70,13 @@ The onboard sound card corresponds to 1, with device number `1-0`, which is not 
 
 - ### Recording
 Use the following command to record audio:
-```
+```text
 arecord -Dhw:0,0 -c 2 -r 48000 -f S32_LE -t wav -d 10 /userdata/record1.wav
 ```
 
 - ### Playback
 Use the following command to play back the recorded audio:
-```
+```text
 aplay -D hw:0,0 /userdata/record1.wav
 ```
 

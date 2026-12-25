@@ -4,7 +4,7 @@ sidebar_position: 12
 
 # 文本检测与识别-PaddleOCR
 
-本示例基于BPU推理引擎运行 PaddleOCR 模型进行文本检测与识别，支持中文场景的 OCR 识别与可视化，本示例代码位于`/app/cdev_demo/bpu/08_OCR_sample/01_paddleOCR/`目录下。
+本示例基于 BPU 推理引擎运行 PaddleOCR 模型进行文本检测与识别，支持中文场景的 OCR 识别与可视化，本示例代码位于 `/app/cdev_demo/bpu/08_OCR_sample/01_paddleOCR/` 目录下。
 
 
 ## 模型说明
@@ -112,7 +112,7 @@ wget https://archive.d-robotics.cc/downloads/rdk_model_zoo/rdk_s100/paddle_ocr/c
 
 ## 快速运行
 - 运行模型
-    - 确保在`build`目录中
+    - 确保在 `build` 目录中
     - 使用默认参数
         ```bash
         ./paddleOCR

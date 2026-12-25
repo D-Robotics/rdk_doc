@@ -133,7 +133,7 @@ The terminal outputs the following logs during execution:
 [mono2d_body_detection-3] [WARN] [1660219828.955764872] [mono2d_body_det]: input fps: 30.01, out fps: 30.00
 ```
 
-The logs indicate successful program execution, with both input and output frame rates around 30 FPS, and statistics refreshed once per second.
+The logs indicate successful program execution, with both input and output frame rates around 30 fps, and statistics refreshed once per second.
 
 Open a browser on your PC and navigate to `http://IP:8000` to view the rendered results, including detected human bodies, heads, faces, hands, bounding box types, tracking IDs, and human keypoints (replace `IP` with the actual IP address of your RDK/X86 device):
 

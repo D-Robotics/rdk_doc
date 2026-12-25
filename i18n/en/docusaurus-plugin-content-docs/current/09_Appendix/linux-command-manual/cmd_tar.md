@@ -12,13 +12,13 @@ Why do we need to distinguish between these two concepts? This is because many c
 
 ## Syntax
 
-```
+```bash
 tar [OPTION...] [FILE]...
 ```
 
 ## Option Description
 
-```
+```text
 -A, --catenate, --concatenate   append tar files to an archive
 -c, --create               create a new archive
 -d, --diff, --compare      find differences between archive and file system
@@ -285,7 +285,7 @@ The default value for this tar command is:
 
 Compress file without packaging:
 
-```
+```bash
 touch a.c
 tar -czvf test.tar.gz a.c   //Compress file a.c to test.tar.gz
 ```
@@ -297,14 +297,14 @@ tar -czvf test.tar.gz a.c   //Compress file a.c to test.tar.gz
 
 List the content of compressed file:
 
-```
+```bash
 tar -tzvf test.tar.gz
 -rw-r--r-- root/root     0 2010-05-24 16:51:59 a.c
 ```
 
 Extract files:
 
-```
+```bash
 tar -xzvf test.tar.gz
 a.c
 ```

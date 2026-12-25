@@ -2,33 +2,33 @@
 sidebar_position: 7
 ---
 
-# ADC使用指南
+# ADC 使用指南 {#adc使用指南}
 
 ## 硬件支持
 
-S100 Adc 有一个Adc硬件，包含chennel0-channel13和channel15共15个通道。
+S100 Adc 有一个 Adc 硬件，包含 chennel0-channel13 和 channel15 共 15 个通道。
 
-- Adc可测试电压范围：100mv - 1700mv。
-- 硬件触发、inject模式下只允许有一个组。
-- Adc在温度变化超过20°时，要进行校准操作。
-- Adc用户接口的使用需要确保上电自检结束后进行。
+- Adc 可测试电压范围：100mv - 1700mv。
+- 硬件触发、inject 模式下只允许有一个组。
+- Adc 在温度变化超过 20°时，要进行校准操作。
+- Adc 用户接口的使用需要确保上电自检结束后进行。
 
 
 ## 软件驱动
 
-代码中实际上存在着两套ADC驱动，区别如下
+代码中实际上存在着两套 ADC 驱动，区别如下
 
-- 标准ADC驱动（Main ADC Driver）
-    - 位于 McalCdd/Adc 目录下, 包含完整的ADC模块实现，文件包括 Adc.h、Adc.c、Adc_Lld.h、Adc_Lld.c 等
-    - 提供完整的ADC功能
+- 标准 ADC 驱动（Main ADC Driver）
+    - 位于 McalCdd/Adc 目录下, 包含完整的 ADC 模块实现，文件包括 Adc.h、Adc.c、Adc_Lld.h、Adc_Lld.c 等
+    - 提供完整的 ADC 功能
 
-- 私有ADC驱动（Private ADC Driver）
+- 私有 ADC 驱动（Private ADC Driver）
     - 位于 McalCdd/Adc 目录下，包含 Adc_Private.h 和 Adc_Private.c
     - 提供特定于内部使用的简化接口
 
 ### 使用流程
 
-- 标准ADC驱动的一般使用流程：
+- 标准 ADC 驱动的一般使用流程：
     ```c
     // 1. 初始化ADC模块
     Adc_Init(&Adc_Config);
@@ -44,7 +44,7 @@ S100 Adc 有一个Adc硬件，包含chennel0-channel13和channel15共15个通道
     Adc_DeInit();
     ```
 
-- 私有ADC驱动使用流程：
+- 私有 ADC 驱动使用流程：
     ```c
     // 1. 初始化ADC硬件
     Adc_Private_Init(0);
@@ -56,11 +56,11 @@ S100 Adc 有一个Adc硬件，包含chennel0-channel13和channel15共15个通道
 
 ### 主要区别
 
-| 特性         | 标准ADC驱动                              | 私有ADC驱动                          |
+| 特性         | 标准 ADC 驱动                              | 私有 ADC 驱动                          |
 |--------------|----------------------------------------|-------------------------------------|
-| 复杂度       | 完整的ADC驱动实现，功能丰富              | 简化的接口，功能有限         |
-| 配置方式     | 使用完整的配置结构体（包括Adc_GroupsCfg） | 直接操作硬件寄存器         |
-| API丰富度    | 提供完整的ADC功能API                     | 只提供最基本的初始化和读取功能   |
+| 复杂度       | 完整的 ADC 驱动实现，功能丰富              | 简化的接口，功能有限         |
+| 配置方式     | 使用完整的配置结构体（包括 Adc_GroupsCfg） | 直接操作硬件寄存器         |
+| API 丰富度    | 提供完整的 ADC 功能 API                     | 只提供最基本的初始化和读取功能   |
 | 中断支持     | 完整的中断和回调机制                     | 不使用中断                 |
 | 转换模式     | 单次转换和多次转换                  | 仅支持单次转换                  |
 | 触发模式     | 硬件触发和软件触发                  | 仅支持软件触发                  |
@@ -74,27 +74,27 @@ S100 Adc 有一个Adc硬件，包含chennel0-channel13和channel15共15个通道
 
 | **文件路径**                                  | **作用**                                                                 |
 |-----------------------------------------------|--------------------------------------------------------------------------|
-| `McalCdd/Adc/inc/Adc.h`                       | 公共API接口，供上层调用。                                                 |
+| `McalCdd/Adc/inc/Adc.h`                       | 公共 API 接口，供上层调用。                                                 |
 | `McalCdd/Adc/inc/Adc_Lld.h`                   | 声明底层硬件操作函数。                                                    |
 | `McalCdd/Adc/inc/Adc_Private.h`               | 定义私有结构、宏和函数声明。                                               |
-| `McalCdd/Adc/src/Adc.c`                       | 实现公共API，调用底层函数。                                                |
+| `McalCdd/Adc/src/Adc.c`                       | 实现公共 API，调用底层函数。                                                |
 | `McalCdd/Adc/src/Adc_Lld.c`                   | 实现底层硬件操作，直接配置寄存器。                                          |
 | `McalCdd/Adc/src/Adc_Private.c`               | 实现私有函数，辅助驱动内部逻辑。                                            |
-| `McalCdd/Common/Register/inc/Adc_Register.h`      | 定义ADC外设寄存器地址和位域。                                              |
-| `Platform/Schm/SchM_Adc.h`                    | 管理ADC的访问权限和资源保护（如中断安全）。                                 |
+| `McalCdd/Common/Register/inc/Adc_Register.h`      | 定义 ADC 外设寄存器地址和位域。                                              |
+| `Platform/Schm/SchM_Adc.h`                    | 管理 ADC 的访问权限和资源保护（如中断安全）。                                 |
 | `Config/McalCdd/gen_s100_sip_B_mcu1/Adc/inc/Adc_PBcfg.h`          | 定义板级外设配置参数（如通道、采样率等）。               |
 | `Config/McalCdd/gen_s100_sip_B_mcu1/Adc/inc/Adc_Cfg.h`            | 提供通用配置宏或默认配置参数（如最大通道数、中断优先级）。|
 | `Config/McalCdd/gen_s100_sip_B_mcu1/Adc/src/Adc_PBcfg.c`          | 实现板级配置数据（如通道映射、硬件参数）。               |
-| `samples/Adc/src/Adc_Cmd.c`                   | ADC 软件触发单次采样的sample代码，通过Adc_Private的实现，简单场景可以直接使用。     |
-| `samples/Adc/src/Adc_SoftTrigerContinuous.c`  | ADC 软件触发连续采样的sample代码，通过标准函数实现，适用于复杂场景。          |
+| `samples/Adc/src/Adc_Cmd.c`                   | ADC 软件触发单次采样的 sample 代码，通过 Adc_Private 的实现，简单场景可以直接使用。     |
+| `samples/Adc/src/Adc_SoftTrigerContinuous.c`  | ADC 软件触发连续采样的 sample 代码，通过标准函数实现，适用于复杂场景。          |
 
 
 
-## 应用sample
+## 应用 sample {#应用sample}
 
 ### ADC 软件触发单次转换应用
 
-`AdcTest`应用用于对设备执行 ADC 单次采样测试，通过Adc_Private的实现，能够读取特定通道或多个通道的 ADC 值，获取这些值并以原始值和毫伏 (mv) 格式显示结果。
+`AdcTest` 应用用于对设备执行 ADC 单次采样测试，通过 Adc_Private 的实现，能够读取特定通道或多个通道的 ADC 值，获取这些值并以原始值和毫伏 (mv) 格式显示结果。
 
 
 #### 使用示例
@@ -163,7 +163,7 @@ D-Robotics:/$ Adc_Test
 ### ADC 软件触发连续转换应用
 
 
-ADC 软件触发连续采样的应用基于标准ADC驱动实现 。其特点为自动重复转换，完成一次转换后立即开始下一次转换，无需额外触发， 适用于需要持续监控信号的场景，但由于持续工作，功耗相对较高。
+ADC 软件触发连续采样的应用基于标准 ADC 驱动实现 。其特点为自动重复转换，完成一次转换后立即开始下一次转换，无需额外触发， 适用于需要持续监控信号的场景，但由于持续工作，功耗相对较高。
 
 
 #### 关键配置
@@ -216,23 +216,23 @@ static const Adc_GroupCfg Adc_GroupsCfg[] =
 
 - 语法
 
-```
+```text
 Adc_TestNormal [Ation]
 ```
 
 ##### 非中断方式
 :::tip
-注意将Adc_GroupsCfg中的 AdcWithoutInterrupt 字段配置为STD_ON
+注意将 Adc_GroupsCfg 中的 AdcWithoutInterrupt 字段配置为 STD_ON
 :::
 
-step1：启动ADC连续采集
-```
+step1：启动 ADC 连续采集
+```text
 D-Robotics:/$ Adc_TestNormal start
 [0129.823385 0]Adc test running...
 ```
 
 step2：读取采集结果
-```
+```text
 D-Robotics:/$ Adc_TestNormal read noirq
 [0112.002331 0]not use irq
 [0112.002480 0]##############################
@@ -254,8 +254,8 @@ D-Robotics:/$ Adc_TestNormal read noirq
 
 ```
 
-step3：停止ADC连续采集
-```
+step3：停止 ADC 连续采集
+```text
 D-Robotics:/$ Adc_TestNormal stop
 [0268.403214 0]Adc test exit.
 ```
@@ -263,17 +263,17 @@ D-Robotics:/$ Adc_TestNormal stop
 
 ##### 中断方式
 :::tip
-注意将Adc_GroupsCfg中的 AdcWithoutInterrupt 字段配置为STD_OFF
+注意将 Adc_GroupsCfg 中的 AdcWithoutInterrupt 字段配置为 STD_OFF
 :::
 
-step1：启动ADC连续采集
-```
+step1：启动 ADC 连续采集
+```text
 D-Robotics:/$ Adc_TestNormal start
 [0129.823385 0]Adc test running...
 ```
 
 step2：读取采集结果
-```
+```text
 D-Robotics:/$ Adc_TestNormal read irq
 [0195.226347 0]##############################
 [0195.228233 0] ResultBuffer0[0]: 1103 : 484 mv
@@ -293,8 +293,8 @@ D-Robotics:/$ Adc_TestNormal read irq
 [0195.256431 0]==============================
 ```
 
-step3：停止ADC连续采集
-```
+step3：停止 ADC 连续采集
+```text
 D-Robotics:/$ Adc_TestNormal stop
 [0268.403214 0]Adc test exit.
 ```

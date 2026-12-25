@@ -209,7 +209,6 @@ Refer to `samples/Gpio/src/Gpio_sample.c` for usage examples. The basic usage lo
 
 ...
 ```  
-```
 :::info Note
 
     - The value returned by the "Port_GpioGetValue" function may vary when the external PIN is floating, as it is affected by the PinCtrl configuration;

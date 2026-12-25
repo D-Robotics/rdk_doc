@@ -7,10 +7,10 @@ sidebar_position: 7
 This document summarizes the download resources related to the D-Robotics RDK suite, aiming to provide users with convenient and comprehensive access to resources. It covers various resource download directories for products such as RDK X3 (Sunrise X3 Pi), RDK X3 Module, RDK X5, RDK X5 Module, and RDK Ultra series.
 
 :::tip Quick Navigation
-- 📦 [System & Manual Resources](#system-and-manual-resources-summary)
-- 🔧 [Hardware Design Materials](#specifications-schematics-and-design-resources-summary)
-- 🛠️ [Development Tool Resources](#development-resources-and-tools)
-- 📋 [Certification Materials](#certification-resources)
+- [System & Manual Resources](#system-and-manual-resources-summary)
+- [Hardware Design Materials](#specifications-schematics-and-design-resources-summary)
+- [Development Tool Resources](#development-resources-and-tools)
+- [Certification Materials](#certification-resources)
 :::
 
 ---
@@ -22,7 +22,7 @@ This document summarizes the download resources related to the D-Robotics RDK su
 - **System Images >= 3.0.0**: Based on Ubuntu 22.04
 :::
 
-### 🖥️ Ubuntu System Resources
+### Ubuntu System Resources
 
 :::tip Ubuntu System Description
 **Target Users:** Users familiar with Raspberry Pi development boards, focusing on application layer development with quick hands-on experience using RDK X3/X5 development boards.
@@ -53,11 +53,11 @@ This document summarizes the download resources related to the D-Robotics RDK su
       <td>Operating system image files with complete software environment</td>
     </tr>
     <tr>
-      <td>🚀 **MiniBoot**</td>
-      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/rdk_x5/">RDK X5 MiniBoot</a></td>
-      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X3 MiniBoot</a></td>
+      <td>🚀 **miniboot**</td>
+      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/rdk_x5/">RDK X5 miniboot</a></td>
+      <td><a href="https://archive.d-robotics.cc/downloads/miniboot/">RDK X3 miniboot</a></td>
       <td>-</td>
-      <td>Lightweight bootloader for OS booting, generally not requiring manual installation</td>
+      <td>Lightweight Bootloader for OS booting, generally not requiring manual installation</td>
     </tr>
     <tr>
       <td>🔬 **OpenExplore**</td>
@@ -77,7 +77,7 @@ This document summarizes the download resources related to the D-Robotics RDK su
 </table>
 </div>
 
-### ⚙️ Buildroot System Resources
+### Buildroot System Resources
 
 :::warning Buildroot System Description
 **Target Users:** Users with embedded Linux development experience, focused on kernel customization, driver adaptation, and system building based on RDK X5 Module eMMC version, requiring system-level openness and flexibility.
@@ -89,7 +89,7 @@ This document summarizes the download resources related to the D-Robotics RDK su
 :::
 
 :::tip SDK Main Repository
-📁 [SDK Main Repository](https://archive.d-robotics.cc/downloads/sdk/) - Includes all SDK-related materials.
+[SDK Main Repository](https://archive.d-robotics.cc/downloads/sdk/) - Includes all SDK-related materials.
 :::
 
 <div class="table-wrapper">
@@ -124,7 +124,7 @@ This document summarizes the download resources related to the D-Robotics RDK su
     </tr>
     <tr>
       <td>🛠️ **Flashing Tool**</td>
-      <td><a href="https://archive.d-robotics.cc/downloads/sdk/LNX6.1.83_PL5.1_V1.1.0/software_tools/download_tools/">xburn Download Tools</a></td>
+      <td><a href="https://archive.d-robotics.cc/downloads/sdk/LNX6.1.83_PL5.1_V1.1.0/software_tools/download_tools/">XBurn Download Tools</a></td>
       <td>Professional flashing tools supporting Linux, macOS, and Windows for firmware installation</td>
     </tr>
   </tbody>
@@ -136,10 +136,10 @@ This document summarizes the download resources related to the D-Robotics RDK su
 ## Specifications, Schematics, and Design Resources Summary
 
 :::tip Hardware Design Repository
-📁 [Hardware](https://archive.d-robotics.cc/downloads/hardware) - Contains all hardware design related materials
+[Hardware](https://archive.d-robotics.cc/downloads/hardware) - Contains all hardware design related materials
 :::
 
-### 🔌 Core Product Hardware Materials
+### Core Product Hardware Materials {#-core-product-hardware-materials}
 
 <div class="table-wrapper">
 <table className="no-wrap-table">
@@ -297,7 +297,7 @@ Complete specification materials for RDK X3/X5 related products, accessories and
 
 ---
 
-### 📋 RDK X5 Module Detailed Hardware Resources
+### RDK X5 Module Detailed Hardware Resources {#-rdk-x5-module-detailed-hardware-resources}
 
 :::info RDK X5 Module Exclusive Resources
 Providing comprehensive hardware design support materials for module customers to accelerate product development.
@@ -306,7 +306,7 @@ Providing comprehensive hardware design support materials for module customers t
 <div class="hardware-docs-grid">
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📊</span>
+
       <h4>Module Specifications</h4>
     </div>
     <div class="doc-content">
@@ -314,14 +314,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>Provides detailed technical parameters including electrical characteristics, interface specifications, dimensional definitions, and operating environment.</p>
       <p><strong>Use Case:</strong>Helps customers comprehensively understand module performance metrics for selection evaluation or system planning.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/en/hardware/rdk_x5_module/drobotics_rdk_x5_module_en_v1_2.pdf" className="download-link">📥 RDK X5 Module Datasheet</a>
+        <a href="https://archive.d-robotics.cc/downloads/en/hardware/rdk_x5_module/drobotics_rdk_x5_module_en_v1_2.pdf" className="download-link"> RDK X5 Module Datasheet</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🔧</span>
+
       <h4>Hardware Design Guide</h4>
     </div>
     <div class="doc-content">
@@ -329,14 +329,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>Detailed guidance on designing custom carrier boards, including power supply, power management, interface connections, and electrical protection.</p>
       <p><strong>Use Case:</strong>Applicable during initial carrier board hardware development to ensure design compatibility and reliability.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Guide V1P1.pdf" className="download-link">📥 Hardware Design Guide</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Guide V1P1.pdf" className="download-link"> Hardware Design Guide</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📌</span>
+
       <h4>Interface Definition & Application Notes</h4>
     </div>
     <div class="doc-content">
@@ -344,14 +344,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>Detailed definition of module interface pins with typical application scenarios to help developers understand signal meanings and usage.</p>
       <p><strong>Use Case:</strong>For interface design phase, ensuring correct pin connections and facilitating debugging.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Pinout Description and Application Note V1P1.xlsx" className="download-link">📥 Interface Definition Document</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Pinout Description and Application Note V1P1.xlsx" className="download-link"> Interface Definition Document</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🎛️</span>
+
       <h4>Official Carrier Board Reference Design</h4>
     </div>
     <div class="doc-content">
@@ -359,14 +359,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>Complete schematics of the official carrier board, serving as an important reference for customer designs.</p>
       <p><strong>Use Case:</strong>Reference design usage to shorten development cycles and reduce design errors.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Carrier Board V1P1.pdf" className="download-link">📥 Official Carrier Board Schematics</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Carrier Board V1P1.pdf" className="download-link"> Official Carrier Board Schematics</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📐</span>
+
       <h4>Module Structural Drawings</h4>
     </div>
     <div class="doc-content">
@@ -374,15 +374,15 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>2D structural drawings (DXF format) of module top and bottom, including hole positions, dimensions, and interface layout.</p>
       <p><strong>Use Case:</strong>Supports mechanical design, module mounting, and enclosure design.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p1_dxf.zip" className="download-link">📥 Drawing_V1P1</a>
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p2_dxf.zip" className="download-link">📥 Drawing_V1P2</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p1_dxf.zip" className="download-link"> Drawing_V1P1</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/rdk_x5_md_hw_v1p2_dxf.zip" className="download-link"> Drawing_V1P2</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🔋</span>
+
       <h4>Module Typical Scenario Power Consumption Introduction</h4>
     </div>
     <div class="doc-content">
@@ -390,14 +390,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong>RDK X5 Module typical scenario power consumption.</p>
       <p><strong>Use Case:</strong>Used to illustrate the typical power consumption of the module, helping customers complete power consumption assessment during the whole machine design phase.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/en/hardware/rdk_x5_module/RDK X5 Module Typical Scenario Power Consumption V1P0-EN.xlsx" className="download-link">📥 Module Typical Scenario Power Consumption Introduction</a>
+        <a href="https://archive.d-robotics.cc/downloads/en/hardware/rdk_x5_module/RDK X5 Module Typical Scenario Power Consumption V1P0-EN.xlsx" className="download-link"> Module Typical Scenario Power Consumption Introduction</a>
       </div>
     </div>
   </div>
 
 <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">🌡️</span>
+
       <h4>Thermal Design Guide</h4>
     </div>
     <div class="doc-content">
@@ -405,14 +405,14 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong> This document provides thermal design guidelines for the RDK X5 Module, offering thermal simulation support and heat dissipation design recommendations.</p>
       <p><strong>Use Case:</strong> The RDK X5 Module Thermal Design Guide assists users in developing reliable system-level thermal solutions.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Thermal Design Guide V1P0.pdf" className="download-link">📥 Thermal Design Guide</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Thermal Design Guide V1P0.pdf" className="download-link"> Thermal Design Guide</a>
       </div>
     </div>
   </div>
 
   <div class="doc-card">
     <div class="doc-header">
-      <span class="doc-icon">📝</span>
+
       <h4>Hardware Design Checklist</h4>
     </div>
     <div class="doc-content">
@@ -420,7 +420,7 @@ Providing comprehensive hardware design support materials for module customers t
       <p><strong>Content:</strong> This document serves as a guide for customers to verify hardware design, ensuring compliance and completeness to enhance design success rates.</p>
       <p><strong>Use Case:</strong> Serves as key guidance prior to hardware design to ensure functional reliability and manufacturing feasibility.</p>
       <div class="doc-link">
-        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Checklist V1P0.xlsx" className="download-link">📥 Hardware Design Checklist</a>
+        <a href="https://archive.d-robotics.cc/downloads/hardware/rdk_x5_module/RDK X5 Module Hardware Design Checklist V1P0.xlsx" className="download-link"> Hardware Design Checklist</a>
       </div>
     </div>
   </div>
@@ -627,7 +627,7 @@ Providing comprehensive hardware design support materials for module customers t
 ## Certification Resources
 
 :::tip Certification Repository
-📁 [Certification](https://archive.d-robotics.cc/downloads/certification/) - Contains certification files for all products
+[Certification](https://archive.d-robotics.cc/downloads/certification/) - Contains certification files for all products
 :::
 
 <div class="table-wrapper">
@@ -717,7 +717,7 @@ Providing comprehensive hardware design support materials for module customers t
 ---
 ## Appendix: Historical Version Materials
 
-### 📦 RDK X3 1.0 Version Materials
+### RDK X3 1.0 Version Materials {#-rdk-x3-10-version-materials}
 
 :::note Historical Version Information
 The following materials are for RDK X3 1.0 version, for reference only.
@@ -750,7 +750,7 @@ The following materials are for RDK X3 1.0 version, for reference only.
 
 ## Notes
 
-### ⚠️ 1. Version Compatibility
+### 1. Version Compatibility
 
 :::warning Important Reminder
 Please confirm hardware model matches the image before flashing to avoid compatibility issues.
@@ -759,14 +759,14 @@ Please confirm hardware model matches the image before flashing to avoid compati
 - **RDK X3 Pi 1.0 Version**: Download images from 1.x.x directory
 - **RDK X3 Module**: Requires use with Raspberry Pi CM4 carrier board
 
-### 🔥 2. Flashing Instructions
+### 2. Flashing Instructions {#-2-flashing-instructions}
 
 :::info Flashing Recommendations
 - **RDK Module Series**: For first-time use, it's recommended to upgrade the system through [Flashing Tool](https://archive.d-robotics.cc/downloads/hbupdate/)
 - **System Version Query**: Use command `cat /etc/version` or `rdkos_info`
 :::
 
-### 🔓 3. Open Source Resources
+### 3. Open Source Resources {#-3-open-source-resources}
 
 :::tip Open Source Support
 System source code is hosted on [D-Robotics GitHub](https://github.com/d-robotics), contributions welcome!
@@ -774,10 +774,10 @@ System source code is hosted on [D-Robotics GitHub](https://github.com/d-robotic
 
 ---
 
-## 📞 Technical Support
+## Technical Support {#-technical-support}
 
 If you encounter any issues during use, you can get help through the following methods:
 
-- 🌐 [Developer Community](https://developer.d-robotics.cc/en)
-- 📧 [Technical Support Email](mailto:developer@d-robotics.cc)
-- 📱 Official Technical Discussion Group
+- [Developer Community](https://developer.d-robotics.cc/en)
+- [Technical Support Email](mailto:developer@d-robotics.cc)
+- Official Technical Discussion Group

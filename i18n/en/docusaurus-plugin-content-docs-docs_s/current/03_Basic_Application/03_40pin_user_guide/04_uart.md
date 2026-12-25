@@ -10,7 +10,7 @@ The RDK S100 supports UART2 on the 40-pin header, which is disabled by default. 
 
 The 40-pin header requires a DIP switch to select between UART2 and I2C5. For specific details, please refer to the image below:
 
-![image-rdk_100_funcreuse_40pin](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_100_funcreuse_40pin-en.jpg)
+![image-rdk_100_funcreuse_40pin](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_100_funcreuse_40pin-en.jpg)
 
 After toggling the DIP switch, you also need to modify the device tree file. The modification path and method are as follows:
 
@@ -61,7 +61,7 @@ Directly connect TXD and RXD together using a jumper wire:
 
 Press Enter to confirm your selection, then input the baud rate:
 
-```
+```bash
 root@ubuntu:/app/40pin_samples# ./test_serial.py
 List of enabled UART:
 /dev/ttyS0  /dev/ttyS1  /dev/ttyS2  /dev/ttyS3
@@ -73,7 +73,7 @@ Serial<id=0x7f819dcac0, open=True>(port='/dev/ttyS3', baudrate=921600, bytesize=
 
 - Once the program runs correctly, it will continuously print `Send: AA55` and `Recv: AA55`:
 
-```
+```text
 Starting demo now! Press CTRL+C to exit
 Send:  AA55
 Recv:  AA55

@@ -1,9 +1,9 @@
 ---
 sidebar_position: 14
 ---
-# WiFi Driver Debugging Guide
+# Wi-Fi Driver Debugging Guide {#wifi-driver-debugging-guide}
 
-The WiFi module on RDKS100 is connected to an M.2 interface extended via PCIe. This section introduces some user-space commands and kernel DTS configuration items.
+The Wi-Fi module on RDK S100 is connected to an M.2 interface extended via PCIe. This section introduces some user-space commands and kernel DTS configuration items.
 
 The examples in the following sections use the AW-XM612 module as a reference. Users should modify the configurations accordingly based on their specific module.
 
@@ -11,7 +11,7 @@ The examples in the following sections use the AW-XM612 module as a reference. U
 
 ### Verify PCIe Endpoint Device
 
-You can use the user-space command `lspci` to confirm whether the WiFi module is properly recognized.
+You can use the user-space command `lspci` to confirm whether the Wi-Fi module is properly recognized.
 
 ```bash
 # Check current endpoint nodes
@@ -63,7 +63,7 @@ CONFIG_BRCMFMAC_PCIE=y
 
 ## Kernel DTS Configuration
 
-Generally, a PCIe-based WiFi module requires the host side to control signals such as reset and `reg_on`. On the S100, these configurations are defined in:  
+Generally, a PCIe-based Wi-Fi module requires the host side to control signals such as reset and `reg_on`. On the S100, these configurations are defined in:  
 `source/hobot-drivers/kernel-dts/rdk-v0p5.dtsi`:
 
 ```dts

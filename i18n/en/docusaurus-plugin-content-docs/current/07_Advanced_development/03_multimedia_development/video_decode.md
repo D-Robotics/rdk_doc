@@ -872,4 +872,4 @@ The error codes for VDEC are as follows:
 | -269024274 | HB_ERR_VDEC_NULL_PTR               | Null pointer                      |
 
 ## Reference Code
-For example codes related to the VDEC, please refer to [sample_video_codec](./multimedia_samples#sample_video_codec).
+For example codes related to the VDEC, please refer to [sample_video_codec](./multimedia_samples.md#sample_video_codec).

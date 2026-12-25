@@ -374,7 +374,7 @@ This example `rtsp2display` implements the function of pulling `rtsp` stream, de
 
 - **Expected Result:**
   After the program runs correctly, the video image will be output through the `HDMI` interface of the development board, and users can preview the video image on the monitor. The running log is as follows:
-  ```
+  ```bash
   sunrise@ubuntu:/app/cdev_demo/rtsp2display$ sudo ./rtsp2display -i rtsp://admin:admin123@10.96.32.170:554/0 -t tcp
   avformat_open_input ok!
   avformat_find_stream_info ok!

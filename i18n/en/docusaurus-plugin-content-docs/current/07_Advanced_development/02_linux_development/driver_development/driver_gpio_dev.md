@@ -172,7 +172,7 @@ X3 GPIO interfaces in the Kernel Space are standard Linux interfaces. For more u
 
 #### Invocation interface
 
-After exporting the control of the gpio using export will result in the path /sys/class/gpio/gpio42/, and the following attributes:
+After exporting the control of the GPIO using export will result in the path /sys/class/gpio/gpio42/, and the following attributes:
 
 -   direction: indicates the direction of the GPIO port, reading as "in" or "out", writing "in" or "out" can set it as input or output
 -   value: indicates the level of the GPIO, 0 for low level, 1 for high level. If the GPIO is configured as output, the value can be written.
@@ -194,7 +194,7 @@ echo 4 > /sys/class/gpio/unexport
 
 If the Linux Kernel configuration option CONFIG_DEBUG_FS is enabled and the debugfs file system is mounted
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

@@ -85,7 +85,7 @@ sample_name/
 
 The `rdk_x5` branch Python samples uniformly use the `hbm_runtime` inference interface. For the complete interface reference, see [RDK X5 hbm_runtime Python API Documentation](../../03_Basic_Application/06_multi_media_sp_dev_api/RDK_X5/pydev_multimedia_api_x5/pydev_hbdnn_demo.md).
 
-C++ inference interface documentation: **`hb_dnn` C/C++ Inference Interface Documentation** 👉 [Runtime Development Docs](https://developer.d-robotics.cc/api/v1/fileData/x5_doc-v126cn/runtime/source/runtime_dev.html)
+C++ inference interface documentation: **`hb_dnn` C/C++ Inference Interface Documentation** [Runtime Development Docs](https://developer.d-robotics.cc/api/v1/fileData/x5_doc-v126cn/runtime/source/runtime_dev.html)
 
 ### hbm_runtime Basic Call Flow
 

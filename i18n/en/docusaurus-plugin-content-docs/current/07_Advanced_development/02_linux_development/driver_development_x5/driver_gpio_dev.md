@@ -162,13 +162,13 @@ If the `CONFIG_DEBUG_FS` option is enabled in the kernel configuration and the `
 
 First, check whether `debugfs` is mounted. If the following command outputs anything, it indicates that `debugfs` is currently mounted:
 
-```
+```bash
 mount | grep debugfs
 ```
 
 If the output is empty, execute the following command to mount `debugfs`:
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

@@ -123,7 +123,7 @@ If you see `192.168.127.11:/D:/NFSShare` mounted on `/userdata/windows_nfs_share
 
 To automatically mount the NFS shared directory every time Ubuntu boots, edit the `/etc/fstab` file:
 
-```
+```bash
 sudo vi /etc/fstab
 ```
 

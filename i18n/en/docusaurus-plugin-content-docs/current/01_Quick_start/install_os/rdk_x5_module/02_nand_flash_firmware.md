@@ -5,11 +5,11 @@ sidebar_position: 2
 # 1.2.4.2 Bootloader (NAND) firmware flashing
 
 
-Bootloader flashing writes low-level firmware (e.g. Miniboot, U-Boot) to **NAND Flash**. It handles power-on initialization and loading the OS. Use it when the board will not boot, the bootloader is damaged, or you must update the boot stack.
+Bootloader flashing writes low-level firmware (e.g. miniboot, U-Boot) to **NAND Flash**. It handles power-on initialization and loading the OS. Use it when the board will not boot, the Bootloader is damaged, or you must update the boot stack.
 
 :::warning About NAND firmware
 
-- The minimal RDK system in NAND includes Bootloader (Miniboot, U-Boot).
+- The minimal RDK system in NAND includes Bootloader (miniboot, U-Boot).
 - Boards ship with matching NAND firmware.
 - **Do not downgrade**; that can brick the device.
 - If the device does not boot, reflash NAND firmware.
@@ -24,7 +24,7 @@ Bootloader flashing writes low-level firmware (e.g. Miniboot, U-Boot) to **NAND 
 [[Click here]](https://archive.d-robotics.cc/downloads/miniboot/rdk_x5/) and download the latest `product_<release_date>.zip` (exact name depends on the release folder).
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/miniboot_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/miniboot_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -46,7 +46,7 @@ RDK X5 Module Bootloader flashing on a PC uses **XBurn**.
 - macOS: `XBurn-gui_<version>_x64-setup.dmg`.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -57,56 +57,56 @@ RDK X5 Module Bootloader flashing on a PC uses **XBurn**.
 1. Run the installer, e.g. `XBurn-gui_1.1.9_x64-setup.exe`, and click **Next**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_01.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_01.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 2. Choose **Uninstall before installing** / **Do not uninstall**, then **Next**:
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_02.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_02.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 3. Choose uninstall path if prompted.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_03.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_03.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 4. Click **Browse** for the install location.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_04.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_04.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 5. Click **Install**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_05.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_05.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 6. When you see **Setup was completed successfully**, click **Next**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_06.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_06.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 7. Check **Run xburn-gui** and **Create desktop shortcut**, then **Finish**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_07.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_07.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
 8. XBurn-gui opens; later you can start it from the desktop shortcut.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_08.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_08.png" 
           style={{ width: '70%', height: 'auto', align:'center'}}
     />
 
@@ -141,7 +141,7 @@ Processing triggers for hicolor-icon-theme (0.17-2) ...
 Open `XBurn-gui_1.1.5_x64-setup.dmg`, drag **XBurn-gui** into **Applications**, then launch it from there.
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_mac.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/xburn_install_mac.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -157,7 +157,7 @@ On first launch, open the **Drivers** tab to verify installation.
 - **Scan**: detect and install missing drivers. If a driver is missing, click **Install** and follow prompts.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_check_driver.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_check_driver.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -168,7 +168,7 @@ On first launch, open the **Drivers** tab to verify installation.
 - **Power**: USB Type-C with a **5V/5A** adapter
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5_module/nand_insatll_hardware_connection.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5_module/nand_insatll_hardware_connection.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -185,28 +185,28 @@ On first launch, open the **Drivers** tab to verify installation.
     - **Baud rate**: **921600** for RDK X5 Module
 
         <img 
-            src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5_module/xburn_parameter_config.png" 
+            src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5_module/xburn_parameter_config.png" 
             style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 2. Click **Start upgrade**. When prompted, cycle power. If the serial port disappears after power cycle, leave power off until prompted, then power on.
 
         <img 
-                src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_power.png" 
+                src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_power.png" 
                 style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 3. Upgrade runs after power-on.
 
         <img 
-                src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_start.png" 
+                src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_start.png" 
                 style={{ width: '100%', height: 'auto', align:'center'}}
         />
 
 4. Success.
 
         <img 
-                    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_success.png" 
+                    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/xburn_success.png" 
                     style={{ width: '100%', height: 'auto', align:'center'}}
         />
 

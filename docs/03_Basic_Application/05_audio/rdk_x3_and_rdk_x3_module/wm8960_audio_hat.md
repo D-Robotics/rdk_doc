@@ -69,7 +69,7 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
     cat /proc/asound/cards
     ```
     输出示例：
-    ```
+    ```bash
      root@ubuntu:~# cat /proc/asound/cards
      0 [hobotsnd6      ]: hobotsnd6 - hobotsnd6
                           hobotsnd6
@@ -83,7 +83,7 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
     cat /proc/asound/devices
     ```
     输出示例：
-    ```
+    ```bash
     root@ubuntu:~# cat /proc/asound/devices
         2: [ 0]   : control
         3: [ 0- 0]: digital audio playback
@@ -99,7 +99,7 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
 
 ### 2. 录音操作
 
-- **2通道麦克风录音**  
+- **2 通道麦克风录音**  
     使用 tinycap 录制 2 通道音频：
 
     ```shell
@@ -120,7 +120,7 @@ WM8960 Audio HAT 是由微雪电子生产的一款音频转接板，采用 WM896
 
 ### 2. 录音操作
 
-- **2通道麦克风录音**  
+- **2 通道麦克风录音**  
     使用 tinycap 录制 2 通道音频：
 
     ```shell

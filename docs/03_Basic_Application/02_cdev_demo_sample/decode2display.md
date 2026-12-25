@@ -11,7 +11,7 @@ decode2display 是一个位于 `/app/cdev_demo` 目录中的 **C 语言接口** 
 下图展示的是程序执行期间， RDK 连接 HDMI 屏幕现象以及通过 ssh 连接到 RDK 的网络终端输出，\
 其中 HDMI 屏幕会循环播放解码的文件 ， VScode 远程 RDK 的网络终端一直不断打印程序的执行状态。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2dsiplay_output.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2dsiplay_output.png)
 
 ## 硬件准备
 准备一个 RDK 开发板，通过 HDMI 登录桌面。
@@ -19,13 +19,13 @@ decode2display 是一个位于 `/app/cdev_demo` 目录中的 **C 语言接口** 
 ### 硬件连接
 该示例不需要鼠标和键盘，所以这里连接了 HDMI 显示屏，网线接口，电源线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/cdev_demo/decode2display 位置，可以看到 decode2display 示例里面包含了 2 个文件
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# tree
 .
 ├── decoder2display.c
@@ -35,7 +35,7 @@ root@ubuntu:/app/cdev_demo/decode2display# tree
 
 ### 编译以及运行
 我们直接在该目录下使用 make 命令即可编译出 decoder2display 可执行文件。
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# tree
 .
 ├── decoder2display
@@ -50,7 +50,7 @@ root@ubuntu:/app/cdev_demo/decode2display# tree
 - **其次** 我们使用 `systemctl stop lightdm` 来关闭显示服务。
 - **最后** 我们使用 `./decoder2display` 命令，默认的执行结果是将 `1920x1080.h264` 的文件，解码之后给到显示器进行显示。
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# sudo ./decoder2display -w 1920 -h 1080 -i 1920x1080.h264
 Opened DRM device: /dev/dri/card0
 1920x1080
@@ -146,14 +146,14 @@ add mapping dma_buf_fd:57 fb_id:79, mapping_count: 2
 
 在 HDMI 屏幕上显示的内容如下
 
-![HDMI_IMG](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
+![HDMI_IMG](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
 
 
 ## 详细介绍
 
 ### 示例程序参数选项说明
 我们可以直接执行目标文件来确认参数选项说明
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# sudo ./decoder2display 
 Usage: decoder2display [OPTION...]
 decode2display sample -- An example of streaming video decoding to the display
@@ -173,12 +173,12 @@ decode2display sample -- An example of streaming video decoding to the display
 本 Sample 是基于 spcdev 接口实现的， 解析输入给 main 的参数，通过 libspcdev.so API，获取到显示屏的分辨率之后，初始化解码器和显示模块，根据适配的分辨率和显示器的分辨率，判断是否需要使用 VPS 进行
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_software_arch.png)
 </center>
 
 ### API 流程说明
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_api_flow.png)
 </center>
 
 ### FAQ

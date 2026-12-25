@@ -73,7 +73,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
     cat /proc/asound/cards
     ```
     输出示例：
-    ```
+    ```bash
      root@ubuntu:~# cat /proc/asound/cards
      0 [hobotsnd5      ]: hobotsnd5 - hobotsnd5
                           hobotsnd5
@@ -86,7 +86,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
     cat /proc/asound/devices
     ```
     输出示例：
-    ```
+    ```bash
     root@ubuntu:~# cat /proc/asound/devices
         2: [ 0]   : control
         3: [ 0- 0]: digital audio playback
@@ -99,14 +99,14 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 <Tabs groupId="rdk-type">
 <TabItem value="rdk-x3-pi" label="RDK-X3-PI">
 
-- **2通道麦克风录音**
+- **2 通道麦克风录音**
   使用 tinycap 录制 2 通道音频：
 
   ```shell
   tinycap ./2chn_test.wav -D 0 -d 1 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
   ```
 
-- **4通道麦克风录音**
+- **4 通道麦克风录音**
 
   ```shell
   tinycap ./4chn_test.wav -D 0 -d 1 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
@@ -114,7 +114,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 
 ### 3. 播放操作
 
-- **双通道音频播放（不支持播放4通道）**
+- **双通道音频播放（不支持播放 4 通道）**
   使用 tinyplay 播放录制好的音频文件：
 
   ```shell
@@ -125,7 +125,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 
 音频回采功能可用于采集播放通道的信号，便于后续分析。
 
-- **8通道麦克风录音（含回采）**
+- **8 通道麦克风录音（含回采）**
   该音频板的回采信号映射在录音通道 7 和 8 。需使用 8 通道录音命令：
 
   ```shell
@@ -145,14 +145,14 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 
 <TabItem value="rdk-x3-md" label="RDK-X3-Module">
 
-- **2通道麦克风录音**
+- **2 通道麦克风录音**
   使用 tinycap 录制 2 通道音频：
 
   ```shell
   tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
   ```
 
-- **4通道麦克风录音**
+- **4 通道麦克风录音**
 
   ```shell
   tinycap ./4chn_test.wav -D 0 -d 0 -c 4 -b 16 -r 48000 -p 512 -n 4 -t 5
@@ -160,7 +160,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 
 ### 3. 播放操作
 
-- **双通道音频播放（不支持播放4通道）**
+- **双通道音频播放（不支持播放 4 通道）**
   使用 tinyplay 播放录制好的音频文件：
 
   ```shell
@@ -171,7 +171,7 @@ Audio Driver HAT REV2 是由微雪电子生产的一款音频转接板，采用 
 
 音频回采功能可用于采集播放通道的信号，便于后续分析。
 
-- **8通道麦克风录音（含回采）**
+- **8 通道麦克风录音（含回采）**
   该音频板的回采信号映射在录音通道 7 和 8 。需使用 8 通道录音命令：
 
   ```shell

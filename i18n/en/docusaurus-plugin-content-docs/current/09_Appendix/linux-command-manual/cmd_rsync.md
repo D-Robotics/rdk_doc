@@ -25,7 +25,7 @@ to an rsync daemon, and require SRC or DEST to start with a module name.
 
 Simplified syntax:
 
-```
+```text
 rsync [OPTION...] SRC... [DEST]
 ```
 
@@ -167,42 +167,42 @@ rsync [OPTION...] SRC... [DEST]
 
 - Copy local files: Copy files from /app directory to /userdata directory
 
-```
+```text
 rsync -avSH /app/ /userdata/
 ```
 
 - Copy local machine content to remote machine
 
-```
+```text
 rsync -av /app 192.168.1.12:/app
 ```
 
 - Copy remote machine content to local machine
 
-```
+```text
 rsync -av 192.168.1.12:/app /app
 ```
 
 - Copy files from remote rsync server (running rsync in daemon mode) to local machine
 
-```
+```text
 rsync -av root@192.168.1.12::www /userdata
 ```
 
 - Copy local machine files to remote rsync server (running rsync in daemon mode). Activate this mode when the DST path information contains the "::" separator.
 
-```
+```text
 rsync -av /userdata root@192.168.1.12::www
 ```
 
 - Display file list of remote machine. This is similar to rsync transfer, but omitting the local machine information in the command.Please translate the Chinese parts in the following content into English, while keeping the original format and content:
 
-```
+```text
 rsync -v rsync://192.168.1.12/app
 ```
 
 - Specify the password storage file, no need to enter the password, and directly execute rsync transfer.
 
-```
+```text
 rsync -rvzP --password-file=/etc/rsync.password rsync@$192.168.1.12::app/ /app
 ```

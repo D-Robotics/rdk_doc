@@ -2,27 +2,27 @@
 sidebar_position: 2
 ---
 
-# 5.1.2 apt安装与升级
+# 5.1.2 apt 安装与升级 {#512-apt安装与升级}
 
 ```mdx-code-block
 import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-本章节介绍RDK和X86平台如何使用apt安装TogetheROS.Bot。
+本章节介绍 RDK 和 X86 平台如何使用 apt 安装TogetheROS.Bot。
 
-## RDK平台
+## RDK 平台 {#rdk平台}
 
 前提
 
-- 已完成[环境准备](./preparation.md)章节工作
-- RDK已安装Ubuntu系统
-- RDK能够正常访问互联网
-- RDK能够远程ssh
+- 已完成 [环境准备](./preparation.md) 章节工作
+- RDK 已安装 Ubuntu 系统
+- RDK 能够正常访问互联网
+- RDK 能够远程 ssh
 
 :::info 📋 系统版本确认与下载
 
-安装TogetheROS前需要确认系统版本和下载最新镜像，系统镜像下载请参考：[下载资源汇总](../../01_Quick_start/download.md)
+安装 TogetheROS 前需要确认系统版本和下载最新镜像，系统镜像下载请参考：[下载资源汇总](../../01_Quick_start/download.md)
 
 :::
 
@@ -30,12 +30,12 @@ import TabItem from '@theme/TabItem';
 <Tabs groupId="tros-distro">
 <TabItem value="RDK X3/X5/Ultra" label="RDK X3/X5/Ultra">
 
-RDK X3平台请注意：
+RDK X3 平台请注意：
 
 :::caution 注意
-- **2.x版本tros.b仅支持2.x版本系统镜像，[1.x版本tros.b](https://developer.d-robotics.cc/api/v1/fileData/TogetherROS/index.html)仅支持1.x版本系统。**
-- **如果您使用的是1.x版本系统镜像，需要将[系统升级](./preparation)到2.x版本。**
-- **系统和tros.b版本号查看方法以及详细说明，请查看[FAQs](/docs/08_FAQ/03_applications_and_examples.md)。**
+- **2.x版本tros.b仅支持2.x版本系统镜像，[1.x版本tros.b](https://developer.d-robotics.cc/api/v1/fileData/TogetherROS/index.html) 仅支持1.x版本系统。**
+- **如果您使用的是1.x版本系统镜像，需要将 [系统升级](./preparation.md) 到2.x版本。**
+- **系统和tros.b版本号查看方法以及详细说明，请查看 [FAQs](/docs/08_FAQ/03_applications_and_examples.md)。**
 :::
 
 | 依赖关系    | 1.x tros.b  | 2.x tros.b |
@@ -51,9 +51,9 @@ RDK X3平台请注意：
 
 ### 安装tros.b
 
-**注意：这里使用的RDK IP为10.64.61.241，安装时需要根据自己的RDK IP进行替换**
+**注意：这里使用的 RDK IP 为 10.64.61.241，安装时需要根据自己的 RDK IP 进行替换**
 
-登录RDK：
+登录 RDK：
 
 ```shell
 ssh root@10.64.61.241
@@ -81,8 +81,8 @@ sudo apt install tros-humble
 </Tabs>
 
 :::caution **注意**
-- **如果`sudo apt update`命令执行失败或报错，请查看[常见问题](/docs/08_FAQ/01_hardware_and_system.md)章节的`Q10: apt update 命令执行失败或报错如何处理？`解决。**
-- **如果您运行安装命令后提示`E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).`，先执行`apt --fix-broken install`命令安装相关依赖后再安装tros.b。**
+- **如果 `sudo apt update` 命令执行失败或报错，请查看 [常见问题](/docs/08_FAQ/01_hardware_and_system.md) 章节的 `Q10: apt update 命令执行失败或报错如何处理？` 解决。**
+- **如果您运行安装命令后提示 `E: Unmet dependencies. Try 'apt --fix-broken install' with no packages (or specify a solution).`，先执行 `apt --fix-broken install` 命令安装相关依赖后再安装tros.b。**
 :::
 
 安装完成后，查看/opt目录下文件
@@ -96,15 +96,15 @@ hobot  tros
 
 ### 升级tros.b
 
-以RDK安装为例，X86 Ubuntu升级方法和RDK一致。
+以 RDK 安装为例，X86 Ubuntu 升级方法和 RDK 一致。
 
-登录RDK
+登录 RDK
 
 ```shell
 ssh root@10.64.61.241
 ```
 
-升级tros.b deb包
+升级tros.b deb 包
 
 ```shell
 sudo apt update
@@ -112,7 +112,7 @@ sudo apt upgrade
 ```
 
 :::caution **注意**
-**如果`sudo apt update`命令执行失败或报错，请查看[常见问题](/docs/08_FAQ/01_hardware_and_system.md)章节的`Q10: apt update 命令执行失败或报错如何处理？`解决。**
+**如果 `sudo apt update` 命令执行失败或报错，请查看 [常见问题](/docs/08_FAQ/01_hardware_and_system.md) 章节的 `Q10: apt update 命令执行失败或报错如何处理？` 解决。**
 :::
 
 ### 查看当前tros.b版本
@@ -134,7 +134,7 @@ Description: TogetheROS Bot
 
 ```
 
-可以看到当前tros.b版本已升级为2.0.0版本
+可以看到当前tros.b版本已升级为 2.0.0 版本
 
 </TabItem>
 <TabItem value="humble" label="Humble">
@@ -155,24 +155,24 @@ Description: TogetheROS Bot
 
 ```
 
-可以看到当前tros.b版本已升级为2.2.0版本。
+可以看到当前tros.b版本已升级为 2.2.0 版本。
 
 :::caution 注意
-- 查询显示的版本号`Version`是实际安装的`tros.b`的版本，本示例以`2.2.0`版本举例说明。
-- `tros.b`的发布版本信息详见[版本发布记录](./changelog)。
+- 查询显示的版本号 `Version` 是实际安装的 `tros.b` 的版本，本示例以 `2.2.0` 版本举例说明。
+- `tros.b` 的发布版本信息详见 [版本发布记录](./changelog.md)。
 :::
 
 </TabItem>
 </Tabs>
 
-## X86平台
+## X86 平台 {#x86平台}
 
 前提：
 
-- 已完成[环境准备](./preparation.md)章节工作
-- Ubuntu系统为Ubuntu 20.04，且能够正常访问互联网
+- 已完成 [环境准备](./preparation.md) 章节工作
+- Ubuntu 系统为 Ubuntu 20.04，且能够正常访问互联网
 
-1. 设置locale和启用universe软件源
+1. 设置 locale 和启用 universe 软件源
 
    ```bash
    sudo apt update && sudo apt install locales
@@ -184,7 +184,7 @@ Description: TogetheROS Bot
    sudo add-apt-repository universe
    ```
 
-2. 下载gpg密钥文件并添加源列表：
+2. 下载 gpg 密钥文件并添加源列表：
 
    ```bash
    sudo apt update && sudo apt install curl
@@ -204,6 +204,6 @@ Description: TogetheROS Bot
    ```
 
 :::caution
-- **如果您的X86平台已安装1.x版本tros.b，请先使用命令`sudo apt remove tros`删除后再安装2.x版本tros.b**。
-- **关于如何查看tros.b版本号，请查看[FAQs](/docs/08_FAQ/03_applications_and_examples.md)**。
+- **如果您的 X86 平台已安装1.x版本tros.b，请先使用命令 `sudo apt remove tros` 删除后再安装2.x版本tros.b**。
+- **关于如何查看tros.b版本号，请查看 [FAQs](/docs/08_FAQ/03_applications_and_examples.md)**。
 :::

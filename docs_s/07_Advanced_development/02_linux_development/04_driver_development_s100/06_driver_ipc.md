@@ -2,35 +2,35 @@
 sidebar_position: 6
 ---
 
-# IPC模块介绍
+# IPC 模块介绍 {#ipc模块介绍}
 
-IPC（Inter-Processor Communication）模块是用于多核之间的通信，支持同构核和异构核之间的通信，软件上基于buffer-ring进行共享内存的管理，硬件上基于MailBox实现核间中断。IPCF具有多路通道，大数据传输，适用多种平台的特点。RPMSG基于开源协议框架，支持Acore与VDSP的核间通信。
-
-
-
-## IPCF软硬件组件框图
-
-Acore与MCU之间的核间通信，Acore侧主要使用IPCFHAL，MCU侧使用IPCF，其中IPCFHAL是基于IPCF封装了一层接口，用于用户态与内核态的数据传递。
+IPC（Inter-Processor Communication）模块是用于多核之间的通信，支持同构核和异构核之间的通信，软件上基于 buffer-ring 进行共享内存的管理，硬件上基于 MailBox 实现核间中断。IPCF 具有多路通道，大数据传输，适用多种平台的特点。RPMSG 基于开源协议框架，支持 Acore 与 VDSP 的核间通信。
 
 
-![IPCF软硬件组件框图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/linux-ipc.jpg)
+
+## IPCF 软硬件组件框图 {#ipcf软硬件组件框图}
+
+Acore 与 MCU 之间的核间通信，Acore 侧主要使用 IPCFHAL，MCU 侧使用 IPCF，其中 IPCFHAL 是基于 IPCF 封装了一层接口，用于用户态与内核态的数据传递。
 
 
-## IPC典型使用场景
-
-![IPC典型使用场景图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imageipcscen.png)
+![IPCF 软硬件组件框图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/linux-ipc.jpg)
 
 
-IPC典型应用场景有OTA模块、诊断模块、规控、CANHAL等。
+## IPC 典型使用场景 {#ipc典型使用场景}
+
+![IPC 典型使用场景图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imageipcscen.png)
 
 
-## IPC实例分配方案
+IPC 典型应用场景有 OTA 模块、诊断模块、规控、CANHAL 等。
 
-IPC Acore侧实例编号范围为[0-34]，分别用于Acore与MCU通信的实例[0-14]、Acore与VDSP通信的实例[22-24]、Acore与BPU通信的实例[32-34]，其余实例做其它私有用途。Acore与MCU通信可使用实例[0-8]，实例[4-6]默认为客户预留，若用户不需要CANHAL、规控等业务，可以自行修改配置文件。S100中AOCRE与MCU的IPC通信情况可以查阅 [MCU IPC使用指南](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md) 中的IPC 使用情况章节。
 
-### Acore侧配置实例方法
+## IPC 实例分配方案 {#ipc实例分配方案}
 
-Acore侧配置实例可通过设备树文件配置，配置路径为：
+IPC Acore 侧实例编号范围为[0-34]，分别用于 Acore 与 MCU 通信的实例[0-14]、Acore 与 VDSP 通信的实例[22-24]、Acore 与 BPU 通信的实例[32-34]，其余实例做其它私有用途。Acore 与 MCU 通信可使用实例[0-8]，实例[4-6]默认为客户预留，若用户不需要 CANHAL、规控等业务，可以自行修改配置文件。S100 中 AOCRE 与 MCU 的 IPC 通信情况可以查阅 [MCU IPC 使用指南](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md) 中的 IPC 使用情况章节。
+
+### Acore 侧配置实例方法 {#acore侧配置实例方法}
+
+Acore 侧配置实例可通过设备树文件配置，配置路径为：
 
 ```dts
 source/hobot-drivers/kernel-dts/drobot-s100-ipc.dtsi
@@ -66,10 +66,10 @@ ipcfhal_cfg: ipcfhal_cfg {
 
 ### 设备树配置说明
 
-设备树ipcfhal_cfg节点默认配置了一些实例的属性：
+设备树 ipcfhal_cfg 节点默认配置了一些实例的属性：
 - 属性中第一列表示实例编号，必须唯一且在有效范围
-- 属性的第二列表示该实例分配的通道数量，用户可以自行配置，最大值为32个
-- 属性的第三列表示每个通道的缓冲buf的个数，用户可以自行配置，最大值为1024个，但受控制空间大小的限制。属性第四列表示缓冲buf的大小，单位是Bytes，用户可以自行配置，通道个数\*缓冲buf个数\*buf大小需要小于等于0.5MB（目前每个实例预分配了1MB的数据空间，暂不扩增）。
+- 属性的第二列表示该实例分配的通道数量，用户可以自行配置，最大值为 32 个
+- 属性的第三列表示每个通道的缓冲 buf 的个数，用户可以自行配置，最大值为 1024 个，但受控制空间大小的限制。属性第四列表示缓冲 buf 的大小，单位是 Bytes，用户可以自行配置，通道个数\*缓冲 buf 个数\*buf 大小需要小于等于 0.5MB（目前每个实例预分配了 1MB 的数据空间，暂不扩增）。
 
 单个实例的设备树节点如下：
 
@@ -90,7 +90,7 @@ ipc_instance3: ipc_instance3 {
 };
 
 ```
-由于实例5和实例6内部用于测试，外部客户若需要使用，需要自行配置，配置信息如下，不需要改动。
+由于实例 5 和实例 6 内部用于测试，外部客户若需要使用，需要自行配置，配置信息如下，不需要改动。
 
 ```dts
 ipc_instance5: ipc_instance5 {
@@ -124,35 +124,35 @@ ipc_instance6: ipc_instance6 {
 
 **设备树配置注意事项:**
 
-- 实例3~8数据段默认预分配了1MB空间，Acore侧使用0.5MB，MCU侧使用0.5MB，所以通道个数\*缓冲buf个数\*buf大小需要小于等于0.5MB。
-- 实例3~8控制段默认预分配了5KB空间，Acore侧使用2.5KB，MCU侧使用2.5KB，存放环形buf的控制信息和状态信息，所以(缓冲buf个数+2)\*16\*通道个数+8需要小于等于2.5KB。
-- 实例5~6用于地瓜机器人内部测试，用户可按照上面配置，修改设备树节点即可。 // TODO:可以完全放开给到客户
-- 每个实例的通道数量需要小于等于32，缓冲buf个数需要小于等于1024，同时需要满足前两点的不等式。
+- 实例 3~8 数据段默认预分配了 1MB 空间，Acore 侧使用 0.5MB，MCU 侧使用 0.5MB，所以通道个数\*缓冲 buf 个数\*buf 大小需要小于等于 0.5MB。
+- 实例 3~8 控制段默认预分配了 5KB 空间，Acore 侧使用 2.5KB，MCU 侧使用 2.5KB，存放环形 buf 的控制信息和状态信息，所以(缓冲 buf 个数+2)\*16\*通道个数+8 需要小于等于 2.5KB。
+- 实例 5~6 用于地瓜机器人内部测试，用户可按照上面配置，修改设备树节点即可。
+- 每个实例的通道数量需要小于等于 32，缓冲 buf 个数需要小于等于 1024，同时需要满足前两点的不等式。
 - 多个业务使用同一个实例的不同通道或者使用不同实例对传输影响不大，主要是参考buf_size/buf_num是否合适以及业务的开发和维护是否方便。
-- 底层Mailbox中断分配不支持修改。
-- Acore与MCU的通道个数、缓冲buf个数和大小需要保持一致，数据段和控制段的local和remote需要相反。
-- 实例的控制段首地址存储实例是否初始化的状态，可用于判断实例是否初始化，其中Acore默认启动kernel时完成初始化。
-- 若用户需要自行分配数据段和地址段，则需要修改Acore设备树文件、Uboot设备树文件以及MCU配置文件。
+- 底层 Mailbox 中断分配不支持修改。
+- Acore 与 MCU 的通道个数、缓冲 buf 个数和大小需要保持一致，数据段和控制段的 local 和 remote 需要相反。
+- 实例的控制段首地址存储实例是否初始化的状态，可用于判断实例是否初始化，其中 Acore 默认启动 kernel 时完成初始化。
+- 若用户需要自行分配数据段和地址段，则需要修改 Acore 设备树文件、U-Boot 设备树文件以及 MCU 配置文件。
 - 在同一个 channel 中，发送（push）和接收（pop）使用独立的 ring buffer 和中断机制，因此收发操作是相互独立、互不影响的。
 
-## 用户态IPC应用和配置文件的使用方法
+## 用户态 IPC 应用和配置文件的使用方法 {#用户态ipc应用和配置文件的使用方法}
 
-IPC Sample实现Acore与MCU之间的IPC收发通信，展示IPC多实例多通道多线程的使用示例。
+IPC Sample 实现 Acore 与 MCU 之间的 IPC 收发通信，展示 IPC 多实例多通道多线程的使用示例。
 
-![Acore与MCU之间的IPC收发通信](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/sampleframeware.png)
+![Acore 与 MCU 之间的 IPC 收发通信](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/sampleframeware.png)
 
-Sample软件架构图中Acore使用libipcfhal的接口进行数据收发，底层基于ipcf的驱动，MCU直接使用ipcf的接口进行收发。其中由于Acore侧有多套IPC接口，便于区分，分别描述为IPCFHAL、RPMSG、IPCF，MCU侧只有一套IPC接口，因此IPCF在MCU侧文档统一描述为IPC。
+Sample 软件架构图中 Acore 使用 libipcfhal 的接口进行数据收发，底层基于 ipcf 的驱动，MCU 直接使用 ipcf 的接口进行收发。其中由于 Acore 侧有多套 IPC 接口，便于区分，分别描述为 IPCFHAL、RPMSG、IPCF，MCU 侧只有一套 IPC 接口，因此 IPCF 在 MCU 侧文档统一描述为 IPC。
 
 ### 硬件数据流说明
 
-Sample的共享内存数据流和中断信号流
+Sample 的共享内存数据流和中断信号流
 
 
 ![共享内存数据流和中断信号流](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/sampledataflow.png)
 
-Sample中Acore与MCU通过共享内存传输数据，通过mailbox中断通知双方。
+Sample 中 Acore 与 MCU 通过共享内存传输数据，通过 mailbox 中断通知双方。
 
-### Acore侧Sample代码位置与目录结构
+### Acore 侧 Sample 代码位置与目录结构 {#acore侧sample代码位置与目录结构}
 
 **代码路径：**
 ```bash
@@ -183,9 +183,9 @@ root@ubuntu:/app/ipcbox_sample# tree .
 
 ```
 
-### IPC实时性能优化设置
-如果特定场景下需要提高IPC通信的实时性能，可以按照如下几步进行设置，以ipc_instance5为例进行说明。
-1. 首先查找ipc_instance5对应的中断号和中断线程pid
+### IPC 实时性能优化设置 {#ipc实时性能优化设置}
+如果特定场景下需要提高 IPC 通信的实时性能，可以按照如下几步进行设置，以 ipc_instance5 为例进行说明。
+1. 首先查找 ipc_instance5 对应的中断号和中断线程 pid
 ```shell
 #中断号查找：
 root@ubuntu:~# cat /proc/interrupts | grep "mailbox"
@@ -279,7 +279,7 @@ pid 75's current scheduling policy: SCHED_FIFO
 pid 75's current scheduling priority: 99
 ```
 
-5. 中断CPU设置隔离，确保对应CPU专门用于实时任务
+5. 中断 CPU 设置隔离，确保对应 CPU 专门用于实时任务
 ```shell
 #将CPU2进行隔离，需要进入uboot模式下设置
 Hobot$ printenv bootargs
@@ -293,24 +293,24 @@ root@ubuntu:/# cat /sys/devices/system/cpu/isolated
 2
 ```
 
-6. 设置RT内核调度器状态，防止RT任务被强行yield
+6. 设置 RT 内核调度器状态，防止 RT 任务被强行 yield
 ```shell
 root@ubuntu:/# echo -1 > /proc/sys/kernel/sched_rt_runtime_us
 ```
 :::warning 注意事项
-该设置会允许所有RT任务无限制地占用CPU，从而提升系统的实时性能，但也可能导致普通任务无法获得调度机会而被饿死。因此，在使用 -1 时需谨慎。有关RT线程调度的调试，请参考[内核官方文档](https://kernel.org/doc/html/v6.1/scheduler/sched-rt-group.html)
+该设置会允许所有 RT 任务无限制地占用 CPU，从而提升系统的实时性能，但也可能导致普通任务无法获得调度机会而被饿死。因此，在使用 -1 时需谨慎。有关 RT 线程调度的调试，请参考 [内核官方文档](https://kernel.org/doc/html/v6.1/scheduler/sched-rt-group.html)
 :::
 
-### API流程说明
+### API 流程说明 {#api流程说明}
 
-Acore与MCU(IRQ方式)之间API Sample运行流程图
-![Acore与MCU(IRQ方式)之间API Sample运行流程图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/sampleirqapi.png)
+Acore 与 MCU(IRQ 方式)之间 API Sample 运行流程图
+![Acore 与 MCU(IRQ 方式)之间 API Sample 运行流程图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/sampleirqapi.png)
 
-Acore与MCU(POLL方式)之间API Sample运行流程图
-![Acore与MCU(POLL方式)之间API Sample运行流程图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/samplepollapi.png)
+Acore 与 MCU(POLL 方式)之间 API Sample 运行流程图
+![Acore 与 MCU(POLL 方式)之间 API Sample 运行流程图](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/samplepollapi.png)
 
 ### 通路配置
-可以增加Json文件中的通道数量config_num，并增加通道信息，本Sample未支持增加通道的功能，若需要增加通道，需要修改Acore和MCU两侧配置文件。
+可以增加 Json 文件中的通道数量 config_num，并增加通道信息，本 Sample 未支持增加通道的功能，若需要增加通道，需要修改 Acore 和 MCU 两侧配置文件。
 ```json
 {
         "log_level": 0, # 日志等级，可省略
@@ -380,11 +380,11 @@ Acore与MCU(POLL方式)之间API Sample运行流程图
 | `IPCF_HAL_E_TIMEOUT` | 11 | 操作超时 |
 | `IPCF_HAL_E_REINIT` | 12 | 重复初始化 |
 | `IPCF_HAL_E_BUSY` | 13 | 系统繁忙 |
-| `IPCF_HAL_E_CHANNEL_INVALID` | 14 | **数据写入通道状态异常：内核态RingBuffer已达容量上限，导致数据写入操作失败，建议等待1-2ms后重试操作;**<br/>**数据读取通道状态异常：内核态RingBuffer已空，导致数据读取操作失败，建议等待1-2ms后重试操作** |
+| `IPCF_HAL_E_CHANNEL_INVALID` | 14 | **数据写入通道状态异常：内核态 RingBuffer 已达容量上限，导致数据写入操作失败，建议等待 1-2ms 后重试操作;**<br/>**数据读取通道状态异常：内核态 RingBuffer 已空，导致数据读取操作失败，建议等待 1-2ms 后重试操作** |
 
 ### C++ 应用{#IPC_APP}
 
-Acore侧实现了多个应用，用于操作MCU端的外设，这些应用位于`/app/ipcbox_sample`目录下：
+Acore 侧实现了多个应用，用于操作 MCU 端的外设，这些应用位于 `/app/ipcbox_sample` 目录下：
 ```bash
 root@ubuntu:/app/ipcbox_sample# tree -L 1
 .
@@ -396,19 +396,19 @@ root@ubuntu:/app/ipcbox_sample# tree -L 1
 ```
 
 :::tip
-- 应用实际操作的是MCU侧外设，在使用前要确认MCU1是否启动，MCU1的启动可以参考[MCU1 启动](../../../07_Advanced_development/05_mcu_development/01_S1000/01_basic_information.md#start_mcu1)
-- 操作这些外设时，需要确认MCU侧是否将这些外设配置用于透传，可以参考[MCU侧IPCBOX配置](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md#IPCBOX)
+- 应用实际操作的是 MCU 侧外设，在使用前要确认 MCU1 是否启动，MCU1 的启动可以参考 [MCU1 启动](../../../07_Advanced_development/05_mcu_development/01_S1000/01_basic_information.md#start_mcu1)
+- 操作这些外设时，需要确认 MCU 侧是否将这些外设配置用于透传，可以参考 [MCU 侧 IPCBOX 配置](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md#IPCBOX)
 :::
 
 
-#### RunCmd应用
+#### RunCmd 应用 {#runcmd应用}
 
-此sample实现了对读取了ADC chanel的电压。
-1. 开机进入S100后，打开应用目录`/app/ipcbox_sample/ipcbox_runcmd`
+此 sample 实现了对读取了 ADC chanel 的电压。
+1. 开机进入 S100 后，打开应用目录 `/app/ipcbox_sample/ipcbox_runcmd`
 2. 编译：`make`
 3. 运行: `./ipcbox_runcmd`
-4. 出现`Extracted adc data:{"adc_ch":1,"adc_result":628,"adc_mv":276}`的打印则测试通过，其中表示adc对应pin口，adc_mv表示读出来的电压值
-        ```
+4. 出现 `Extracted adc data:{"adc_ch":1,"adc_result":628,"adc_mv":276}` 的打印则测试通过，其中表示 adc 对应 pin 口，adc_mv 表示读出来的电压值
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_runcmd# ./ipcbox_runcmd
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 init success.
         [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch0 [ins] 7 [id] 0 config success.
@@ -417,21 +417,21 @@ root@ubuntu:/app/ipcbox_sample# tree -L 1
         ```
 
 
-#### Uart透传
+#### UART 透传 {#uart透传}
 
 **测试前提**
-在测试前，需要将用到的`Uart`的TX和RX短接。其中S100默认使用的Uart如下:
-| 平台 | Uart id |
+在测试前，需要将用到的 `Uart` 的 TX 和 RX 短接。其中 S100 默认使用的 UART 如下:
+| 平台 | UART id |
 |------|---------|
 | S100 | Uart5  |
 
-测试sample实现了对`Uart`的透传，操作步骤如下：
+测试 sample 实现了对 `Uart` 的透传，操作步骤如下：
 
-1. 开机进入S100后，打开应用目录`cd /app/ipcbox_sample/ipcbox_uart`
+1. 开机进入 S100 后，打开应用目录 `cd /app/ipcbox_sample/ipcbox_uart`
 2. 编译：`make`
 3. 运行: `./ipcbox_uart`
-4. 出现`tx_data and rx_data are identical.`的打印则测试通过, 参考log如下：
-        ```
+4. 出现 `tx_data and rx_data are identical.` 的打印则测试通过, 参考 log 如下：
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_uart# ./ipcbox_uart
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 init success.
         [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 config success.
@@ -447,15 +447,15 @@ root@ubuntu:/app/ipcbox_sample# tree -L 1
         [INFO][hb_ipcf_hal.cpp:553] [channel] cpu2mcu_ins7ch1 [ins] 7 [id] 1 deinit success.
         ```
 
-#### SPI读写测试
+#### SPI 读写测试 {#spi读写测试}
 
-此sample实现了对SPI的回环测试，测试时需要将`SPI3`的MOSI和MISO短接。
+此 sample 实现了对 SPI 的回环测试，测试时需要将 `SPI3` 的 MOSI 和 MISO 短接。
 
-1. 开机进入S100后，打开应用目录`cd /app/ipcbox_sample/ipcbox_spi`
+1. 开机进入 S100 后，打开应用目录 `cd /app/ipcbox_sample/ipcbox_spi`
 2. 编译：`make`
 3. 运行: `./ipcbox_spi`
-4. 出现`SPI write successful, 128 bytes`的打印则测试通过, 参考log如下：
-        ```
+4. 出现 `SPI write successful, 128 bytes` 的打印则测试通过, 参考 log 如下：
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_spi# ./ipcbox_spi -b 3
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch2 [ins] 7 [id] 2 init success.
         [INFO][hb_ipcf_hal.cpp:333] [channel] cpu2mcu_ins7ch2 [ins] 7 [id] 2 config success.
@@ -484,19 +484,19 @@ root@ubuntu:/app/ipcbox_sample# tree -L 1
         ```
 
 :::tip
-IpcBox只实现了对SPI Master的操控，有以下限制
-- 不支持Slave模式
-- MCU侧底层默认使用中断+异步方式，支持同步模式
+IpcBox 只实现了对 SPI Master 的操控，有以下限制
+- 不支持 Slave 模式
+- MCU 侧底层默认使用中断+异步方式，支持同步模式
 - 不支持应用层控制帧长度
 :::
 
-#### I2C测试
-此sample实现了对I2c的detect测试，I2c寄存器的读写
+#### I2C 测试 {#i2c测试}
+此 sample 实现了对 I2C 的 detect 测试，I2C 寄存器的读写
 
-1. 开机进入S100后，打开应用目录`cd /app/ipcbox_sample/ipcbox_i2c`
+1. 开机进入 S100 后，打开应用目录 `cd /app/ipcbox_sample/ipcbox_i2c`
 2. 编译：`make`
 3. 运行: `./ipcbox_i2c` 出现如下参考命令
-        ```
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_i2c# ./ipcbox_i2c
         Usage: ./ipcbox_i2c detect [i2c_channel]
         ./ipcbox_i2c get [i2c_channel] [slave_addr] [reg_addr]
@@ -506,8 +506,8 @@ IpcBox只实现了对SPI Master的操控，有以下限制
         ./ipcbox_i2c set 0 0x50 0x01 0xAA
         ./ipcbox_i2c get 0 0x50 0x01
         ```
-4. 输入`./ipcbox_i2c detect 6` ,探测`I2c6`的设备
-        ```
+4. 输入 `./ipcbox_i2c detect 6` ,探测 `I2c6` 的设备
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_i2c# ./ipcbox_i2c detect 6
         Parsed arguments: operation=detect, channel=6
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch3 [ins] 7 [id] 3 init success.
@@ -523,8 +523,8 @@ IpcBox只实现了对SPI Master的操控，有以下限制
         70: -- -- -- -- -- -- -- --
         [INFO][hb_ipcf_hal.cpp:553] [channel] cpu2mcu_ins7ch3 [ins] 7 [id] 3 deinit success.
         ```
-5. 读取`I2c6` 上，slave地址为`0x13`,寄存器地址为`0x2`
-        ```
+5. 读取 `I2c6` 上，slave 地址为 `0x13`,寄存器地址为 `0x2`
+        ```bash
         root@ubuntu:/app/ipcbox_sample/ipcbox_i2c# ./ipcbox_i2c get 6 0x13 0x2
         Parsed arguments: operation=get, channel=6, slave_addr=0x13, reg_addr=0x2
         [INFO][hb_ipcf_hal.cpp:282] [channel] cpu2mcu_ins7ch3 [ins] 7 [id] 3 init success.
@@ -534,29 +534,29 @@ IpcBox只实现了对SPI Master的操控，有以下限制
         ```
 
 :::tip
-ipcbox只实现了对i2c Master的简单传输，不支持Slave
+ipcbox 只实现了对 i2c Master 的简单传输，不支持 Slave
 
-测试用例中的读写操作都是对8bit 地址的slave做测试，需要根据slave的实际情况更改MCU的IpcBox_I2cGetValue/IpcBox_I2cSetValue,此函数位于MCU的SDK中的Service/HouseKeeping/ipc_box/src/ipc_i2c.c
+测试用例中的读写操作都是对 8bit 地址的 slave 做测试，需要根据 slave 的实际情况更改 MCU 的IpcBox_I2cGetValue/IpcBox_I2cSetValue,此函数位于 MCU 的 SDK 中的Service/HouseKeeping/ipc_box/src/ipc_i2c.c
 :::
 
-### Python应用
+### Python 应用 {#python应用}
 
 **测试前提**
-由于Python应用调用了IpcBox中的Uart，所以与C++的用例类似，在测试前，需要将用到的`Uart`的TX和RX短接。其中S100默认使用的Uart如下:
-| 平台 | Uart id |
+由于 Python 应用调用了 IpcBox 中的 UART，所以与 C++的用例类似，在测试前，需要将用到的 `Uart` 的 TX 和 RX 短接。其中 S100 默认使用的 UART 如下:
+| 平台 | UART id |
 |------|---------|
 | S100 | Uart5  |
 
 :::tip
-- 应用实际操作的是MCU侧外设，在使用前要确认MCU1是否启动，MCU1的启动可以参考[MCU1 启动](../../../07_Advanced_development/05_mcu_development/01_S1000/01_basic_information.md#start_mcu1)
-- 操作这些外设时，需要确认MCU侧是否将这些外设配置用于透传，可以参考[MCU侧IPCBOX配置](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md#IPCBOX)
+- 应用实际操作的是 MCU 侧外设，在使用前要确认 MCU1 是否启动，MCU1 的启动可以参考 [MCU1 启动](../../../07_Advanced_development/05_mcu_development/01_S1000/01_basic_information.md#start_mcu1)
+- 操作这些外设时，需要确认 MCU 侧是否将这些外设配置用于透传，可以参考 [MCU 侧 IPCBOX 配置](../../../07_Advanced_development/05_mcu_development/01_S100/08_mcu_ipc.md#IPCBOX)
 :::
 
 
-S100提供Python库文件使用Ipc，其原理为通过pybind11调用C++接口，函数名与宏定义等两端保持一致。
+S100 提供 Python 库文件使用 Ipc，其原理为通过 pybind11 调用 C++接口，函数名与宏定义等两端保持一致。
 
 1. 包的导入
-```
+```python
 import pyhbipchal as pyipc
 import pyhbipchal_utils as ipc_utils
 from ipcbox_packet import ipcbox_packet
@@ -575,7 +575,7 @@ from ipcbox_packet import ipcbox_packet
 
 3. 示例
 
-测试python库的效果与C++提供的接口是否一致
+测试 python 库的效果与 C++提供的接口是否一致
 ```bash
 root@ubuntu:/app/pyhbipchal_sample# python pyhbipchal_test.py
 Library version: 1.0.0
@@ -663,7 +663,7 @@ rx_data(32)
 
 ```
 
-测试pyhbipchal_utils包的IPC通信功能是否正常。
+测试 pyhbipchal_utils 包的 IPC 通信功能是否正常。
 
 ```bash
 root@ubuntu:/app/pyhbipchal_sample# python pyhbipchal_utils_test.py
@@ -703,45 +703,45 @@ Extracted data content (hex):
 37 20 30 20 31 32 33 34 35 36 37 38 39 20 31 30
 ```
 
-## Acore与MCU的传输流程
+## Acore 与 MCU 的传输流程 {#acore与mcu的传输流程}
 
-Acore与MCU IPC通信使用MCU MDMA将数据在DDR与MCU SRAM之间搬运，MCU发送数据到Acore的流程中，MCU先使用MDMA将数据从SRAM搬运到DDR，再发送中断通知， Acore发送数据到MCU的流程中，MCU收到中断通知后，使用MDMA将数据从DDR搬运到SRAM。
+Acore 与 MCU IPC 通信使用 MCU MDMA 将数据在 DDR 与 MCU SRAM 之间搬运，MCU 发送数据到 Acore 的流程中，MCU 先使用 MDMA 将数据从 SRAM 搬运到 DDR，再发送中断通知， Acore 发送数据到 MCU 的流程中，MCU 收到中断通知后，使用 MDMA 将数据从 DDR 搬运到 SRAM。
 
-### MCU发送数据到Acore
+### MCU 发送数据到 Acore {#mcu发送数据到acore}
 
-![MCU发送数据到Acore](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imager52a78.png)
+![MCU 发送数据到 Acore](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imager52a78.png)
 
-### Acore发送数据到MCU
+### Acore 发送数据到 MCU {#acore发送数据到mcu}
 
-![Acore发送数据到MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imagea78r52.png)
+![Acore 发送数据到 MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imagea78r52.png)
 
-### IPCFHAL接口使用序列
+### IPCFHAL 接口使用序列 {#ipcfhal接口使用序列}
 
-![Acore发送数据到MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imageipcfhalapi.png)
+![Acore 发送数据到 MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/02_linux_development/driver_development_s100/imageipcfhalapi.png)
 
-IPCFHAL在Acore与MCU通信时，MCU侧用户使用IPCF接口。
+IPCFHAL 在 Acore 与 MCU 通信时，MCU 侧用户使用 IPCF 接口。
 
-### IPCFHAL使用注意事项
+### IPCFHAL 使用注意事项 {#ipcfhal使用注意事项}
 
-- ipcfhal同一个通道不支持多进程；若使用多线程收发，收发时序和逻辑需要用户保障。
-- MCU侧SRAM fifo 太小仅用于内部使用。出于节省SRAM的角度，客户可以使用DDR方案。
-- Acore侧每个实例的中断对应的优先级不可配置，MCU可配置。
-- 若应用对系统调度延时的波动比较敏感，可调整应用程序的调度策略为SCHED_FIFO。
+- ipcfhal 同一个通道不支持多进程；若使用多线程收发，收发时序和逻辑需要用户保障。
+- MCU 侧 SRAM fifo 太小仅用于内部使用。出于节省 SRAM 的角度，客户可以使用 DDR 方案。
+- Acore 侧每个实例的中断对应的优先级不可配置，MCU 可配置。
+- 若应用对系统调度延时的波动比较敏感，可调整应用程序的调度策略为 SCHED_FIFO。
 
-### IPCFHAL调试方法
+### IPCFHAL 调试方法 {#ipcfhal调试方法}
 
 #### 调试日志
 
-IPCFHAL及底层的IPCF、Mailbox驱动都提供了较完整的log信息，若有调试问题，可查看log输出，帮助定位问题。
+IPCFHAL 及底层的 IPCF、Mailbox 驱动都提供了较完整的 log 信息，若有调试问题，可查看 log 输出，帮助定位问题。
 
 #### error code (api 返回值)
 
-IPCFHAL定义了一些error code，覆盖了常见的错误类型，可使用接口：hb_ipcfhal_trans_err将error code转换为错误描述。
+IPCFHAL 定义了一些 error code，覆盖了常见的错误类型，可使用接口：hb_ipcfhal_trans_err 将 error code 转换为错误描述。
 
-## sysfs调试节点(Acore侧)
+## sysfs 调试节点(Acore 侧) {#sysfs调试节点acore侧}
 
-### statistic调试节点
-打印统计的通信信息，包括pkg，pkg_len，err_acq，err_shm_tx，err_cb。
+### statistic 调试节点 {#statistic调试节点}
+打印统计的通信信息，包括 pkg，pkg_len，err_acq，err_shm_tx，err_cb。
 
 #### 【节点路径】
 ```bash
@@ -764,7 +764,7 @@ struct ipc_statistic_t {
 };
 ```
 #### 【节点使用】
-```
+```text
 //方法一：直接操作sys节点
 //通道完成初始化，未收发数据时, enable
 echo 0 > /sys/kernel/debug/ipcdrv-ins-5/statistic
@@ -802,8 +802,8 @@ DataLink:
 ```
 
 
-### tsdump调试节点
-以channel为单位，收发数据时打印时间戳。
+### tsdump 调试节点 {#tsdump调试节点}
+以 channel 为单位，收发数据时打印时间戳。
 
 #### 【节点路径】
 ```bash
@@ -849,8 +849,8 @@ tsdump: 0
 libipcfhal-test: TestBody() [2329] info :
 tsdump: 0
 ```
-### wdump调试节点
-以channel为单位，打印发送的数据。
+### wdump 调试节点 {#wdump调试节点}
+以 channel 为单位，打印发送的数据。
 
 #### 【节点路径】
 ```bash
@@ -895,11 +895,11 @@ wdump: 0
 libipcfhal-test: TestBody() [2404] info :
 wdump: 0
 ```
-### rdump调试节点
-以channel为单位，打印接收的数据。
+### rdump 调试节点 {#rdump调试节点}
+以 channel 为单位，打印接收的数据。
 
 #### 【节点路径】
-```
+```text
 //ins-X表示insid，若insid是5，则为ins-5
 /sys/kernel/debug/ipcdrv-ins-5/rdump
 ```
@@ -942,8 +942,8 @@ libipcfhal-test: TestBody() [2479] info :
 rdump: 0
 ```
 
-### dumplen调试节点
-以channel为单位，配置dump数据长度。
+### dumplen 调试节点 {#dumplen调试节点}
+以 channel 为单位，配置 dump 数据长度。
 【节点路径】
 ```bash
 //ins-X表示insid，若insid是5，则为ins-5

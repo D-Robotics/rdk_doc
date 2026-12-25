@@ -16,7 +16,7 @@ sample_codec 是一个用于编解码视频的示例程序。它可以根据配�
 
 - 代码位置 `/app/multimedia_samples/sample_codec`
 - 目录结构
-```
+```text
 sample_codec/
 ├── 1280x720_NV12.yuv
 ├── 1920x1080_NV12.yuv
@@ -41,7 +41,7 @@ sample_codec/
 执行程序 `./sample_codec -h` 可以获得帮助信息：
 
 ### 程序参数选项说明
-```
+```bash
 ./sample_codec -h
 Usage: sample_codec -f config_file [-e encode_option] [-d decode_option] [-v] [-h]
 Options:
@@ -81,33 +81,33 @@ Examples:
 
 - 默认使用 `codec_config.ini` 中的配置项启动编解码（默认使能一路 H264 编码：`encode_streams = 0x1`），执行程序时不需要带任何参数：
 
-  ```
+  ```bash
   ./sample_codec
   ```
 
 - 启动指定的编码流（在 `codec_config.ini` 中定义）：
 
-  ```
+  ```bash
   ./sample_codec -e 0x1  # 启动 venc_stream1
   ./sample_codec -e 0x3  # 启动 venc_stream1 和 venc_stream2
   ```
 
 - 启动指定的解码流（在 `codec_config.ini` 中定义）：
 
-  ```
+  ```bash
   ./sample_codec -e 0 -d 0x1 # 关闭编码，启动 vdec_stream1
   ./sample_codec -e 0 -d 0x3  # 关闭编码，启动 vdec_stream1 和 vdec_stream2
   ```
 
 - 启用详细模式以获取更多日志信息：
 
-  ```
+  ```bash
   ./sample_codec -v
   ```
 
 - 显示帮助信息：
 
-  ```
+  ```bash
   ./sample_codec -h
   ```
 
@@ -117,7 +117,7 @@ Examples:
 
 其中编码参数选项说明如下：
 
-```
+```text
 [encode]
 ; 启用编码 , 按位运算
 ; 0x0 表示不启用编码
@@ -173,7 +173,7 @@ output = 1920x1080.yuv
 - **input**: 输入图像文件，仅支持 NV12 格式的 yuv 图像。一个文件中可以连续存放多帧图像，编码时会顺序、循环读取每一帧图像。
 - **output**: 输出编码后的视频文件。
 - **frame_num**: 要编码的视频帧数。如果输入图像文件中的图像帧数少于本参数的值，编码时会循环读取图像文件，直到达到或超过 frame_num 指定的帧数。
-- **performance_test**: 指定是否运行性能测试的流程，与正常流程的区别是，性能测试流程会预先从文件中读取视频帧，存储到外部buffer中。
+- **performance_test**: 指定是否运行性能测试的流程，与正常流程的区别是，性能测试流程会预先从文件中读取视频帧，存储到外部 buffer 中。
 - **profile**： profile, level, tier 配置。
   - h264 支持 baseline/main/high Profiles Level @ L5.2 ( 即最大 high@L5.2)。
   - h265 支持 main/main still picture profile @ L5.1 High Tier。
@@ -195,7 +195,7 @@ output = 1920x1080.yuv
 以配置文件中使能（ encode_streams = 0x1 ）的第一路 H264 编码为例。
 
 
-```
+```bash
 ./sample_codec
 Config file: codec_config.ini
 encode_streams: 0x1

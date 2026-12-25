@@ -496,7 +496,7 @@ The multi-stream decoding scenario is shown below. Scenario 0 is a simple file-i
 
 **Answer:**
 
-```
+```text
 // The "+" part is information inserted by the user
 uint8_t uuid[] = "dc45e9bd-e6d948b7-962cd820-d923eeef+HorizonAI";
 hb_u32 length = sizeof(uuid)/sizeof(uuid[0]);
@@ -612,7 +612,7 @@ Currently, based on user requirements, the default color range mode in VUI infor
 
 In multi-stream encoding scenarios, a specific stream can be assigned high priority for preferential processing to achieve minimal latency. This is done by setting the `priority` parameter of the low-latency encoding task to 31 (high priority). Example:
 
-```
+```text
 media_codec_context_t context;
 context.priority = PRIO_31;
 ```
@@ -1457,7 +1457,7 @@ Submit a buffer requiring processing into MediaCodec.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 
 #include "hb_media_error.h"
@@ -1768,7 +1768,7 @@ Retrieve parameters of the long-term reference frame mode, applicable to H.264/H
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 
@@ -3090,7 +3090,7 @@ Retrieve user data from the decoded stream. This function applies to H.264/H.265
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 static int check_and_init_test(MediaCodecTestContext *ctx) {
@@ -3914,7 +3914,7 @@ Retrieves JPEG encoding parameters, applicable to JPEG.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 int main(int argc, char *argv[])
@@ -4038,7 +4038,7 @@ Obtains the file descriptor (fd) of the device node, which can be used with the 
 
 **Example Code**
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 
@@ -4310,7 +4310,7 @@ Sets VIO camera information. This parameter is static and applicable to H.264/H.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 typedef struct _media_codec_context {
@@ -4384,7 +4384,7 @@ Currently, during video encoding, the default color range in the header informat
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 typedef enum ENC_CONFIG_MESSAGE {
@@ -4690,7 +4690,7 @@ Retrieves 3DNR parameters, which are dynamic parameters applicable to H.265.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 typedef enum ENC_CONFIG_MESSAGE {
@@ -5058,7 +5058,7 @@ Register the audio encoder, applicable for Audio.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 #include "include/aac.h"
@@ -5149,7 +5149,7 @@ Register the audio decoder, applicable for Audio.
 
 【Example Code】
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 #include "include/aac.h"
@@ -5339,7 +5339,7 @@ Defines the internal operational states of the Media codec.
 
 **[Definition]**
 
-```
+```c
 typedef enum _media_codec_state {
     MEDIA_CODEC_STATE_NONE = -1,
     MEDIA_CODEC_STATE_UNINITIALIZED,
@@ -5361,7 +5361,7 @@ Defines the codec IDs supported by MediaCodec.
 
 **[Definition]**
 
-```
+```c
 typedef enum _media_codec_id {
     MEDIA_CODEC_ID_NONE = -1,
     /* Video Codecs */
@@ -5414,7 +5414,7 @@ Defines the bitrate control modes for video. Currently, only H.264/H.265 and MJP
 
 **Definition**
 
-```
+```c
 typedef enum _mc_video_rate_control_mode {
     MC_AV_RC_MODE_NONE = -1,
     MC_AV_RC_MODE_H264CBR,
@@ -5440,7 +5440,7 @@ Defines the adjustable parameter set under H.264 CBR (Constant Bitrate) control 
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h264_cbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5470,7 +5470,7 @@ Defines the adjustable parameter set under H.264 VBR (Variable Bitrate) control 
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h264_vbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5487,7 +5487,7 @@ Defines the adjustable parameter set under H.264 AVBR (Adaptive Variable Bitrate
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h264_avbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5517,7 +5517,7 @@ Defines the adjustable parameter set under H.264 FixQP (Fixed Quantization Param
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h264_fix_qp_params {
     hb_u32 intra_period;
     hb_u32 frame_rate;
@@ -5535,7 +5535,7 @@ Defines the adjustable parameter set under H.264 QPMAP control mode.
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h264_qp_map_params {
     hb_u32 intra_period;
     hb_u32 frame_rate;
@@ -5552,7 +5552,7 @@ Defines the adjustable parameter set under H.265 CBR (Constant Bitrate) control 
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h265_cbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5582,7 +5582,7 @@ Defines the adjustable parameter set under H.265 VBR (Variable Bitrate) control 
 
 **Definition**
 
-```
+```c
 typedef struct _mc_h265_vbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5597,7 +5597,7 @@ typedef struct _mc_h265_vbr_params {
 
 Defines the adjustable parameter set under H.265 AVBR (Adaptive Variable Bitrate) control mode.【Definition】
 
-```
+```c
 typedef struct _mc_h265_avbr_params {
     hb_u32 intra_period;
     hb_u32 intra_qp;
@@ -5627,7 +5627,7 @@ Defines the adjustable parameter set for H.265 under FixQP rate control mode.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_h265_fix_qp_params {
     hb_u32 intra_period;
     hb_u32 frame_rate;
@@ -5645,7 +5645,7 @@ Defines the adjustable parameter set for H.265 under QPMAP rate control mode.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_h265_qp_map_params {
     hb_u32 intra_period;
     hb_u32 frame_rate;
@@ -5662,7 +5662,7 @@ Defines the adjustable parameter set for MJPEG under FixQP rate control mode.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_mjpeg_fix_qp_params {
     hb_u32 frame_rate;
     hb_u32 quality_factor;
@@ -5677,7 +5677,7 @@ Defines the data structure for a custom GOP structure table.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_video_custom_gop_pic_params {
     hb_u32 pic_type;
     hb_s32 poc_offset;
@@ -5697,7 +5697,7 @@ Defines internal status information of the media codec.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_inter_status {
     hb_u32 cur_input_buf_cnt;
     hb_u64 cur_input_buf_size;
@@ -5720,7 +5720,7 @@ Defines the context of the Media codec.
 
 【Definition】
 
-```
+```c
 typedef struct _media_codec_context {
     media_codec_id_t codec_id;
     hb_bool encoder;
@@ -5744,7 +5744,7 @@ Defines encoding parameters for the video encoder. Supported video encoder types
 
 【Definition】
 
-```
+```c
 typedef struct _mc_video_codec_enc_params {
     hb_s32 width, height;
     mc_pixel_format_t pix_fmt;
@@ -5776,7 +5776,7 @@ Defines decoding parameters for the video decoder. Supported video decoder types
 
 【Definition】
 
-```
+```c
 typedef struct _mc_video_codec_dec_params {
     mc_av_stream_feeding_mode_t feed_mode;
     mc_pixel_format_t pix_fmt;
@@ -5801,7 +5801,7 @@ Defines the encoding parameters for an audio codec.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_audio_codec_enc_params {
     hb_u32 bit_rate;
     hb_s32 frame_size;
@@ -5823,7 +5823,7 @@ Defines the decoding parameters for an audio codec.
 
 【Definition】
 
-```
+```c
 typedef struct _mc_audio_codec_dec_params {
     mc_av_stream_feeding_mode_t feed_mode;
     hb_s32 packet_buf_size;
@@ -5886,7 +5886,7 @@ The sample code is located at `source/hobot-sp-samples/debian/app/multimedia_dem
 
 Directory structure:
 
-```
+```text
 ├── README.md
 └── sample_venc_vdec
     ├── input_3840x2160_yuv420p.h264
@@ -5917,14 +5917,14 @@ After installing the `hobot-sp-samples_*.deb` package on the board, the `codec_d
 
 This sample primarily depends on API header files provided by `libmm`:
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 ```
 
 Compilation dependencies include the following libraries:
 
-```
+```text
 LIBS += -lpthread -ldl -lhbmem -lalog  -lmultimedia
 LIBS += -lavformat -lavcodec -lavutil -lswresample
 ```
@@ -5933,7 +5933,7 @@ Compilation command:
 
 On the board, navigate to `/app/multimedia_demo/codec_demo/sample_venc_vdec` and run:
 
-```
+```bash
 make
 ```
 
@@ -5977,7 +5977,7 @@ Required resources may include:
 ###### Help Menu
 
 Run `./sample_codec --help` to display the help menu as follows:
-```
+```text
 Usage: ./sample_codec
         -m --samplemode sample mode, default encoder, {0-encoder, 1-decoder}
         -c --codecid codec id, default h264, {0-h264, 1-h265, 2-mjpeg, 3-jpeg}
@@ -5994,37 +5994,37 @@ Usage: ./sample_codec
 
 Prepare input source: place the test file (e.g., `input_3840x2160_nv12.yuv`) in the current directory, or specify the file path using `-i`.Encode a YUV image sequence with resolution 3840x2160 into an H264 video bitstream:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec
 ```
 
 Encode a YUV image sequence with resolution 1920x1080 into an H265 video bitstream:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -c 1 -w 1920 -h 1080
 ```
 
 Encode a single YUV image with resolution 1920x1088 into a JPG image:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -c 3 -w 1920 -h 1088
 ```
 
 Encode two YUV image sequences with resolution 3840x2160 into H265 videos:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -c 1 -n 2
 ```
 
 Encode four YUV image sequences with resolution 1920x1080 into H265 videos:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -c 1 -w 1920 -h 1080 -n 4
 ```
 
 VPU CROP read and encode: Read input data of size 1920x1300 (image dimensions not aligned as required) according to the crop region `{x=200, y=300, w=1280, h=720}` and encode it into an H265 video:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -c 1 -w 1920 -h 1300
 ```
 
@@ -6062,7 +6062,7 @@ Sample code is located under `source/hobot-sp-samples/debian/app/multimedia_demo
 
 Directory structure:
 
-```
+```text
 ├── README.md
 └── sample_venc_vdec
     ├── input_3840x2160_yuv420p.h264
@@ -6093,14 +6093,14 @@ After installing the `hobot-sp-samples_*.deb` package on the board, the `codec_d
 
 This sample primarily depends on API header files provided by `libmm`:
 
-```
+```c
 #include "hb_media_codec.h"
 #include "hb_media_error.h"
 ```
 
 Compilation requires the following libraries:
 
-```
+```text
 LIBS += -lpthread -ldl -lhbmem -lalog  -lmultimedia
 LIBS += -lavformat -lavcodec -lavutil -lswresample
 ```
@@ -6109,7 +6109,7 @@ Compilation command:
 
 On the board, navigate to `/app/multimedia_demo/codec_demo/sample_venc_vdec` and run:
 
-```
+```bash
 make
 ```
 
@@ -6152,7 +6152,7 @@ Required resources may include:
 
 ###### Help Menu
 
-```
+```text
 Usage: ./sample_codec
         -m --samplemode sample mode, default encoder, {0-encoder, 1-decoder}
         -c --codecid codec id, default h264, {0-h264, 1-h265, 2-mjpeg, 3-jpeg}
@@ -6171,19 +6171,19 @@ Prepare input sources: place test files (e.g., `input_3840x2160_nv12.h264`) in t
 
 Decode one H264 video stream with resolution 3840x2160 into YUV images:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -m 1
 ```
 
 Decode one H265 video stream with resolution 1920x1080 into YUV images:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -m 1 -c 1 -w 1920 -h 1080
 ```
 
 Decode one JPG image with resolution 1920x1088 into a YUV image:
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -m 1 -c 3 -w 1920 -h 1088
 ```
 
@@ -6194,7 +6194,7 @@ Decode two H264 video streams with resolution 3840x2160 into YUV images:
 
 Decode four 1920x1080 h265 video streams and generate YUV image files.
 
-```
+```text
 /app/multimedia_demo/codec_demo/sample_venc_vdec/sample_codec -m 1 -c 1 -n 4 -w 1920 -h 1080
 ```
 

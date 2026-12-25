@@ -236,7 +236,7 @@ int xxxx_pinmux_select(void)
 
 If the CONFIG_DEBUG_FS option of Linux Kernel is enabled in the kernel configuration and the debugfs file system is mounted,
 
-```
+```bash
 mount -t debugfs none /sys/kernel/debug
 ```
 

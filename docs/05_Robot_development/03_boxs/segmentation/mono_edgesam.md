@@ -10,7 +10,7 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-mono_edgesam package 是基于 [EdgeSAM](https://github.com/chongzhou96/EdgeSAM) 量化部署的使用示例。图像数据来源于本地图片回灌和订阅到的image msg。SAM 依赖检测框输入进行分割, 并分割检测框中的目标, 无需指定目标的类别信息, 仅需提供框。最终将算法信息通过话题发布, 同时在Web页面渲染可视化。
+mono_edgesam package 是基于 [EdgeSAM](https://github.com/chongzhou96/EdgeSAM) 量化部署的使用示例。图像数据来源于本地图片回灌和订阅到的 image msg。SAM 依赖检测框输入进行分割, 并分割检测框中的目标, 无需指定目标的类别信息, 仅需提供框。最终将算法信息通过话题发布, 同时在 Web 页面渲染可视化。
 
 本示例中, 我们提供了两种部署展示方式:
 - 固定框分割：固定了检测框（图片中央）用以分割。
@@ -24,8 +24,8 @@ mono_edgesam package 是基于 [EdgeSAM](https://github.com/chongzhou96/EdgeSAM)
 
 | 平台                  | 运行方式     | 示例功能                                                     |
 | --------------------- | ------------ | ------------------------------------------------------------ |
-| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | · 启动MIPI/USB摄像头/本地回灌, 推理渲染结果在Web显示/保存在本地 |
-| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | · 启动MIPI/USB摄像头/本地回灌, 推理渲染结果在Web显示/保存在本地 |
+| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | · 启动 MIPI/USB 摄像头/本地回灌, 推理渲染结果在 Web 显示/保存在本地 |
+| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | · 启动 MIPI/USB 摄像头/本地回灌, 推理渲染结果在 Web 显示/保存在本地 |
 
 ## 算法信息
 
@@ -36,19 +36,19 @@ mono_edgesam package 是基于 [EdgeSAM](https://github.com/chongzhou96/EdgeSAM)
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 22.04 系统镜像。
 
-2. RDK已成功安装TogetheROS.Bot。
+2. RDK 已成功安装TogetheROS.Bot。
 
 ## 使用介绍
 
-package对外发布包含语义分割和目标检测信息的算法msg, 用户可以订阅 "/perception/segmentation/edgesam" 话题用于应用开发。
+package 对外发布包含语义分割和目标检测信息的算法 msg, 用户可以订阅 "/perception/segmentation/edgesam" 话题用于应用开发。
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
-**mipi摄像头发布图片**
+**mipi 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 
@@ -69,7 +69,7 @@ ros2 launch mono_edgesam sam.launch.py
 
 </Tabs>
 
-**使用usb摄像头发布图片**
+**使用 usb 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 
@@ -115,9 +115,9 @@ ros2 launch mono_edgesam sam.launch.py
 
 **使用回灌工具发布图片**
 
-package初始化后, 在运行终端输出如下信息：
+package 初始化后, 在运行终端输出如下信息：
 
-```
+```text
 [INFO] [launch]: All log files can be found below /root/.ros/log/2025-07-28-19-51-28-488985-ubuntu-107175
 [INFO] [launch]: Default logging verbosity is set to INFO
 mono_edgesam basic_path is  /root/install/lib/mono_edgesam/config
@@ -208,22 +208,22 @@ webserver has launch
 [mono_edgesam-3] [WARN] [1753703494.973585807] [mono_edgesam]: Smart fps: 11.00, pre process time ms: 13, infer time ms: 82, post process time ms: 40
 ```
 
-示例中推理的结果会渲染到Web上, 在PC端的浏览器输入http://IP:8000 即可查看图像和算法渲染效果（IP为RDK的IP地址）, 打开界面右上角设置, 选中”Full Image Segmentation“选项, 可以显示渲染效果。
+示例中推理的结果会渲染到 Web 上, 在 PC 端的浏览器输入 http://IP:8000 即可查看图像和算法渲染效果（IP 为 RDK 的 IP 地址）, 打开界面右上角设置, 选中”Full Image Segmentation“选项, 可以显示渲染效果。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/render_sam.png)
 
 ## 进阶使用
 
-如需调整检测框大小, 可参考下面方法验证。更重要的是可以通过上游检测节点检测结果作为sam输入。
+如需调整检测框大小, 可参考下面方法验证。更重要的是可以通过上游检测节点检测结果作为 sam 输入。
 
-运行sam, 取消固定框模式 sam_is_regular_box:=0
+运行 sam, 取消固定框模式 sam_is_regular_box:=0
 ```shell
 ros2 launch mono_edgesam sam.launch.py sam_is_regular_box:=0
 ```
 
-在另一个终端发布ai话题。
+在另一个终端发布 ai 话题。
 ```shell
 ros2 topic pub /hobot_dnn_detection ai_msgs/msg/PerceptionTargets '{"targets": [{"rois": [{"rect": {"x_offset": 160, "y_offset": 120, "width": 320, "height": 240}, "type": "anything"}]}] }'
 ```
 
-说明：这里发布的话题名为"/hobot_dnn_detection", 检测框坐标起点(160, 120), 宽度320, 高度240。这里检测框起止点, 应该不超过输入图像的大小, 在实际使用中需留意。
+说明：这里发布的话题名为"/hobot_dnn_detection", 检测框坐标起点(160, 120), 宽度 320, 高度 240。这里检测框起止点, 应该不超过输入图像的大小, 在实际使用中需留意。

@@ -33,7 +33,7 @@ Before installing TogetheROS, confirm your system version and download the lates
 
 :::caution Attention
 - **tros.b version 2.x only supports system images of version 2.x; [tros.b version 1.x](https://developer.d-robotics.cc/api/v1/fileData/TogetherROS/index.html) only supports system version 1.x.**
-- **If you are using a system image of version 1.x, you must [upgrade your system](./preparation) to version 2.x.**
+- **If you are using a system image of version 1.x, you must [upgrade your system](./preparation.md) to version 2.x.**
 - **For instructions on checking system and tros.b versions and further details, please see the [FAQs](../../08_FAQ/03_applications_and_examples.md).**
 :::
 
@@ -158,7 +158,7 @@ You can see that the current tros.b version has been upgraded to version 2.2.0.
 
 :::caution Note
 - The displayed `Version` number indicates the actual installed version of `tros.b`. This example illustrates version `2.2.0`.
-- For detailed release information about `tros.b`, see the [Release Notes](./changelog).
+- For detailed release information about `tros.b`, see the [Release Notes](./changelog.md).
 :::
 
 </TabItem>

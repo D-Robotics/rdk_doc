@@ -10,7 +10,7 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ``` -->
 
-### Q1: The downloaded Visual Studio Code application won't open?
+## Q1: The downloaded Visual Studio Code application won't open?
 
 <!-- <Tabs groupId="accessory">
 <TabItem value="rdk_s600" label="rdk_s600"> -->

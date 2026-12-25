@@ -11,10 +11,10 @@ In the S100 MCU, GPIOs are organized into four IO groups, namely three PORTs: GP
 
 | ISR Function | IRQ | IRQ Define           | Description |
 | :----------- | :-- | :------------------- | :---------- |
-| Gpio0_ExtIsr | 68  | MCUSYS_GPIO0_INTR    | Gpio Mode   |
-| Gpio1_ExtIsr | 69  | MCUSYS_GPIO1_INTR    | Gpio Mode   |
-| Gpio2_ExtIsr | 70  | MCUSYS_GPIO2_INTR    | Gpio Mode   |
-| Gpio3_ExtIsr | 361 | AON_WAKEUP_GPIO_INTR | Gpio Mode   |
+| Gpio0_ExtIsr | 68  | MCUSYS_GPIO0_INTR    | GPIO Mode   |
+| Gpio1_ExtIsr | 69  | MCUSYS_GPIO1_INTR    | GPIO Mode   |
+| Gpio2_ExtIsr | 70  | MCUSYS_GPIO2_INTR    | GPIO Mode   |
+| Gpio3_ExtIsr | 361 | AON_WAKEUP_GPIO_INTR | GPIO Mode   |
 
 ### Port Configuration
 
@@ -359,7 +359,7 @@ D-Robotics:/$ gpio_interrupt on
 
 Connect one end of a jumper wire to the two GPIO pins shown in the figure below, and connect the other end to ground.
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_mcu_gpio_interrupt.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/hardware_interface/image-rdk_s100_mcu_gpio_interrupt.png)
 
 If the serial port prints the following, it indicates that the GPIO interrupt was triggered successfully.
 

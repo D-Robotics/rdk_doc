@@ -8,7 +8,7 @@ sidebar_position: 11
 RTSP 流解码示例是一个位于 `/app/pydev_demo/08_decode_rtsp_stream/` 中的 **Python 接口** 开发代码示例，用于演示如何从 RTSP 视频流获取 H.264/H.265 码流，通过硬件解码、视频处理和 BPU 推理，实现实时视频解码和目标检测功能。该示例展示了完整的视频处理流水线，包括 RTSP 流接收、硬件解码、视频处理、推理和结果显示。
 
 ## 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_runing.png)
 
 ## 硬件准备
 
@@ -17,13 +17,13 @@ RTSP 流解码示例是一个位于 `/app/pydev_demo/08_decode_rtsp_stream/` 中
 2. 通过 HDMI 线连接显示器和开发板
 3. 连接网线到开发板
 4. 连接电源线
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_hw_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/08_decode_rtsp_stream/` 位置，可以看到 RTSP 流解码示例包含以下文件：
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# tree
 .
 ├── 1080P_test.h264
@@ -51,7 +51,7 @@ python3 decode_rtsp_stream.py -u rtsp://127.0.0.1/1080P_test.h264 -d 1 -a 1
 ```
 运行后，程序会连接 RTSP 流媒体服务器，解码视频流并进行目标检测，结果会通过 HDMI 显示：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream#./live555MediaServer &
         version 1.01 (LIVE555 Streaming Media library version 2020.07.09).
 Play streams from this server using the URL
@@ -104,7 +104,7 @@ cp /opt/tros/humble/lib/hobot_codec/config/1920x1080.h265 /app/pydev_demo/08_dec
 python3 decode_rtsp_stream.py -u rtsp://127.0.0.1/1920x1080.h265 -d 1
 ```
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# systemctl stop lightdm
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# ./live555MediaServer &
 [1] 4030
@@ -166,7 +166,7 @@ Plane 0:
 
 ### 示例程序参数选项说明
 RTSP 流解码示例支持以下命令行参数：
-```
+```bash
 # 基本用法
 python3 decode_rtsp_stream.py [-u <rtsp_url>] [-d] [-a]
 
@@ -207,13 +207,13 @@ RTSP 流解码示例稍微有点复杂，需要配合 rtsp 服务器   并且代
         后处理并绘制检测结果
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_software_arch.png)
 </center>
 
 ### API 流程说明
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_api_flow.png)
 </center>
 
 ### FAQ

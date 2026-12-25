@@ -24,7 +24,7 @@ Before adding a new screen driver, the following information needs to be determi
 
 Taking the `JC050HD134` screen as an example, the following information can be derived from the configuration provided by the manufacturer:
 
-```
+```bash
 #define Width 720
 #define Height 1280
 
@@ -47,7 +47,7 @@ The following modifications are based on `panel-jc-050hd134.c`.
 Modify the `name` attribute in `panel_simple_dsi_driver` to `panel-jc-050hd134`:
 
 
-```
+```text
 static struct mipi_dsi_driver panel_simple_dsi_driver = {
 	.driver =
 		{
@@ -62,7 +62,7 @@ static struct mipi_dsi_driver panel_simple_dsi_driver = {
 
 Modify the `drm_display_mode` structure:
 
-```
+```text
 static const struct drm_display_mode jc_050hd134_mode = { // Change structure name to jc_050hd134_mode
     .clock       = 65000, // Pixel clock in kHz, calculated by: fps * (htotal + vtotal)
     .hdisplay    = 720, // Horizontal display area width
@@ -78,7 +78,7 @@ static const struct drm_display_mode jc_050hd134_mode = { // Change structure na
 ```
 
 Modify the `panel_desc_dsi` structure as follows:
-```
+```text
 static const struct panel_desc_dsi jc_050hd134 = { // Rename structure to jc_050hd134
     .desc =
     {
@@ -101,7 +101,7 @@ static const struct panel_desc_dsi jc_050hd134 = { // Rename structure to jc_050
 
 Modify the `dsi_of_match` to prepare for binding the device tree:
 
-```
+```dts
 static const struct of_device_id dsi_of_match[] = {
     {.compatible = "jc-050hd134", .data = &jc_050hd134}, // Bind the device tree compatible string to the panel description
     {
@@ -115,7 +115,7 @@ Modify the `panel_simple_dsi_init` function. This function essentially calls the
 
 If you receive the initialization parameters from the screen manufacturer in the following format:
 
-```
+```text
 DSI_CMD(0x04);DSI_PA(0xB9);
 DSI_PA(0xF1);
 DSI_PA(0x12);
@@ -154,7 +154,7 @@ DSI_PA(0x37); //27
 ```
 
 Convert to Driver Code
-```
+```text
 dsi_dcs_write_seq(dsi, 0xb9, 0xF1, 0x12, 0x83);
 dsi_dcs_write_seq(dsi, 0xBA, 0x33, 0x81, 0x05, 0xF9, 0x0E, 0x0E, 0x20, 0x00, 0x00, 0x00,
 			  0x00, 0x00, 0x00, 0x00, 0x44, 0x25, 0x00, 0x91, 0x0A, 0x00, 0x00, 0x02,
@@ -166,7 +166,7 @@ You can see that in the two sets of initialization sequences provided by the man
 
 If the initialization sequence provided by the screen manufacturer looks like the following:
 
-```
+```text
 panel-init-sequence-zero = [
  39 00 04 B9 FF 83 94
  15 00 02 36 01
@@ -177,7 +177,7 @@ panel-init-sequence-zero = [
 ```
 
 Converting to Driver Code:
-```
+```text
 	dsi_dcs_write_seq(dsi, 0xb9, 0xff, 0x83, 0x94);
 	dsi_dcs_write_seq(dsi, 0x36, 0x01);
 	dsi_dcs_write_seq(dsi, 0xba, 0x63, 0x03, 0x68, 0x6b, 0xb2, 0xc0);
@@ -197,7 +197,7 @@ To apply the changes, modify the following files:
 - `kernel/drivers/gpu/drm/panel/Makefile`
 
 Kconfig:
-```
+```text
 config DRM_PANEL_JC_050HD134
 	tristate "JC 050HD134 panel"
 	depends on OF
@@ -211,7 +211,7 @@ config DRM_PANEL_JC_050HD134
 ```
 
 Makefile:
-```
+```text
 obj-$(CONFIG_DRM_PANEL_JC_050HD134) += panel-jc-050hd134.o
 ```
 
@@ -221,7 +221,7 @@ At the board-level device tree, here we take `kernel/arch/arm64/boot/dts/hobot/x
 
 Add the following properties to the `mipi_dsi0` node:
 
-```
+```dts
 &mipi_dsi0 {
 
     status = "okay";
@@ -246,8 +246,8 @@ Add the following properties to the `mipi_dsi0` node:
 
 ```
 
-添加dsi_backlight节点：
-```
+添加 dsi_backlight 节点：
+```dts
 &dsi_backlight {
     status = "okay";
     pwms = <&lpwm1 1 1000000>; // Related to hardware PCB, check where the backlight PWM signal is sourced from. This indicates the backlight signal comes from LPWM1_1.
@@ -262,7 +262,7 @@ Please refer to section 7.2.1 to set up the build environment and successfully c
 
 Execute `./mk_kernel.sh menuconfig` to enter the kernel configuration menu, and follow the path below to enter the Panels compilation options:
 
-```
+```text
 Device Drivers  --->
     Graphics support  --->
         Display Panels  --->
@@ -300,7 +300,7 @@ If the LCD does not display anything, please verify the following steps:
 
 2. Confirm whether the DRM and MIPI drivers have loaded correctly by running the command:
 
-```
+```bash
 root@ubuntu:~# dmesg | grep drm
 [    6.717478] systemd[1]: Starting Load Kernel Module drm...
 [   13.676055] vs-drm 3e000000.disp_apb:display-subsystem: bound 3e080000.vs-sif (ops sif_component_ops [vs_drm])
@@ -318,7 +318,7 @@ root@ubuntu:~# dmesg | grep drm
 2.The message `[drm] Initialized vs-drm 1.0.0 20191101 for 3e000000.disp_apb:display-subsystem on minor 0` indicates that the display driver has been successfully loaded.
 
 3.To check the status of the connectors, run the following command:`modetest -M vs-drm -c`
-```
+```bash
 root@ubuntu:~# modetest -M vs-drm -c
 Connectors:
 id      encoder status          name            size (mm)       modes   encoders
@@ -367,7 +367,7 @@ Currently, the RDK X5 supports 7 models of Waveshare LCD screens. For usage inst
 
 The drivers have been integrated into the kernel:
 
-```
+```text
 kernel/drivers/gpu/drm/panel/panel-wh-cm480.c
 kernel/drivers/gpu/drm/panel/panel-waveshare-dsi.c
 ```
