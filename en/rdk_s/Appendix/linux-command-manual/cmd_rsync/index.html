@@ -6,8 +6,8 @@
 <title data-rh="true">rsync | RDK DOC</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://developer.d-robotics.cc/rdk_doc/en/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://developer.d-robotics.cc/rdk_doc/en/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Appendix/linux-command-manual/cmd_rsync"><meta data-rh="true" property="og:locale" content="en"><meta data-rh="true" property="og:locale:alternate" content="zh_Hans"><meta data-rh="true" name="docusaurus_locale" content="en"><meta data-rh="true" name="docsearch:language" content="en"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-docs_s-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-docs_s-current"><meta data-rh="true" property="og:title" content="rsync | RDK DOC"><meta data-rh="true" name="description" content="Rsync 是一个快速且功能强大的文件复制工具。它可以在本地复制文件，也可以通过任何远程 shell 从另一台主机复制文件，还可以与远程的 rsync 守护程序进行文件复制。它提供了大量选项，可以控制其行为的各个方面，并允许非常灵活地指定要复制的文件集合。Rsync 以其增量传输算法而闻名，该算法通过仅发送源文件与目标中现有文件之间的差异来减少通过网络发送的数据量。Rsync 广泛用于备份和镜像操作，同时也作为日常使用的改进型复制命令。"><meta data-rh="true" property="og:description" content="Rsync 是一个快速且功能强大的文件复制工具。它可以在本地复制文件，也可以通过任何远程 shell 从另一台主机复制文件，还可以与远程的 rsync 守护程序进行文件复制。它提供了大量选项，可以控制其行为的各个方面，并允许非常灵活地指定要复制的文件集合。Rsync 以其增量传输算法而闻名，该算法通过仅发送源文件与目标中现有文件之间的差异来减少通过网络发送的数据量。Rsync 广泛用于备份和镜像操作，同时也作为日常使用的改进型复制命令。"><link data-rh="true" rel="icon" href="/rdk_doc/en/img/logo.png"><link data-rh="true" rel="canonical" href="https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Appendix/linux-command-manual/cmd_rsync"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/rdk_s/Appendix/linux-command-manual/cmd_rsync" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Appendix/linux-command-manual/cmd_rsync" hreflang="en"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/rdk_s/Appendix/linux-command-manual/cmd_rsync" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"9. Appendix","item":"https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Appendix"},{"@type":"ListItem","position":2,"name":"rsync","item":"https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Appendix/linux-command-manual/cmd_rsync"}]}</script><script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_doc/js/dify-config.js"></script>
 <script src="https://rdk.d-robotics.cc/embed.min.js" id="rJYrxmxmjOkjEx2c" defer="defer"></script><link rel="stylesheet" href="/rdk_doc/en/assets/css/styles.b486bdf7.css">
-<script src="/rdk_doc/en/assets/js/runtime~main.ce5ace0c.js" defer="defer"></script>
-<script src="/rdk_doc/en/assets/js/main.fe250ebe.js" defer="defer"></script>
+<script src="/rdk_doc/en/assets/js/runtime~main.18dba45d.js" defer="defer"></script>
+<script src="/rdk_doc/en/assets/js/main.1ff9c15b.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -31,13 +31,13 @@
 </li>
 <li>-q, --quiet：抑制非错误消息的输出<!-- -->
 <ul>
-<li>--no-motd：抑制守护程序模式下的MOTD（请参阅man页注意事项）</li>
+<li>--no-motd：抑制守护程序模式下的 MOTD（请参阅 man 页注意事项）</li>
 </ul>
 </li>
 <li>-c, --checksum：基于校验和而不是修改时间和文件大小进行跳过</li>
 <li>-a, --archive：存档模式；等同于 -rlptgoD（不包括 -H、-A、-X）<!-- -->
 <ul>
-<li>--no-OPTION：关闭隐含的OPTION（例如，--no-D）</li>
+<li>--no-OPTION：关闭隐含的 OPTION（例如，--no-D）</li>
 </ul>
 </li>
 <li>-r, --recursive：递归处理目录</li>
@@ -48,20 +48,20 @@
 </li>
 <li>-b, --backup：创建备份文件（参见 --suffix 和 --backup-dir）<!-- -->
 <ul>
-<li>--backup-dir=DIR：将备份文件放入基于DIR的层次结构中</li>
+<li>--backup-dir=DIR：将备份文件放入基于 DIR 的层次结构中</li>
 <li>--suffix=SUFFIX：设置备份文件的后缀（默认为~，如果没有 --backup-dir）</li>
 </ul>
 </li>
 <li>-u, --update：跳过接收端上更新的文件<!-- -->
 <ul>
-<li>--inplace：在原地更新目标文件（请参阅man页）</li>
+<li>--inplace：在原地更新目标文件（请参阅 man 页）</li>
 <li>--append：将数据附加到较短的文件</li>
 <li>--append-verify：类似于 --append，但附加的文件有旧数据的文件校验和</li>
 </ul>
 </li>
 <li>-d, --dirs：传输目录而不递归</li>
 <li>-l, --links：复制符号链接作为符号链接</li>
-<li>-L, --copy-links：将符号链 接转换为所指定的文件/目录<!-- -->
+<li>-L, --copy-links：将  符号链接转换为所指定的文件/目录<!-- -->
 <ul>
 <li>--copy-unsafe-links：仅转换&quot;不安全&quot;的符号链接</li>
 <li>--safe-links：忽略指向源树外部的符号链接</li>
@@ -77,7 +77,7 @@
 <li>--chmod=CHMOD：影响文件和/或目录的权限</li>
 </ul>
 </li>
-<li>-A, --acls：保留ACL（隐含 --perms）</li>
+<li>-A, --acls：保留 ACL（隐含 --perms）</li>
 <li>-X, --xattrs：保留扩展属性</li>
 <li>-o, --owner：保留所有者（仅超级用户）</li>
 <li>-g, --group：保留组<!-- -->
@@ -93,7 +93,7 @@
 <li>-J, --omit-link-times：从 --times 中省略符号链接<!-- -->
 <ul>
 <li>--super：接收端尝试超级用户活动</li>
-<li>--fake-super：使用xattrs存储/恢复特权属性</li>
+<li>--fake-super：使用 xattrs 存储/恢复特权属性</li>
 </ul>
 </li>
 <li>-S, --sparse：将连续的空块转换为稀疏块<!-- -->
@@ -111,8 +111,8 @@
 <li>-B, --block-size=SIZE：强制使用固定的校验块大小</li>
 <li>-e, --rsh=COMMAND：指定要使用的远程 shell<!-- -->
 <ul>
-<li>--rsync-path=PROGRAM：指定在远程机器上运行的rsync</li>
-<li>--existing： 跳过在接收端创建新文件</li>
+<li>--rsync-path=PROGRAM：指定在远程机器上运行的 rsync</li>
+<li>--existing：跳过在接收端创建新文件</li>
 <li>--ignore-existing：跳过已经存在于接收端的文件的更新</li>
 <li>--remove-source-files：发送端删除已同步的文件（非目录）</li>
 <li>--del：--delete-during 的别名</li>
@@ -124,7 +124,7 @@
 <li>--delete-excluded：也从目标目录中删除被排除的文件</li>
 <li>--ignore-missing-args：忽略缺失的源参数而不报错</li>
 <li>--delete-missing-args：从目标中删除缺失的源参数</li>
-<li>--ignore-errors：即使出现I/O错误也进行删除</li>
+<li>--ignore-errors：即使出现 I/O 错误也进行删除</li>
 <li>--force：即使不为空也强制删除目录</li>
 <li>--max-delete=NUM：最多删除 NUM 个文件</li>
 <li>--max-size=SIZE：不传输大于 SIZE 的文件</li>
@@ -140,7 +140,7 @@
 <li>--usermap=STRING：自定义用户名映射</li>
 <li>--groupmap=STRING：自定义组名映射</li>
 <li>--chown=USER<!-- -->:GROUP<!-- -->：简单的用户名/组名映射</li>
-<li>--timeout=SECONDS：设置I/O超时时间（以秒为单位）</li>
+<li>--timeout=SECONDS：设置 I/O 超时时间（以秒为单位）</li>
 <li>--contimeout=SECONDS：设置守护程序连接的超时时间（以秒为单位）</li>
 </ul>
 </li>
@@ -151,39 +151,39 @@
 </ul>
 </li>
 <li>@, --modify-window=NUM：设置修改时间比较的精度</li>
-<li>-T, --temp-dir=DIR：在目录DIR中创建临时文件</li>
+<li>-T, --temp-dir=DIR：在目录 DIR 中创建临时文件</li>
 <li>-y, --fuzzy：在没有目标文件的情况下查找相似的文件作为基准<!-- -->
 <ul>
-<li>--compare-dest=DIR：相对于DIR，也比较目标文件</li>
+<li>--compare-dest=DIR：相对于 DIR，也比较目标文件</li>
 <li>--copy-dest=DIR：并包括未更改的文件的副本</li>
-<li>--link-dest=DIR：在未更改时将文件硬链接到DIR中</li>
+<li>--link-dest=DIR：在未更改时将文件硬链接到 DIR 中</li>
 </ul>
 </li>
 <li>-z, --compress：在传输期间压缩文件数据<!-- -->
 <ul>
 <li>--compress-level=NUM：明确设置压缩级别</li>
-<li>--skip-compress=LIST：跳过具有LIST中后缀的文件的压缩</li>
+<li>--skip-compress=LIST：跳过具有 LIST 中后缀的文件的压缩</li>
 </ul>
 </li>
-<li>-C, --cvs-exclude：自动忽略与CVS相同的文件</li>
+<li>-C, --cvs-exclude：自动忽略与 CVS 相同的文件</li>
 <li>-f, --filter=RULE：添加文件过滤规则</li>
 <li>-F：与 --filter=&#x27;dir-merge /.rsync-filter&#x27; 相同<!-- -->
 <ul>
-<li>--exclude=PATTERN：排除与PATTERN匹配的文件</li>
-<li>--exclude-from=FILE：从FILE中读取排除模式</li>
-<li>--include=PATTERN：不排除与PATTERN匹配的文件</li>
-<li>--include-from=FILE：从FILE中读取包含模式</li>
-<li>--files-from=FILE：从FILE中读取源文件名的列表</li>
+<li>--exclude=PATTERN：排除与 PATTERN 匹配的文件</li>
+<li>--exclude-from=FILE：从 FILE 中读取排除模式</li>
+<li>--include=PATTERN：不排除与 PATTERN 匹配的文件</li>
+<li>--include-from=FILE：从 FILE 中读取包含模式</li>
+<li>--files-from=FILE：从 FILE 中读取源文件名的列表</li>
 </ul>
 </li>
-<li>-0, --from0：所有 *-from/filter 文件以0分隔</li>
+<li>-0, --from0：所有 *-from/filter 文件以 0 分隔</li>
 <li>-s, --protect-args：不对空格进行拆分，只对通配符特殊字符进行拆分<!-- -->
 <ul>
 <li>--trust-sender：信任远程发送方的文件列表</li>
 <li>--address=ADDRESS：将传出套接字绑定到守护程序的地址</li>
 <li>--port=PORT：指定双冒号的备用端口号</li>
-<li>--sockopts=OPTIONS：指定自定义TCP选项</li>
-<li>--blocking-io：使用阻塞I/O进行远程shell操作</li>
+<li>--sockopts=OPTIONS：指定自定义 TCP 选项</li>
+<li>--blocking-io：使用阻塞 I/O 进行远程 shell 操作</li>
 <li>--stats：提供一些文件传输统计信息</li>
 </ul>
 </li>
@@ -196,14 +196,14 @@
 <li>-P：与 --partial --progress 相同</li>
 <li>-i, --itemize-changes：输出所有更新的变更摘要<!-- -->
 <ul>
-<li>--out-format=FORMAT：使用指定的格式输出更新</li>
+<li>--out-format=FORMAT：使用 指定的格式输出更新</li>
 <li>--log-file=FILE：将操作记录到指定的文件</li>
-<li>--log-file-format=FMT：使用指定的FMT记录更新</li>
+<li>--log-file-format=FMT：使用指定的 FMT 记录更新</li>
 <li>--password-file=FILE：从文件中读取守护程序访问密码</li>
 <li>--list-only：仅列出文件，不复制它们</li>
-<li>--bwlimit=RATE：限制套接字I/O带宽</li>
-<li>--stop-at=y-m-dTh<!-- -->:m<!-- -->：在年-月-日Thour<!-- -->:minute<!-- -->时停止rsync</li>
-<li>--time-limit=MINS：在MINS分钟后停止rsync</li>
+<li>--bwlimit=RATE：限制套接字 I/O 带宽</li>
+<li>--stop-at=y-m-dTh<!-- -->:m<!-- -->：在年-月-日 Thour<!-- -->:minute<!-- --> 时停止 rsync</li>
+<li>--time-limit=MINS：在 MINS 分钟后停止 rsync</li>
 <li>--outbuf=N|L|B：将输出缓冲设置为无、行或块</li>
 <li>--write-batch=FILE：将批处理更新写入文件</li>
 <li>--only-write-batch=FILE：类似于 --write-batch，但不更新目标</li>
@@ -211,11 +211,11 @@
 <li>--protocol=NUM：强制使用旧的协议版本</li>
 <li>--iconv=CONVERT_SPEC：请求对文件名进行字符集转换</li>
 <li>--checksum-seed=NUM：设置块/文件校验和种子（高级选项）</li>
-<li>--noatime：在打开源文件时不改变atime</li>
+<li>--noatime：在打开源文件时不改变 atime</li>
 </ul>
 </li>
-<li>-4, --ipv4：优先使用IPv4</li>
-<li>-6, --ipv6：优先使用IPv6<!-- -->
+<li>-4, --ipv4：优先使用 IPv4</li>
+<li>-6, --ipv6：优先使用 IPv6<!-- -->
 <ul>
 <li>--version：显示版本号</li>
 </ul>
@@ -228,7 +228,7 @@
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -avSH /app/ /userdata/</span><br></span></code></pre></div></div>
 <ul>
-<li>拷贝本地机器的内 容到远程机器</li>
+<li>拷贝本地机器的内容到远程机器</li>
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -av /app 192.168.1.12:/app</span><br></span></code></pre></div></div>
 <ul>
@@ -236,20 +236,20 @@
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -av 192.168.1.12:/app /app</span><br></span></code></pre></div></div>
 <ul>
-<li>拷贝远程rsync服务器(daemon形式运行rsync)的文件到本地机。</li>
+<li>拷贝远程 rsync 服务器(daemon 形式运行 rsync)的文件到本地机。</li>
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -av root@192.168.1.12::www /userdata</span><br></span></code></pre></div></div>
 <ul>
-<li>拷贝本地机器文件到远程rsync服务器(daemon形式运行rsync)中。当DST路径信息包含”::”分隔符时启动该模式。</li>
+<li>拷贝本地机器文件到远程 rsync 服务器(daemon 形式运行 rsync)中。当 DST 路径信息包含”::”分隔符时启动该模式。</li>
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -av /userdata root@192.168.1.12::www</span><br></span></code></pre></div></div>
 <ul>
-<li>显示远程机的文件列表。这类似于rsync传输，不过只要在命令中省略掉本地机信息即可。</li>
+<li>显示远程机的文件列表。这类似于 rsync 传输，不过只要在命令中省略掉本地机信息即可。</li>
 </ul>
 <div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -v rsync://192.168.1.12/app</span><br></span></code></pre></div></div>
 <ul>
-<li>指定密码存放文件，无需输入密码，直接执行rsync传输</li>
+<li>指定密码存放文件，无需输入密码，直接执行 rsync 传输</li>
 </ul>
-<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -rvzP --password-file=/etc/rsync.password rsync@$192.168.1.12::app/ /app</span><br></span></code></pre></div></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-10-28T10:01:17.000Z" itemprop="dateModified">Oct 28, 2026</time></b></span></div></div></footer></article><nav class="pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_doc/en/rdk_doc/Appendix/linux-command-manual/cmd_route"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">route</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_doc/en/rdk_doc/Appendix/linux-command-manual/cmd_scp"><div class="pagination-nav__sublabel">Next </div><div class="pagination-nav__label">scp</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#语法说明" class="table-of-contents__link toc-highlight">语法说明</a></li><li><a href="#选项说明" class="table-of-contents__link toc-highlight">选项说明</a></li><li><a href="#常用命令" class="table-of-contents__link toc-highlight">常用命令</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Links</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">GuYueHome<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Contact US</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/@D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Youtube<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024 D-Robotics.</div></div></div></footer></div>
+<div class="language-text codeBlockContainer_Ckt0 theme-code-block" style="--prism-color:#393A34;--prism-background-color:#f6f8fa"><div class="codeBlockContent_QJqH"><pre tabindex="0" class="prism-code language-text codeBlock_bY9V thin-scrollbar" style="color:#393A34;background-color:#f6f8fa"><code class="codeBlockLines_e6Vv"><span class="token-line" style="color:#393A34"><span class="token plain">rsync -rvzP --password-file=/etc/rsync.password rsync@$192.168.1.12::app/ /app</span><br></span></code></pre></div></div></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">Last updated<!-- --> on <b><time datetime="2026-12-29T07:51:34.000Z" itemprop="dateModified">Dec 29, 2026</time></b></span></div></div></footer></article><nav class="pagination-nav" aria-label="Docs pages"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_doc/en/rdk_doc/Appendix/linux-command-manual/cmd_route"><div class="pagination-nav__sublabel">Previous</div><div class="pagination-nav__label">route</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_doc/en/rdk_doc/Appendix/linux-command-manual/cmd_scp"><div class="pagination-nav__sublabel">Next </div><div class="pagination-nav__label">scp</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#语法说明" class="table-of-contents__link toc-highlight">语法说明</a></li><li><a href="#选项说明" class="table-of-contents__link toc-highlight">选项说明</a></li><li><a href="#常用命令" class="table-of-contents__link toc-highlight">常用命令</a></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Links</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">GuYueHome<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">Contact US</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://www.youtube.com/@D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">Youtube<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2024 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>

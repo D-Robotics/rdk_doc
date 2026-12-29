@@ -6,8 +6,8 @@
 <title data-rh="true">1.2.1.1 烧录说明 | RDK DOC</title><meta data-rh="true" name="viewport" content="width=device-width,initial-scale=1"><meta data-rh="true" name="twitter:card" content="summary_large_image"><meta data-rh="true" property="og:image" content="https://developer.d-robotics.cc/rdk_doc/img/docusaurus-social-card.jpg"><meta data-rh="true" name="twitter:image" content="https://developer.d-robotics.cc/rdk_doc/img/docusaurus-social-card.jpg"><meta data-rh="true" property="og:url" content="https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/instruction"><meta data-rh="true" property="og:locale" content="zh_Hans"><meta data-rh="true" property="og:locale:alternate" content="en"><meta data-rh="true" name="docusaurus_locale" content="zh-Hans"><meta data-rh="true" name="docsearch:language" content="zh-Hans"><meta data-rh="true" name="docusaurus_version" content="current"><meta data-rh="true" name="docusaurus_tag" content="docs-docs_s-current"><meta data-rh="true" name="docsearch:version" content="current"><meta data-rh="true" name="docsearch:docusaurus_tag" content="docs-docs_s-current"><meta data-rh="true" property="og:title" content="1.2.1.1 烧录说明 | RDK DOC"><meta data-rh="true" name="description" content="- 禁止带电时拔插除 USB、HDMI 和网线之外的任何设备。"><meta data-rh="true" property="og:description" content="- 禁止带电时拔插除 USB、HDMI 和网线之外的任何设备。"><link data-rh="true" rel="icon" href="/rdk_doc/img/logo.png"><link data-rh="true" rel="canonical" href="https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/instruction"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/instruction" hreflang="zh-Hans"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/en/rdk_s/Quick_start/install_os/rdk_s100/instruction" hreflang="en"><link data-rh="true" rel="alternate" href="https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/instruction" hreflang="x-default"><script data-rh="true" type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"1. 快速开始","item":"https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start"},{"@type":"ListItem","position":2,"name":"1.2 系统烧录","item":"https://developer.d-robotics.cc/rdk_doc/rdk_s/02_install_os"},{"@type":"ListItem","position":3,"name":"1.2.1 S100","item":"https://developer.d-robotics.cc/rdk_doc/rdk_s/02_install_os/rdk_s100"},{"@type":"ListItem","position":4,"name":"1.2.1.1 烧录说明","item":"https://developer.d-robotics.cc/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/instruction"}]}</script><script src="https://hm.baidu.com/hm.js?24dd63cad43b63889ea6bede5fd1ab9e" async></script>
 <script src="/rdk_doc/js/dify-config.js"></script>
 <script src="https://rdk.d-robotics.cc/embed.min.js" id="rJYrxmxmjOkjEx2c" defer="defer"></script><link rel="stylesheet" href="/rdk_doc/assets/css/styles.b486bdf7.css">
-<script src="/rdk_doc/assets/js/runtime~main.c69fcb67.js" defer="defer"></script>
-<script src="/rdk_doc/assets/js/main.64d863fe.js" defer="defer"></script>
+<script src="/rdk_doc/assets/js/runtime~main.92043202.js" defer="defer"></script>
+<script src="/rdk_doc/assets/js/main.ebedd2fc.js" defer="defer"></script>
 </head>
 <body class="navigation-with-keyboard">
 <svg xmlns="http://www.w3.org/2000/svg" style="display: none;"><defs>
@@ -20,13 +20,13 @@
 <li>建议使用板载 POWER ON/OFF 按键实现主板上下电，并在适配器断电状态下对 DC 头进行插拔。</li>
 </ul></div></div>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="烧录模式">烧录模式<a href="#烧录模式" class="hash-link" aria-label="烧录模式的直接链接" title="烧录模式的直接链接">​</a></h2>
-<p>系统全镜像烧录过程支持 dfu-fastboot 和 fastboot 两种模式，可在 Xburn 工具界面的 <code>下载模式</code> 选项处进行选择，两种模式区别如下：</p>
+<p>系统全镜像烧录过程支持 dfu-fastboot 和 fastboot 两种模式，可在 XBurn 界面的 <code>下载模式</code> 选项处进行选择，两种模式区别如下：</p>
 <table><thead><tr><th style="text-align:center">下载模式</th><th style="text-align:center">连接类型</th><th><center> 场景 </center></th><th><center> 注意事项 </center></th></tr></thead><tbody><tr><td style="text-align:center">DFU+Fastboot</td><td style="text-align:center">USB</td><td>空板或者系统损坏导致设备变砖等特殊情况</td><td>需设置启动模式进入 <code>dfu</code> 状态</td></tr><tr><td style="text-align:center">Fastboot</td><td style="text-align:center">USB</td><td>非空板状态更新系统，满足常用烧录场景</td><td>要求非空板状态，且系统能进入 <code>uboot</code> 模式</td></tr></tbody></table>
 <h2 class="anchor anchorWithStickyNavbar_LWe7" id="烧录工具">烧录工具<a href="#烧录工具" class="hash-link" aria-label="烧录工具的直接链接" title="烧录工具的直接链接">​</a></h2>
-<p>RDK S100 开发套件可借助 PC 端工具 Xburn 完成 Ubuntu 系统的烧录工作。</p>
+<p>RDK S100 开发套件可借助 PC 端工具 XBurn 完成 Ubuntu 系统的烧录工作。</p>
 <ul>
 <li>支持平台：Windows、macOS、Linux</li>
-<li>可以完成以下固件更新 操作：<!-- -->
+<li>可以完成以下固件更新操作 ：<!-- -->
 <ul>
 <li>系统全镜像烧录</li>
 <li>指定区域烧录</li>
@@ -41,10 +41,10 @@
 <p>产品类型： 请选择您要烧录设备的对应产品类型。</p>
 <ul>
 <li>
-<p>每种产品类型对应一种特定的硬件型号或配置（例如 X5 、 RDKS100 等）。</p>
+<p>每种产品类型对应一种特定的硬件型号或配置（例如 X5 、 RDK S100 等）。</p>
 </li>
 <li>
-<p>请确保选择与设备实际型号一致的选项，以确保刷入的固件与设备兼容，从而避免刷机失败。</p>
+<p>请确保选择与设备实际型号一致的选项，以确保刷入的固件与设备兼容，从而避免烧录失败。</p>
 </li>
 </ul>
 </li>
@@ -52,10 +52,10 @@
 <p>连接类型： 请选择设备与主机通信的连接方式，支持串口、 USB 和网口三种方式。</p>
 <ul>
 <li>
-<p>可以组合使用不同的连接方式，例如串口 +USB，以满足不同的刷机需求。</p>
+<p>可以组合使用不同的连接方式，例如 Serial+USB，以满足不同的烧录需求。</p>
 </li>
 <li>
-<p>连接类型的选择会直接影响刷机过程中的下载模式。</p>
+<p>连接类型的选择会直接影响烧录过程中的下载模式。</p>
 </li>
 <li>
 <p>每种连接方式对应的协议和操作方法可能不同，请根据目标设备的兼容性和使用场景选择合适的连接方式。</p>
@@ -90,8 +90,8 @@
 </ul>
 </li>
 <li>
-<p>镜像文件目录：请选择要烧录的镜像文件所在的目录。</p>
+<p>镜像文件目录：请选择要烧录的  镜像文件所在的目录。</p>
 </li>
-</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-10-28T10:01:17.000Z" itemprop="dateModified">2026年10月28日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_doc/rdk_s/02_install_os/rdk_s100"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">1.2.1 S100</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/preparation"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">1.2.1.2 烧录准备</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#烧录模式" class="table-of-contents__link toc-highlight">烧录模式</a></li><li><a href="#烧录工具" class="table-of-contents__link toc-highlight">烧录工具</a><ul><li><a href="#烧录工具界面说明" class="table-of-contents__link toc-highlight">烧录工具界面说明</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">BiLiBiLi<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 D-Robotics.</div></div></div></footer></div>
+</ol></div><footer class="theme-doc-footer docusaurus-mt-lg"><div class="row margin-top--sm theme-doc-footer-edit-meta-row"><div class="col"></div><div class="col lastUpdated_JAkA"><span class="theme-last-updated">最后<!-- -->于 <b><time datetime="2026-12-29T07:51:34.000Z" itemprop="dateModified">2026年12月29日</time></b> <!-- -->更新</span></div></div></footer></article><nav class="pagination-nav" aria-label="文件选项卡"><a class="pagination-nav__link pagination-nav__link--prev" href="/rdk_doc/rdk_s/02_install_os/rdk_s100"><div class="pagination-nav__sublabel">上一页</div><div class="pagination-nav__label">1.2.1 S100</div></a><a class="pagination-nav__link pagination-nav__link--next" href="/rdk_doc/rdk_s/Quick_start/install_os/rdk_s100/preparation"><div class="pagination-nav__sublabel">下一页</div><div class="pagination-nav__label">1.2.1.2 烧录准备</div></a></nav></div></div><div class="col col--3"><div class="tableOfContents_bqdL thin-scrollbar theme-doc-toc-desktop"><ul class="table-of-contents table-of-contents__left-border"><li><a href="#烧录模式" class="table-of-contents__link toc-highlight">烧录模式</a></li><li><a href="#烧录工具" class="table-of-contents__link toc-highlight">烧录工具</a><ul><li><a href="#烧录工具界面说明" class="table-of-contents__link toc-highlight">烧录工具界面说明</a></li></ul></li></ul></div></div></div></div></main></div></div></div><footer class="theme-layout-footer footer footer--dark"><div class="container container-fluid"><div class="row footer__links"><div class="theme-layout-footer-column col footer__col"><div class="footer__title">友情链接</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://www.guyuehome.com/" target="_blank" rel="noopener noreferrer" class="footer__link-item">古月居<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div><div class="theme-layout-footer-column col footer__col"><div class="footer__title">联系我们</div><ul class="footer__items clean-list"><li class="footer__item"><a href="https://github.com/D-Robotics" target="_blank" rel="noopener noreferrer" class="footer__link-item">GitHub<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li><li class="footer__item"><a href="https://space.bilibili.com/437998606" target="_blank" rel="noopener noreferrer" class="footer__link-item">BiLiBiLi<svg width="13.5" height="13.5" aria-hidden="true" class="iconExternalLink_nPIU"><use href="#theme-svg-external-link"></use></svg></a></li></ul></div></div><div class="footer__bottom text--center"><div class="footer__copyright">Copyright © 2026 D-Robotics.</div></div></div></footer></div>
 </body>
 </html>
