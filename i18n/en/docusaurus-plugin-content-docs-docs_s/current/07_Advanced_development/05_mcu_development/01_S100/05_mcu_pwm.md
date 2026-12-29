@@ -27,7 +27,7 @@ The S100 has 1 PWM module, and each PWM IP contains 12 channels.
 
 ## Code Paths
 
-# Description of PWM Module Related Files
+### Description of PWM Module Related Files
 
 - `Config/McalCdd/gen_s100_sip_B_mcu1/Pwm/src/Pwm_PBCfg.c`: Pre-compiled configuration source file for PWM in normal mode, containing specific configuration parameters (e.g., period, duty cycle, polarity) for channels and instances.
 - `Config/McalCdd/gen_s100_sip_B_mcu1/Pwm/inc`: Pre-compiled configuration header files defining macro switches.
@@ -40,7 +40,7 @@ The S100 has 1 PWM module, and each PWM IP contains 12 channels.
 
 ## Platform-Specific Configuration
 
-The configuration source file in the PWM driver is `Pwm_PBCfg.c`. By default, the S100 chip supports configurations for 12 channels. However, due to PCB differences, some PWM channel pins are occupied. For example, on the RDKS100 board, PWM2 and PWM3 pins are occupied. To avoid conflicts, the following changes are required in the configuration:
+The configuration source file in the PWM driver is `Pwm_PBCfg.c`. By default, the S100 chip supports configurations for 12 channels. However, due to PCB differences, some PWM channel pins are occupied. For example, on the RDK S100 board, PWM2 and PWM3 pins are occupied. To avoid conflicts, the following changes are required in the configuration:
 
 1. Set the `LldChannelCfg` member of the corresponding structure in the `Pwm_Channels_PB` array to `NULL` to mark the PWM channel as invalid:
 ```c
@@ -151,7 +151,7 @@ pwmtest stop <pwm_channel>
 ```
 
 For example, to set PWM channel 0 with a period of 1000 µs and a 50% duty cycle:
-```
+```text
 pwmtest 0 0x30d40 0x4000
 ```
 

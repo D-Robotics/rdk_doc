@@ -20,7 +20,7 @@ sidebar_position: 6
     - Maximum speed for 5 SPI parallel transmission/reception: 15.6M;
     - Maximum speed for 6 SPI parallel transmission/reception: 12.5M;
 - SPI peripheral only supports MSB;
-- SPI SpiCsPolarity and spi time clk2c are not configurable; SpiCsPolarity defaults to active low.
+- SPI SpiCsPolarity and SPI time clk2c are not configurable; SpiCsPolarity defaults to active low.
 - After enabling the SPI SpiCsToggleEnable configuration, the CS pin will be pulled high after transmitting one frame. Only TRAILING mode is supported; LEADING mode is not supported.
 - Compared to non-DMA mode, SPI DMA mode consumes lower CPU load.
 - When SPI transmits data in non-DMA mode, if the system load is high, the SPI interrupt may not be serviced promptly, causing a failure to write to the SPI FIFO in time, which can result in a brief pull-high of the CS pin. In this scenario, DMA mode is recommended.
@@ -46,7 +46,7 @@ sidebar_position: 6
 The general software operation flow is as follows:
 
 1.  **Initialization**
-    - Modify configuration structures such as `ChannelCfgArrayPtr`, `JobCfgArrayPtr`, `SeqCfgArrayPtr`, `HwCfgPtr`, `PhyCfgPtr`, etc. Configure the corresponding SPI instance with the desired baud rate and transmission mode. Refer to the SPI configuration explanation in [Spi Configuration Description](./06_mcu_spi.md#spi_config).
+    - Modify configuration structures such as `ChannelCfgArrayPtr`, `JobCfgArrayPtr`, `SeqCfgArrayPtr`, `HwCfgPtr`, `PhyCfgPtr`, etc. Configure the corresponding SPI instance with the desired baud rate and transmission mode. Refer to the SPI configuration explanation in [SPI Configuration Description](./06_mcu_spi.md#spi_config).
     - Call `Spi_Init(&Spi_Config)` or `Spi_Init(NULL)`. When passing `NULL`, the default configuration in `Spi_PBcfg.c` is used.
     - The driver iterates, initializing internal data structures (such as `Spi_ChannelState`, `Spi_JobState`, `Spi_HwQueueArray`, etc.) and the physical SPI hardware unit (setting registers according to `Spi_PhyCfgType` and `Spi_IpCfg`) based on the configuration information.
 
@@ -285,9 +285,9 @@ erDiagram
     }
 ```
 
-Both `SPI_HWUNIT` and `SPI_EXTERNAL_DEVICE` need to be associated with a hardware instance (Instance), which determines which SPI interface is used for communication. As the RDKS100 platform provides a total of 8 SPI controllers, with 2 in the MAIN domain (SPI0, SPI1) and 6 in the MCU domain (SPI2 to SPI7), the SPI instances in the MCU domain are numbered starting from SPI2. The table below uses <font color='green'>**green**</font> text to show the mapping between SPI sequence configurations (Spi SeqCfg) and the corresponding hardware resources (Spi BusId, HWUnit, Instance).
+Both `SPI_HWUNIT` and `SPI_EXTERNAL_DEVICE` need to be associated with a hardware instance (Instance), which determines which SPI interface is used for communication. As the RDK S100 platform provides a total of 8 SPI controllers, with 2 in the MAIN domain (SPI0, SPI1) and 6 in the MCU domain (SPI2 to SPI7), the SPI instances in the MCU domain are numbered starting from SPI2. The table below uses <font color='green'>**green**</font> text to show the mapping between SPI sequence configurations (SPI SeqCfg) and the corresponding hardware resources (SPI BusId, HWUnit, Instance).
 
-| **SPI SeqCfg**   | <font color='green'>**Spi BusId**</font> | <font color='green'>**HWUnit**</font> | <font color='green'>**Instance**</font> | **Spi Baudrate** | **Spi Cs** | **Frame size** |
+| **SPI SeqCfg**   | <font color='green'>**SPI BusId**</font> | <font color='green'>**HWUnit**</font> | <font color='green'>**Instance**</font> | **SPI Baudrate** | **SPI Cs** | **Frame size** |
 | :--------------- | :------------------------------------- | :------------------------------------ | :-------------------------------------- | :--------------- | :--------- | :------------- |
 | SpiSequence_0    | <font color='green'>SPI2</font>        | <font color='green'>CSIB0</font>      | <font color='green'>0</font>            | 2000000          | CS0        | 16 bit         |
 | SpiSequence_1    | <font color='green'>SPI3</font>        | <font color='green'>CSIB1</font>      | <font color='green'>1</font>            | 2000000          | CS0        | 16 bit         |

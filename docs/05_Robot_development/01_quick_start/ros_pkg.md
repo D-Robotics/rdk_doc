@@ -2,7 +2,7 @@
 sidebar_position: 5
 ---
 
-# 5.1.5 使用ROS2 package
+# 5.1.5 使用 ROS2 package {#515-使用ros2-package}
 
 ```mdx-code-block
 import Tabs from '@theme/Tabs';
@@ -11,25 +11,25 @@ import TabItem from '@theme/TabItem';
 
 前提：已成功安装TogetheROS.Bot
 
-tros.b和ROS2 Foxy/Humble版本接口完全兼容，能够复用ROS2丰富工具包，这里以安装和使用ROS2 image-transport为例介绍如何在tros.b中使用ROS package。
+tros.b和 ROS2 Foxy/Humble版本接口完全兼容，能够复用 ROS2 丰富工具包，这里以安装和使用 ROS2 image-transport 为例介绍如何在tros.b中使用 ROS package。
 
-## 安装ROS2 package
+## 安装 ROS2 package {#安装ros2-package}
 
-### 1 添加ROS apt源
+### 1 添加 ROS apt 源 {#1-添加ros-apt源}
 
-安装tros.b时，已自动添加ROS apt源，无需手动添加。
+安装tros.b时，已自动添加 ROS apt 源，无需手动添加。
 
-更新apt仓库
+更新 apt 仓库
 
 ```shell
 sudo apt update
 ```
 
 :::caution **注意**
-**如果`sudo apt update`命令执行失败或报错，请查看[常见问题](/docs/08_FAQ/01_hardware_and_system.md)章节的`Q10: apt update 命令执行失败或报错如何处理？`解决。**
+**如果 `sudo apt update` 命令执行失败或报错，请查看 [常见问题](/docs/08_FAQ/01_hardware_and_system.md) 章节的 `Q10: apt update 命令执行失败或报错如何处理？` 解决。**
 :::
 
-### 2 安装packages
+### 2 安装 packages {#2-安装packages}
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -50,9 +50,9 @@ sudo apt install ros-humble-image-transport-plugins
 </TabItem>
 </Tabs>
 
-## 使用ROS2 package
+## 使用 ROS2 package {#使用ros2-package}
 
-与ROS使用一样
+与 ROS 使用一样
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -73,7 +73,7 @@ ros2 run image_transport list_transports
 </TabItem>
 </Tabs>
 
-运行结果如下，展示了image_transport package支持的图像格式
+运行结果如下，展示了 image_transport package 支持的图像格式
 
 ```shell
 root@ubuntu:/opt/tros# ros2 run image_transport list_transports

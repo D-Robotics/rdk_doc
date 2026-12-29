@@ -8,7 +8,7 @@ The **hrut_ps** command prints process information that is not supported by the 
 
 ## Syntax
 
-```
+```bash
 hrut_ps
 ```
 

@@ -5,7 +5,7 @@ sample_pym reads a YUV file into memory allocated by hbm, passes it to PYM, whic
 ### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_pym`  
 - Directory structure:  
-```
+```text
 sample_pym/
 ├── Makefile
 └── sample_pym.c
@@ -25,7 +25,7 @@ make
 Execute the program directly with `./sample_pym` to display help information:  
 
 ### Program Argument Options  
-```
+```bash
 ./sample_pym
 Usage: sample_pym [OPTIONS]
 Options:
@@ -54,7 +54,7 @@ This feeds a YUV image into PYM, initializes six channels, performs downsampling
   - Channel 5 outputs width and height each reduced by 1/32: 60 × 32.  
 
 Output log as follows:  
-```
+```text
 pym vnode work mode: vflow
 Using input file:/app/res/assets/nv12_1920x1080.yuv, input:1920x1080
 (read_yuvv_nv12_file):file read(/app/res/assets/nv12_1920x1080.yuv), y-size(2073600)

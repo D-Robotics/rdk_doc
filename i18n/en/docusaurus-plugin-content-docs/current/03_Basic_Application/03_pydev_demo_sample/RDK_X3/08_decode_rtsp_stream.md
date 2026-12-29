@@ -10,7 +10,7 @@ The RTSP decode sample under `/app/pydev_demo/08_decode_rtsp_stream/` shows how 
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_runing.png)
 
 ## Hardware setup
 
@@ -20,13 +20,13 @@ The RTSP decode sample under `/app/pydev_demo/08_decode_rtsp_stream/` shows how 
 3. Ethernet  
 4. Power  
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# tree
 .
 ├── 1080P_test.h264
@@ -55,7 +55,7 @@ python3 decode_rtsp_stream.py -u rtsp://127.0.0.1/1080P_test.h264 -d 1 -a 1
 
 The program connects to the server, decodes the stream, runs detection, and shows on HDMI.
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream#./live555MediaServer &
         version 1.01 (LIVE555 Streaming Media library version 2020.07.09).
 Play streams from this server using the URL
@@ -106,7 +106,7 @@ cp /opt/tros/humble/lib/hobot_codec/config/1920x1080.h265 /app/pydev_demo/08_dec
 python3 decode_rtsp_stream.py -u rtsp://127.0.0.1/1920x1080.h265 -d 1
 ```
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# systemctl stop lightdm
 root@ubuntu:/app/pydev_demo/08_decode_rtsp_stream# ./live555MediaServer &
 [1] 4030
@@ -168,7 +168,7 @@ Plane 0:
 
 ### Command-line options
 
-```
+```bash
 # Basic usage
 python3 decode_rtsp_stream.py [-u <rtsp_url>] [-d] [-a]
 
@@ -189,13 +189,13 @@ Uses an RTSP server and multiple threads:
 3. **AiInference** — load FCOS, infer, post-process, draw  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_software_arch.png)
 </center>
 
 ### API flow
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_08_rtsp_sample_api_flow.png)
 </center>
 
 ### FAQ

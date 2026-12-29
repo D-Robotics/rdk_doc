@@ -6,7 +6,7 @@ sidebar_position: 6
 
 This section addresses frequently asked questions about developing and using TogetheROS.Bot (TROS.b) and general ROS/ROS2 on the RDK platform.
 
-### Q1: What are the recommended troubleshooting steps if TROS-related packages fail to run?
+## Q1: What are the recommended troubleshooting steps if TROS-related packages fail to run?
 **A:**
 1.  **Ensure your TROS packages are up to date:** Many issues may have been fixed in newer versions. After confirming that the official Horizon APT sources (such as `sunrise.horizon.cc` or the latest `archive.d-robotics.cc`) are correctly configured, update all TROS-related packages:
     ```bash
@@ -26,7 +26,7 @@ This section addresses frequently asked questions about developing and using Tog
         3.  Ensure APT sources are correct and update: `sudo apt update`
         4.  Reinstall the package: `sudo apt install <tros_package_name_found>`
 
-### Q2: What are the differences between TROS and standard ROS2? How to upgrade TROS Foxy to TROS Humble?
+## Q2: What are the differences between TROS and standard ROS2? How to upgrade TROS Foxy to TROS Humble?
 **A:**
 * **Relationship between TROS and ROS2:**
     * TROS (TogetheROS.Bot) is Horizon's robot operating system, optimized and adapted from open-source ROS2 for its RDK hardware platform.
@@ -52,20 +52,20 @@ This section addresses frequently asked questions about developing and using Tog
         ```
 * **Note:** ROS packages compiled directly on x86 (not cross-compiled) cannot run on ARM-based RDK boards, and vice versa. Ensure your programs are compiled for the target architecture.
 
-### Q3: How is TROS installed on the RDK board? Is manual installation required?
+## Q3: How is TROS installed on the RDK board? Is manual installation required?
 **A:**
 * TROS is **pre-installed** on the board when you flash the official RDK OS system image. You do not need to manually install TROS after flashing.
 * You can update or incrementally install TROS packages via the APT package manager. With the official Horizon APT source configured, `sudo apt update && sudo apt upgrade` will update installed TROS packages.
 * Older tools like `hhp` or manual symlink steps are generally no longer needed in newer TROS versions.
 
-### Q4: Where can I find the source code for TROS-related packages?
+## Q4: Where can I find the source code for TROS-related packages?
 **A:**
 * **TROS Manual:** The official TROS user manual usually provides GitHub repository links for core packages or examples.
 * **NodeHub:** If a package is provided via NodeHub (the Horizon robotics app store/component platform), its introduction page usually includes a source code link.
 * **GitHub D-Robotics Organization:** Most open-source TROS packages are hosted under the **D-Robotics** organization ([https://github.com/D-Robotics](https://github.com/D-Robotics)). Search for the package name to find its repository.
 * **README:** Each TROS package repository typically contains a detailed `README.md` with build instructions, usage, parameters, dependencies, etc.
 
-### Q5: What should I pay attention to when compiling TROS packages from source?
+## Q5: What should I pay attention to when compiling TROS packages from source?
 **A:**
 1.  **When to compile from source:**
     * **For experience:** If you just want to try existing TROS features, you **do not need** to compile from source. Flash the latest RDK OS image and run pre-built packages.
@@ -89,7 +89,7 @@ This section addresses frequently asked questions about developing and using Tog
         ```
     * The community usually cannot provide one-on-one support for individual build environments.
 
-### Q6: What if I get errors when installing standard ROS2 on the RDK board?
+## Q6: What if I get errors when installing standard ROS2 on the RDK board?
 **A:** If you try to install a standard ROS2 distribution (e.g., Foxy, Humble) on the RDK board (which may already have TROS pre-installed) and encounter issues:
 1.  **Use recommended installation tools:**
     * Try popular third-party ROS installation tools, such as "FishROS One-Click Installer":
@@ -106,7 +106,7 @@ This section addresses frequently asked questions about developing and using Tog
 3.  **Check network and sources:** Ensure the board has network access and can reach ROS and Ubuntu official sources.
 4.  **Check error logs:** Carefully read any error messages during installation for clues (dependency conflicts, download failures, build errors, etc.).
 
-### Q7: What are recommended resources for multimedia (video streaming, encoding/decoding) in TROS?
+## Q7: What are recommended resources for multimedia (video streaming, encoding/decoding) in TROS?
 **A:** The official TROS manual usually has dedicated sections or examples on using RDK multimedia capabilities in ROS2.
 * **Community Manual - Robot Development - Application Examples - Video Applications (video_boxs):**
     [https://developer.d-robotics.cc/rdk_doc/Robot_development/apps/video_boxs](https://developer.d-robotics.cc/rdk_doc/Robot_development/apps/video_boxs)
@@ -120,7 +120,7 @@ This section addresses frequently asked questions about developing and using Tog
     ![TROS Multimedia Solution Diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/tros2.png)
     ![TROS Multimedia Solution Diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/tros3.png)
 
-### Q8: After launching a USB or MIPI camera node, the terminal says "[usb_camera_calibration.yaml] does not exist!" Is this normal?
+## Q8: After launching a USB or MIPI camera node, the terminal says "[usb_camera_calibration.yaml] does not exist!" Is this normal?
 **A:** This message is **usually normal and does not necessarily mean the camera isn't working**.
 * **Log level:** Many ROS nodes default to `INFO` or `WARN`. When starting, the camera node tries to load an intrinsic calibration file (usually a `.yaml` with focal length, distortion, etc.). If not found, it warns but usually continues with default or uncalibrated parameters.
 * **Function check:**
@@ -132,7 +132,7 @@ This section addresses frequently asked questions about developing and using Tog
         4.  Use `rqt_image_view` (on PC or board desktop) to view the image topic.
 * **When calibration is needed:** If your application needs precise image measurements, 3D reconstruction, or undistortion, a correct calibration file is important. For simple display or AI inference, missing calibration may not matter.
 
-### Q9: Why does the browser not display images or AI results when using TROS WebSocket visualization?
+## Q9: Why does the browser not display images or AI results when using TROS WebSocket visualization?
 **A:** There are many possible causes. Troubleshoot step by step:
 1.  **Ensure relevant ROS nodes are running:**
     * **Image publisher node:** A node (e.g., `mipi_cam`, `usb_cam`, or playback node) must be publishing image topics.
@@ -166,7 +166,7 @@ This section addresses frequently asked questions about developing and using Tog
 
 8.  **Refresh the page:** Sometimes, simply refreshing (Ctrl+R or Cmd+R) resolves temporary issues.
 
-### Q10: How to configure TROS for smart voice features or use a custom USB microphone?
+## Q10: How to configure TROS for smart voice features or use a custom USB microphone?
 **A:**
 1.  **Check sound card devices:**
     * Confirm your microphone (onboard or USB) is recognized:
@@ -188,7 +188,7 @@ This section addresses frequently asked questions about developing and using Tog
 
 4.  **Permissions:** Ensure the process running the voice node has permission to access audio devices.
 
-### Q11: Why is it not recommended to run Rviz or Gazebo directly on RDK embedded devices? What is the recommended approach?
+## Q11: Why is it not recommended to run Rviz or Gazebo directly on RDK embedded devices? What is the recommended approach?
 **A:**
 * **Resource consumption:** Rviz and Gazebo are powerful but resource-intensive, requiring strong CPU, lots of RAM, and (especially for Gazebo and complex Rviz configs) good GPU acceleration.
 * **Embedded device limitations:** RDK boards have limited CPU, memory, and graphics power. Running Rviz or Gazebo directly may:
@@ -207,7 +207,7 @@ This section addresses frequently asked questions about developing and using Tog
 
 This way, compute-intensive visualization and simulation run on the PC, while the RDK board focuses on real-time robot applications, ensuring overall performance and stability.
 
-### Q12: The RDK X3 kernel is old. Can it still support RealSense D435i? How to install?
+## Q12: The RDK X3 kernel is old. Can it still support RealSense D435i? How to install?
 **A:**
 * **Support:** Although RDK X3's Linux kernel may be old (e.g., 4.14.x), Horizon usually **pre-integrates required kernel patches and drivers** for common peripherals (like Intel RealSense cameras) in the official RDK OS image.
 * **Installation:** You **do not need** to build kernel modules from RealSense SDK source. Horizon provides APT packages for RealSense drivers and tools.
@@ -220,7 +220,7 @@ This way, compute-intensive visualization and simulation run on the PC, while th
 * **Usage:** After installation, you can use the RealSense SDK (librealsense2) API to get depth, color, IR, and IMU data (for D435i).
 * **API details:** For programming with librealsense2, refer to Intel RealSense SDK documentation and examples.
 
-### Q13: How to configure zero-copy data transfer in TROS?
+## Q13: How to configure zero-copy data transfer in TROS?
 **A:** Zero-copy is a technique to optimize large data (e.g., images) transfer between ROS2 nodes by avoiding unnecessary memory copies, often via shared memory. TROS (based on ROS2) supports zero-copy.
 
 * **TROS Foxy (ROS2 Foxy):**
@@ -241,7 +241,7 @@ This way, compute-intensive visualization and simulation run on the PC, while th
     * Horizon's official docs on TROS communication optimization or specific demos (e.g., image transfer) usually include zero-copy configuration guides.
         For example: [RDK Docs - ROS Communication - Zero-Copy Configuration](https://developer.d-robotics.cc/rdk_doc/Robot_development/quick_demo/demo_communication) (verify link validity).
 
-### Q14: Besides the official Horizon APT source, are there other public ROS2 sources available?
+## Q14: Besides the official Horizon APT source, are there other public ROS2 sources available?
 **A:** Yes. Standard ROS2 distributions (Foxy, Humble, Iron, etc.) have official APT sources maintained by Open Robotics (now Intrinsic).
 * **ROS2 official source:**
     * Usually at `http://packages.ros.org/ros2/ubuntu`.

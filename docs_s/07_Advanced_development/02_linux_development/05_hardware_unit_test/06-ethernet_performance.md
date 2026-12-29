@@ -24,7 +24,7 @@ sidebar_position: 6
 
  ![Ethernet_usage_diagram.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/images_to_upload/Ethernet_usage_diagram.png)
 
-1. **选择连接方式：** `开发板`- `电脑`直连或者`开发板` - `开发板` 直连。
+1. **选择连接方式：** `开发板`- `电脑` 直连或者 `开发板` - `开发板` 直连。
 2. **确定服务器和客户端：** 开发板做客户端和服务端都可以，对端设备可以是个人电脑（PC），也可以是另一块开发板。
 3. **确定网段：** 配置为相同网段的 IP 地址。
 
@@ -36,7 +36,7 @@ sidebar_position: 6
 
 在本测试中配置如下：
 
-- **连接方式 ：** `开发板`- `电脑`直连。
+- **连接方式 ：** `开发板`- `电脑` 直连。
 - **服务器（PC）：** IP 地址为 `192.168.127.195`
 - **客户端（开发板）：** IP 地址为 `192.168.127.10`
 
@@ -60,7 +60,7 @@ PING 192.168.127.195 (192.168.127.195) from 192.168.127.10 eth0: 56(84) bytes of
 
 ### 步骤一：启动服务器
 
-在 PC 上使用 `iperf3` 启动服务器。首先，前往[iperf 官网](https://iperf.fr/iperf-download.php) 下载 iperf3 安装包并完成安装。
+在 PC 上使用 `iperf3` 启动服务器。首先，前往 [iperf 官网](https://iperf.fr/iperf-download.php) 下载 iperf3 安装包并完成安装。
 
 在 Windows 系统上，通过命令提示窗口（cmd）执行命令：
 

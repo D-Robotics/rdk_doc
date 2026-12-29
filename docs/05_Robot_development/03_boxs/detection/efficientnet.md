@@ -10,13 +10,13 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-EfficientNet_Det目标检测算法示例使用图片作为输入，利用BPU进行算法推理，发布包含目标类别和检测框的算法msg。
+EfficientNet_Det 目标检测算法示例使用图片作为输入，利用 BPU 进行算法推理，发布包含目标类别和检测框的算法 msg。
 
-EfficientNet_Det是从  (https://github.com/HorizonRobotics-Platform/ModelZoo/tree/master/EfficientDet) 获得的 Onnx 模型，使用[COCO数据集](http://cocodataset.org/)进行训练，支持的目标检测类型包括人、动物、水果、交通工具等共80种类型。
+EfficientNet_Det 是从  (https://github.com/HorizonRobotics-Platform/ModelZoo/tree/master/EfficientDet) 获得的 Onnx 模型，使用 [COCO 数据集](http://cocodataset.org/) 进行训练，支持的目标检测类型包括人、动物、水果、交通工具等共 80 种类型。
 
 代码仓库： (https://github.com/D-Robotics/hobot_dnn)
 
-应用场景：EfficientNet_Det可实现车辆检测等功能，主要应用于自动驾驶、智能家居等领域。
+应用场景：EfficientNet_Det 可实现车辆检测等功能，主要应用于自动驾驶、智能家居等领域。
 
 烟雾检测案例： (https://github.com/abg3/Smoke-Detection-using-Tensorflow-2.2)
 
@@ -24,7 +24,7 @@ EfficientNet_Det是从  (https://github.com/HorizonRobotics-Platform/ModelZoo/tr
 
 | 平台                  | 运行方式     | 示例功能                                                     |
 | --------------------- | ------------ | ------------------------------------------------------------ |
-| RDK X3, RDK X3 Module | Ubuntu 20.04 (Foxy), Ubuntu 22.04 (Humble) | · 启动MIPI/USB摄像头，并通过web展示推理渲染结果<br/>· 使用本地回灌，渲染结果保存在本地 |
+| RDK X3, RDK X3 Module | Ubuntu 20.04 (Foxy), Ubuntu 22.04 (Humble) | · 启动 MIPI/USB 摄像头，并通过 web 展示推理渲染结果<br/>· 使用本地回灌，渲染结果保存在本地 |
 
 ## 算法信息
 
@@ -34,23 +34,23 @@ EfficientNet_Det是从  (https://github.com/HorizonRobotics-Platform/ModelZoo/tr
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 20.04/Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 20.04/Ubuntu 22.04 系统镜像。
 
-2. RDK已成功安装TogetheROS.Bot。
+2. RDK 已成功安装TogetheROS.Bot。
 
-3. RDK已安装MIPI或者USB摄像头，无摄像头的情况下通过回灌本地JPEG/PNG格式图片或者MP4、H.264和H.265的视频方式体验算法效果。
+3. RDK 已安装 MIPI 或者 USB 摄像头，无摄像头的情况下通过回灌本地 JPEG/PNG 格式图片或者 MP4、H.264 和 H.265 的视频方式体验算法效果。
 
-4. 确认PC机能够通过网络访问RDK。
+4. 确认 PC 机能够通过网络访问 RDK。
 
 ## 使用介绍
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
-#### 使用MIPI摄像头发布图片
+#### 使用 MIPI 摄像头发布图片 {#使用mipi摄像头发布图片}
 
-EfficientNet_Det目标检测算法示例订阅sensor package发布的图片，经过推理后发布算法msg，通过websocket package实现在PC端浏览器上渲染显示发布的图片和对应的算法结果。
+EfficientNet_Det 目标检测算法示例订阅 sensor package 发布的图片，经过推理后发布算法 msg，通过 websocket package 实现在 PC 端浏览器上渲染显示发布的图片和对应的算法结果。
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -85,7 +85,7 @@ ros2 launch dnn_node_example dnn_node_example.launch.py dnn_example_config_file:
 
 </Tabs>
 
-#### 使用USB摄像头发布图片
+#### 使用 USB 摄像头发布图片 {#使用usb摄像头发布图片}
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -122,7 +122,7 @@ ros2 launch dnn_node_example dnn_node_example.launch.py dnn_example_config_file:
 
 #### 使用本地图片回灌
 
-EfficientNet_Det目标检测算法示例使用本地JPEG/PNG格式图片回灌，经过推理后将算法结果渲染后的图片存储在本地的运行路径下。
+EfficientNet_Det 目标检测算法示例使用本地 JPEG/PNG 格式图片回灌，经过推理后将算法结果渲染后的图片存储在本地的运行路径下。
 
 
 <Tabs groupId="tros-distro">
@@ -173,9 +173,9 @@ ros2 launch dnn_node_example dnn_node_example_feedback.launch.py dnn_example_con
 [example-3] [WARN] [1655093202.302124315] [example]: Smart fps 7.10
 ```
 
-输出log显示，发布算法推理结果的topic为`hobot_dnn_detection`，订阅图片的topic为`/hbmem_img`。
+输出 log 显示，发布算法推理结果的 topic 为 `hobot_dnn_detection`，订阅图片的 topic 为 `/hbmem_img`。
 
-在PC端的浏览器输入http://IP:8000 即可查看图像和算法渲染效果（IP为RDK的IP地址）：
+在 PC 端的浏览器输入 http://IP:8000 即可查看图像和算法渲染效果（IP 为 RDK 的 IP 地址）：
 
 ![render_web](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/detection/image/box_basic/efficient_det_render_web.jpeg)
 
@@ -191,6 +191,6 @@ ros2 launch dnn_node_example dnn_node_example_feedback.launch.py dnn_example_con
 [example-1] [INFO] [1654931461.278396934] [PostProcessBase]: det rect: 79.3884 263.497 373.645 372.554, det type: couch, score:1.0287
 ```
 
-输出log显示，算法使用输入的图片推理出2个目标，并输出了目标检测框坐标（输出的坐标顺序分别是人体框的左上的x和y坐标，和右下的x和y坐标）和类别。存储的渲染图片文件名为render_feedback_0_0.jpeg，渲染图片效果：
+输出 log 显示，算法使用输入的图片推理出 2 个目标，并输出了目标检测框坐标（输出的坐标顺序分别是人体框的左上的 x 和 y 坐标，和右下的 x 和 y 坐标）和类别。存储的渲染图片文件名为render_feedback_0_0.jpeg，渲染图片效果：
 
 ![render_feedback](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/detection/image/box_basic/efficient_det_render_feedback.jpeg)

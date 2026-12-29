@@ -23,6 +23,6 @@ If there is no display for more than **2 minutes**, use serial debug to check wh
 After Ubuntu Desktop boots, the desktop is shown as below:
 
 <img 
-                src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/boot_system.png" 
+                src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/boot_system.png" 
                 style={{ width: '100%', height: 'auto', align:'center'}}
         />

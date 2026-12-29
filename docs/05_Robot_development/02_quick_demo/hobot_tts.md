@@ -23,20 +23,20 @@ import TabItem from '@theme/TabItem';
 | RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | 订阅文本消息，然后转化为语音数据，最后播放出去 |
 | RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | 订阅文本消息，然后转化为语音数据，最后播放出去 |
 
-**注意：仅支持RDK X3，RDK X3 Module暂不支持， RDK S100只支持USB语音设备。**
+**注意：仅支持 RDK X3，RDK X3 Module 暂不支持， RDK S100 只支持 USB 语音设备。**
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 20.04/Ubuntu 22.04系统镜像。
-2. RDK已成功安装TogetheROS.Bot。
-3. 已有RDK适配的音频驱动板，并参考[智能语音章节](../03_boxs/audio/hobot_audio.md)搭建好环境。
+1. RDK 已烧录好 Ubuntu 20.04/Ubuntu 22.04 系统镜像。
+2. RDK 已成功安装TogetheROS.Bot。
+3. 已有 RDK 适配的音频驱动板，并参考 [智能语音章节](../03_boxs/audio/hobot_audio.md) 搭建好环境。
 4. 音频板耳机接口连接耳机或音响。
 
 ## 使用方式
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
 1. 首次运行需要下载模型文件并解压，详细命令如下：
 
@@ -67,7 +67,7 @@ import TabItem from '@theme/TabItem';
     ```
 
 :::caution **注意**
-**如果`sudo apt update`命令执行失败或报错，请查看[常见问题](/docs/08_FAQ/01_hardware_and_system.md)章节的`Q10: apt update 命令执行失败或报错如何处理？`解决。**
+**如果 `sudo apt update` 命令执行失败或报错，请查看 [常见问题](/docs/08_FAQ/01_hardware_and_system.md) 章节的 `Q10: apt update 命令执行失败或报错如何处理？` 解决。**
 :::
 
 2. 运行如下命令检查音频设备是否正常：
@@ -77,22 +77,22 @@ import TabItem from '@theme/TabItem';
     by-path  controlC0  pcmC0D0c  pcmC0D1p  timer
     ```
 
-    如果出现类似`pcmC0D1p`音频播放设备则表示设备正常。
+    如果出现类似 `pcmC0D1p` 音频播放设备则表示设备正常。
 
     <Tabs groupId="board_type">
     <TabItem value="rdk_x3" label="RDK_X3">
 
-    首次使用音频板需要使用`srpi-config`进行配置，配置方法参考RDK用户手册[RDK X3微雪Audio Drive](/docs/03_Basic_Application/05_audio/rdk_x3_and_rdk_x3_module/audio_driver_hat2_rev2.md)章节。
+    首次使用音频板需要使用 `srpi-config` 进行配置，配置方法参考 RDK 用户手册 [RDK X3 微雪 Audio Drive](/docs/03_Basic_Application/05_audio/rdk_x3_and_rdk_x3_module/audio_driver_hat2_rev2.md) 章节。
 
     </TabItem>
     <TabItem value="rdk_x5" label="RDK_X5">
 
-    首次使用音频板需要使用`srpi-config`进行配置，配置方法参考RDK用户手册[RDK X5微雪Audio Drive](/docs/03_Basic_Application/05_audio/rdk_x5/audio_driver_hat2_rev2.md)章节。
+    首次使用音频板需要使用 `srpi-config` 进行配置，配置方法参考 RDK 用户手册 [RDK X5 微雪 Audio Drive](/docs/03_Basic_Application/05_audio/rdk_x5/audio_driver_hat2_rev2.md) 章节。
     
     </TabItem>
     </Tabs>
 
-3. 启动hobot_tts程序
+3. 启动 hobot_tts 程序
 
     <Tabs groupId="tros-distro">
     <TabItem value="foxy" label="Foxy">
@@ -122,9 +122,9 @@ import TabItem from '@theme/TabItem';
     ros2 run hobot_tts hobot_tts
     ```
 
-    注意：若音频播放设备不是`pcmC0D1p`，则需要使用参数`playback_device`指定播放音频设备。例如音频播放设备为`pcmC1D1p`，启动命令为：`ros2 run hobot_tts hobot_tts --ros-args -p playback_device:="hw:1,1"`； usb设备启动命令为：`ros2 run hobot_tts hobot_tts --ros-args -p playback_device:="plughw:1,1"`
+    注意：若音频播放设备不是 `pcmC0D1p`，则需要使用参数 `playback_device` 指定播放音频设备。例如音频播放设备为 `pcmC1D1p`，启动命令为：`ros2 run hobot_tts hobot_tts --ros-args -p playback_device:="hw:1,1"`； usb 设备启动命令为：`ros2 run hobot_tts hobot_tts --ros-args -p playback_device:="plughw:1,1"`
 
-4. 新开一个终端，使用echo命令发布一条topic
+4. 新开一个终端，使用 echo 命令发布一条 topic
 
   <Tabs groupId="tros-distro">
   <TabItem value="foxy" label="Foxy">

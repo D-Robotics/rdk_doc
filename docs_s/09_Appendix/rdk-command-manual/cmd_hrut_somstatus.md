@@ -4,11 +4,11 @@ sidebar_position: 1
 
 # hrut_somstatus
 
-**hrut_somstatus** 命令可以获取温度传感器温度、CPU\BPU的运行频率以及BPU负载。
+**hrut_somstatus** 命令可以获取温度传感器温度、CPU\BPU 的运行频率以及 BPU 负载。
 
 ## 语法说明
 
-```
+```bash
 sudo hrut_somstatus
 ```
 
@@ -80,5 +80,5 @@ bpu status information---->
 
 **bpu status information（BPU 状态信息）**：
 
-- `ratio`：BPU运行时的负载率。
+- `ratio`：BPU 运行时的负载率。
 - 这些信息显示了 BPU 负载。

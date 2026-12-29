@@ -10,11 +10,11 @@ vio_capture 是一个位于 /app/cdev_demo 中的 C 语言开发代码示例 \
 
 ## 效果展示
 我们通过 vscode 执行本示例，观察摄像头捕获的图像
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_example_effect_1.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_example_effect_1.png)
 
 捕获的图片我们用 yuvplayer 检查，看是否符合我们的预期。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/yuv0_img.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/yuv0_img.png)
 
 
 ## 硬件准备
@@ -23,12 +23,12 @@ vio_capture 是一个位于 /app/cdev_demo 中的 C 语言开发代码示例 \
 
 该示例不需要鼠标和键盘，所以这里连接了摄像头 HDMI 显示屏，网线接口，电源线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_hardware_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# tree
 .
 ├── capture.c
@@ -37,7 +37,7 @@ root@ubuntu:/app/cdev_demo/vio_capture# tree
 
 ### 编译以及运行
 我们直接在该目录下使用 make 即可编译出 capture 可执行文件。
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# tree
 .
 ├── capture
@@ -49,7 +49,7 @@ root@ubuntu:/app/cdev_demo/vio_capture# tree
 
 ### 执行效果
 
-```
+```bash
 
 root@ubuntu:/app/cdev_demo/vio_capture# ./capture -b 16 -c 10 -h 1080 -w 1920
 2000/01/01 08:32:50.675 !INFO [OpenCamera][0450]hbn module
@@ -195,7 +195,7 @@ root@ubuntu:/app/cdev_demo/vio_capture#
 
 我们使用 ls -la 命令检查是否有抓到 raw 和 yuv 图像
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# ls -la
 total 70964
 drwxrwxr-x  2 root video    4096 Jan  1 08:07 .
@@ -232,7 +232,7 @@ raw 图一般比较暗， yuv 图像经过了 isp 处理，会更加还原现实
 ## 详细介绍
 
 ### 示例程序参数选项说明
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio_capture# ./capture 
 Usage: capture [OPTION...]
 capture sample -- An example of capture yuv/raw
@@ -251,7 +251,7 @@ for any corresponding short options.
 示例程序参数选项说明 \
 --width	 -w：是摄像头 sensor 的输出宽度 \
 --height -h：是摄像头 sensor 的输出高度 \
---bit	-b：是RAW 位深（通常 8/10/16 ）\
+--bit	-b：是 RAW 位深（通常 8/10/16 ）\
 --count	-c：是捕获帧数
 
 我们这里可以列举一些标配 sensor 的示例参数，方便参考使用。
@@ -264,14 +264,14 @@ for any corresponding short options.
 本示例主要是从摄像头捕获 YUV 和 RAW 图，逻辑相对简单，打开摄像头之后，调用 libspcdev 库提供的接口之后，可以直接获取到 YUV 和 RAW 图进行保存。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_software_arch.png)
 </center>
 
 
 ### API 流程说明
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio_capture_api_flow.png)
 </center>
 
 

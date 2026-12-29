@@ -149,7 +149,7 @@ Latency depends on model size and core count; consider async execution to avoid 
 
 #### Example
 
-```
+```python
 # Suppose `model` is loaded and `inputs` are prepared
 input_tensor = model.inputs[0]
 

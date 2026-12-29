@@ -64,13 +64,13 @@ Select `UNSET` to uninstall the audio driver and related configurations.
 Check if the sound card exists and verify the device number.
 
 - To confirm if the sound card is registered, run:
-```
+```shell
 cat /proc/asound/cards 
 ```
 
 Example output:
 
-```
+```bash
  root@ubuntu:~# cat /proc/asound/cards
  0 [hobotsnd6      ]: hobotsnd6 - hobotsnd6
                       hobotsnd6
@@ -79,13 +79,13 @@ Example output:
 If an entry similar to "hobotsnd6" is visible, it indicates that the sound card has been recognized.
 
 - To check the location of the functional devices, run:
-```
+```shell
 cat /proc/asound/devices
 ```
 
 Example output:
 
-```
+```bash
 root@ubuntu:~# cat /proc/asound/devices
     2: [ 0]   : control
     3: [ 0- 0]: digital audio playback
@@ -103,7 +103,7 @@ root@ubuntu:~# cat /proc/asound/devices
 
 Use tinycap to record 2-channel audio:
 
-```
+```shell
 tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 ```
 
@@ -112,7 +112,7 @@ tinycap ./2chn_test.wav -D 0 -d 0 -c 2 -b 16 -r 48000 -p 512 -n 4 -t 5
 
 Using tinyplay to play recorded audio files, the commonly used parameters are as follows:
 
-```
+```shell
 tinyplay ./2chn_test.wav -D 0 -d 1
 ```
 

@@ -47,7 +47,7 @@ index: 3  sensor_name: ar0820std-1080p30        config_file:linear_1920x1080_yuv
 **Command Parameter Descriptions:**
 
 - `s <sensor_index>`: This option specifies the sensor index to be used. The user must provide a valid index value.
-- `l <link_port>`: This option specifies the port used to connect Serdes Sensors. It is mandatory for Serdes sensors.
+- `l <link_port>`: This option specifies the port used to connect SerDes Sensors. It is mandatory for SerDes sensors.
 - `h`: Displays help information.
 
 #### Execution Results
@@ -146,7 +146,7 @@ index: 4  sensor_name: ovx3cstd-30fps           config_file:linear_1920x1280_yuv
 **Command Parameter Descriptions:**
 
 - `c <sensor>`: This option specifies the sensor index to be used. The user must provide a valid index value.
-- `l <link_port>`: This option specifies the port used to connect Serdes Sensors. It is mandatory for Serdes sensors.
+- `l <link_port>`: This option specifies the port used to connect SerDes Sensors. It is mandatory for SerDes sensors.
 - `h`: Displays help information.
 
 #### Execution Results
@@ -154,7 +154,7 @@ index: 4  sensor_name: ovx3cstd-30fps           config_file:linear_1920x1280_yuv
 Taking the imx219 sensor and the ar0820std 4K sensor as examples, execute `./get_multi_vin_data -c "sensor=0" -c "sensor=2 link=1"`.
 
 :::caution Note
-The value set for `link` depends on the port to which the Serdes sensor is connected on the deserializer. Ensure the Serdes sensor is connected to the specified port.
+The value set for `link` depends on the port to which the SerDes sensor is connected on the deserializer. Ensure the SerDes sensor is connected to the specified port.
 :::
 
 ```shell

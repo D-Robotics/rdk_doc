@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 硬件资料
 
-本章节提供RDK X3（旭日X3派）的产品手册和设计资料，帮助开发者全面了解产品，并为硬件设计工作提供指导。
+本章节提供 RDK X3（旭日 X3 派）的产品手册和设计资料，帮助开发者全面了解产品，并为硬件设计工作提供指导。
 
 ## 产品手册
 
@@ -22,7 +22,7 @@ sidebar_position: 1
 - [RDK X3 2.0 原理图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_2.0_IO_Schematics.pdf)
 
 **机械尺寸图**
-- [RDK X3 1.0 3D机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_3D_Step_Models_1.0.STEP)
-- [RDK X3 2.0 3D机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_3D_Step_Models.STEP)
-- [RDK X3 1.0 2D机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_2D_1.0.pdf)
-- [RDK X3 2.0 2D机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_2D_2.0.pdf)
+- [RDK X3 1.0 3D 机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_3D_Step_Models_1.0.STEP)
+- [RDK X3 2.0 3D 机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_3D_Step_Models.STEP)
+- [RDK X3 1.0 2D 机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_2D_1.0.pdf)
+- [RDK X3 2.0 2D 机械尺寸图](https://archive.d-robotics.cc/downloads/hardware/rdk_x3/RDK_X3_2D_2.0.pdf)

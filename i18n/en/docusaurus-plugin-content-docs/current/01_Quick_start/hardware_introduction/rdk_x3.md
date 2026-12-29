@@ -29,8 +29,8 @@ RDK X3 provides interfaces such as Ethernet port, USB, camera, LCD, HDMI, 40-pin
 
 | No. | Function | No. | Function | No. | Function |
 | --- | -------- | --- | -------- | --- | -------- |
-| 1 | USB Type C power interface | 2 | MIPI CSI camera interface | 3 | Debug serial port |
-| 4 | Micro USB 2.0 interface | 5 | Two USB 2.0 Type A interfaces | 6 | USB 3.0 Type A interface |
+| 1 | USB Type-C power interface | 2 | MIPI CSI camera interface | 3 | Debug serial port |
+| 4 | Micro USB 2.0 interface | 5 | Two USB 2.0 Type-A interfaces | 6 | USB 3.0 Type-A interface |
 | 7 | Gigabit Ethernet port | 8 | 40-pin GPIO | 9 | HDMI interface |
 | 10 | Power and status LED indicators | 11 | Wi-Fi antenna interface | 12 | TF card interface (bottom) |
 
@@ -91,7 +91,7 @@ Steps for module installation:
 <TabItem value="x3" label="RDK X3">
 
 
-The development board provides one USB Type C interface (Interface 1) as the power supply interface, which requires the use of a power adapter supporting 5V/3A to power the development board. After connecting the power adapter to the development board, the development board's <font color='Red'>red</font> power indicator light illuminates, indicating that the development board is powered properly.
+The development board provides one USB Type-C interface (Interface 1) as the power supply interface, which requires the use of a power adapter supporting 5V/3A to power the development board. After connecting the power adapter to the development board, the development board's <font color='Red'>red</font> power indicator light illuminates, indicating that the development board is powered properly.
 
 </TabItem>
 
@@ -274,8 +274,8 @@ Due to the X3 chip providing only one USB interface, the development board imple
 | Interface Type    | Interface Number | Quantity | Interface Description                                       |
 | ----------------- | ---------------- | -------- | ------------------------------------------------------------ |
 | Micro USB 2.0     | Interface 4      | 1        | USB Device mode, used for connecting to the host to implement functions such as ADB, Fastboot, UVC, etc. |
-| USB 2.0 Type A    | Interface 5      | 2        | USB Host mode, used for connecting USB 2.0 peripherals      |
-| USB 3.0 Type A    | Interface 6      | 1        | USB Host mode, used for connecting USB 3.0 peripherals      |
+| USB 2.0 Type-A    | Interface 5      | 2        | USB Host mode, used for connecting USB 2.0 peripherals      |
+| USB 3.0 Type-A    | Interface 6      | 1        | USB Host mode, used for connecting USB 3.0 peripherals      |
 
 :::note USB Modes
 The USB host/device mode switch is completely implemented by the hardware circuit. Users only need to connect the devices according to the logic in the above table.
@@ -287,7 +287,7 @@ The USB host and device functions on the development board are mutually exclusiv
 
 Video: https://www.youtube.com/watch?v=xOepQzxnjCI&list=PLSxjn4YS2IuFUWcLGj2_uuCfLYnNYw6Ld&index=13
 
-The USB Type A interfaces (Interfaces 5 and 6) on the development board support USB flash drive functionality. They can automatically detect and mount USB flash drives. The default mount directory is `/media/sda1`. Users can use the `touch` command to confirm that the USB flash drive is working properly, as shown below:
+The USB Type-A interfaces (Interfaces 5 and 6) on the development board support USB flash drive functionality. They can automatically detect and mount USB flash drives. The default mount directory is `/media/sda1`. Users can use the `touch` command to confirm that the USB flash drive is working properly, as shown below:
 
 ```bash
 sunrise@ubuntu:/media/sda1$ sudo touch test
@@ -299,7 +299,7 @@ sunrise@ubuntu:/media/sda1$
 
 ### Using a USB Serial Port Adapter
 
-The USB Type A interfaces (Interfaces 5 and 6) on the development board support USB serial port adapter functionality. They can automatically detect the USB serial port adapter and create device nodes `/dev/ttyUSB*` or `/dev/ttyACM*` (the asterisk represents a number starting from 0). Users can refer to the [UART Usage](../../03_Basic_Application/03_40pin_user_guide/uart.md#40pin_uart_usage) section for instructions on using the serial port.
+The USB Type-A interfaces (Interfaces 5 and 6) on the development board support USB serial port adapter functionality. They can automatically detect the USB serial port adapter and create device nodes `/dev/ttyUSB*` or `/dev/ttyACM*` (the asterisk represents a number starting from 0). Users can refer to the [UART Usage](../../03_Basic_Application/03_40pin_user_guide/uart.md#40pin_uart_usage) section for instructions on using the serial port.
 
 </TabItem>
 
@@ -309,8 +309,8 @@ The RDK X3 core module only supports one USB3.0 interface. Therefore, the carrie
 
 | Interface Type        | Interface Number | Quantity | Description                |
 | --------------------- | ---------------- | -------- | -------------------------- |
-| USB3.0 Type A Host    | Interface 3      | 4        | Used for USB peripherals   |
-| Micro USB2.0 Device   | Interface 7      | 1        | Used for adb debugging and fastboot flashing |
+| USB3.0 Type-A Host    | Interface 3      | 4        | Used for USB peripherals   |
+| Micro USB2.0 Device   | Interface 7      | 1        | Used for adb debugging and Fastboot flashing |
 
 :::note USB Modes
 The USB host/device mode switch is completely implemented by the hardware circuit. Users only need to connect the devices according to the logic in the above table.
@@ -328,7 +328,7 @@ The USB host and device functions on the development board are mutually exclusiv
 
 Video: https://www.youtube.com/watch?v=7xNgU1i2xsk&list=PLSxjn4YS2IuFUWcLGj2_uuCfLYnNYw6Ld&index=2
 
-The development board's USB Type A interface supports USB camera functionality and can automatically detect the connection of a USB camera and create a device node `/dev/video8`. Users can use the `v4l2` command to confirm if the USB camera is working properly, as shown below:
+The development board's USB Type-A interface supports USB camera functionality and can automatically detect the connection of a USB camera and create a device node `/dev/video8`. Users can use the `v4l2` command to confirm if the USB camera is working properly, as shown below:
 
 ```bash
 sunrise@ubuntu:/media/sda1$ sudo v4l2-ctl -d /dev/video8 --all
@@ -608,7 +608,7 @@ The RDK X3 Module carrier board provides a set of control IO interfaces (Interfa
 
 | Pin Number | Pin Name | Function Description                             | Usage                                      |
 | ---------- | -------- | ----------------------------------------------- | ------------------------------------------ |
-| 1          | BOOT     | Used to enter fastboot flashing mode            | Short the jumper cap to ground and power on |
+| 1          | BOOT     | Used to enter Fastboot flashing mode            | Short the jumper cap to ground and power on |
 | 2          | GL_EN    | Used to turn off the input power of the board   | Short the jumper cap to ground             |
 | 3          | R_PG     | Used to indicate the working status of the board | High level indicates normal operation      |
 | 4          | W_EN     | Used to turn off Wi-Fi function                  | Short the jumper cap to ground to turn off Wi-Fi, restart the system to recover |

@@ -8,7 +8,7 @@ The **hrut_socuid** command prints the UID (Unique Identifier) of the current So
 
 ## Syntax
 
-```
+```bash
 hrut_socuid
 ```
 

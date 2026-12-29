@@ -27,7 +27,7 @@ Directly connect MISO and MOSI together using a jumper wire:
 - Run `python3 /app/40pin_samples/test_spi.py`
 - Select the bus number and chip select number from the printed list of SPI controllers as input options. For example, to test `spidev0.0`, enter `0` for both `bus num` and `cs num`, then press Enter:
 
-```
+```text
 List of enabled spi controllers:
 /dev/spidev0.0  /dev/spidev0.1
 Please input SPI bus num:0
@@ -36,7 +36,7 @@ Please input SPI cs num:0
 
 - Once the program runs correctly, it will continuously print `0x55 0xAA`. If it prints `0x00 0x00` instead, the SPI loopback test has failed.
 
-```
+```text
 Starting demo now! Press CTRL+C to exit
 0x55 0xAA
 0x55 0xAA

@@ -4,13 +4,13 @@ sidebar_position: 1
 
 # ip
 
-**ip** 命令与`ifconfig`命令类似，但比 ifconfig 命令更加强大，主要功能是用于显示或设置网络设备。
+**ip** 命令与 `ifconfig` 命令类似，但比 ifconfig 命令更加强大，主要功能是用于显示或设置网络设备。
 
 **ip** 命令是 Linux 加强版的的网络配置工具，用于代替 ifconfig 命令。
 
 ## 语法说明
 
-```
+```text
 ip [ OPTIONS ] OBJECT { COMMAND | help }
 ip [ -force ] -batch filename
 ```
@@ -51,7 +51,7 @@ ip [ -force ] -batch filename
 
 ## 常用命令
 :::info
-以下示例内的IP，网关，路由的地址均为示例，请用户根据实际情况修改。
+以下示例内的 IP，网关，路由的地址均为示例，请用户根据实际情况修改。
 :::
 
 ```shell

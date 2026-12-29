@@ -219,7 +219,7 @@ ros2 launch parking_perception parking_perception.launch.py
 
 After package initialization, the following information is output in the running terminal:
 
-```
+```text
 [INFO] [launch]: All log files can be found below /root/.ros/log/2022-08-02-06-46-55-605266-ubuntu-3669
 [INFO] [launch]: Default logging verbosity is set to INFO
 [INFO] [mipi_cam-1]: process started with pid [3671]

@@ -8,7 +8,7 @@ sidebar_position: 10
 Web 显示摄像头示例是一个位于 `/app/pydev_demo/05_web_display_camera_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何将 MIPI 摄像头的视频流和目标检测结果通过 Web 服务实时推送到浏览器端显示。该示例结合了 MIPI 摄像头采集、目标检测、视频编码和 WebSocket 实时传输等技术，提供了一个完整的 Web 视频监控解决方案。
 
 ## 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_runing.png)
 
 ## 硬件准备
 
@@ -17,14 +17,14 @@ Web 显示摄像头示例是一个位于 `/app/pydev_demo/05_web_display_camera_
 2. 连接官方适配的 MIPI 摄像头
 3. 连接网线到开发板
 4. 连接电源线
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_hw_connect.png)
 
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/05_web_display_camera_sample/` 位置，可以看到 Web 显示摄像头示例包含以下文件：
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_web_display_camera_sample# tree
 .
 ├── mipi_camera_web.py
@@ -67,7 +67,7 @@ python3 mipi_camera_web.py
 运行后，程序会启动 Web 服务，可以通过浏览器访问开发板的 IP 地址查看实时视频流和目标检测结果。
 
 在浏览器中访问 http:// 开发板 IP ，默认的是 http://192.168.127.10。
-![pydev_05_wb_disp_web_img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_web_img.png)
+![pydev_05_wb_disp_web_img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_web_img.png)
 
 点击浏览器中显示的 `web Display` ，即可看到实时视频流和目标检测结果，效果可以查看文章开头的 [效果展示小节](#效果展示)
 
@@ -93,7 +93,7 @@ Web 显示摄像头示例涉及的不仅仅是 mipi_camera_web.py 源码 ， 还
 6. Nginx 服务器：提供静态文件服务和 HTTP 代理功能
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_software_arch.png)
 </center>
 
 ### API 流程说明
@@ -117,7 +117,7 @@ Web 显示摄像头示例涉及的不仅仅是 mipi_camera_web.py 源码 ， 还
 - 通过 WebSocket 推送图像和检测结果
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_api_flow.png)
 </center>
 
 ### FAQ

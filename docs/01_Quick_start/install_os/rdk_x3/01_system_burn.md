@@ -11,16 +11,16 @@ sidebar_position: 1
 
 - 禁止带电时拔插除 USB、HDMI、网线之外的任何设备。
 - RDK X3 的 Type-C USB 接口仅用作供电。
-- RDK X3 开发板需要使用支持 5V/3A 的电源适配器为开发板供电，推荐使用[基础配件清单](../../../07_Advanced_development/01_hardware_development/rdk_x3/accessory.md)中推荐的电源适配器型号。
+- RDK X3 开发板需要使用支持 5V/3A 的电源适配器为开发板供电，推荐使用 [基础配件清单](../../../07_Advanced_development/01_hardware_development/rdk_x3/accessory.md) 中推荐的电源适配器型号。
 - 请不要使用电脑 USB 接口为开发板供电，否则会因供电不足造成开发板异常断电、反复重启等异常情况。
 
 :::
 
 ## 系统启动介质
 
-RDK X3 采用 Micro SD 存储卡作为系统启动介质，烧录时将系统烧录进 Micro SD 卡。
+RDK X3 采用 Micro SD 卡作为系统启动介质，烧录时将系统烧录进 Micro SD 卡。
 
-- 准备至少 8GB 容量的 Micro SD 存储卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。
+- 准备至少 8GB 容量的 Micro SD 卡，以便满足 Ubuntu 系统、应用功能软件对存储空间的需求。
 - SD 读卡器。
 
 ## 烧录工具
@@ -48,7 +48,7 @@ RDK X3 可借助 PC 端工具 **RDK Studio** 和 **Rufus** 来完成 Ubuntu 系�
 双击安装包，随即会出现一个弹窗，单击并按住图标拖到 Applications 图标中。
 
 <img 
-    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
+    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
     style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -62,7 +62,7 @@ RDK X3 可借助 PC 端工具 **RDK Studio** 和 **Rufus** 来完成 Ubuntu 系�
 [[点击此处]](https://rufus.ie/zh/) 进入 Rufus 官网，根据使用平台选择工具版本。
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_install.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -81,7 +81,7 @@ RDK X3 可借助 PC 端工具 **RDK Studio** 和 **Rufus** 来完成 Ubuntu 系�
       - desktop 版本：带有桌面的 Ubuntu 系统，可以外接屏幕、鼠标操作。
       - server 版本：无桌面的 Ubuntu 系统，可以通过串口、网络远程连接操作。
 
-    - RDK X3 出厂已经烧写测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成最新版本系统镜像的烧写。
+    - RDK X3 出厂已经烧录测试版本系统镜像，为确保使用最新版本的系统，建议参考本文档完成最新版本系统镜像的烧录。
 
       - 3.X.X 版本（Ubuntu 22.04）：基于 RDK Linux 开源代码包制作，支持 RDK X3、RDK X3 Module 开发套件。
       - 2.X.X 版本（Ubuntu 20.04）：基于 RDK Linux 开源代码包制作，支持 RDK X3、RDK X3 Module 开发套件。
@@ -90,14 +90,14 @@ RDK X3 可借助 PC 端工具 **RDK Studio** 和 **Rufus** 来完成 Ubuntu 系�
     :::
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 2. 进入所选版本目录，以下载 3.0.3 版本的系统镜像为例，选择 “server” 版本镜像或 “desktop” 版本镜像，点击下载。
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/x3_os_image_download1.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -117,24 +117,24 @@ RDK Studio 工具提供烧录系统功能，并且可以连接设备并进行管
 
 #### 烧录方法
 
-1. 打开 Rufus 工具，在 “设备” 下拉框中选择对应的 Micro SD 存储卡作为目标设备。
+1. 打开 Rufus 工具，在 “设备” 下拉框中选择对应的 Micro SD 卡作为目标设备。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 3. 点击 “选择” 按钮，选择解压出来的 `rdk-x3-ubuntu22-preinstalled-desktop-3.0.3-arm64.img` 文件作为烧录镜像。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_select_image.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_select_image.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 3. 其他参数保持默认，点击 “开始” 按钮，等待烧录完成。
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_success.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/rufus_success.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 

@@ -77,7 +77,7 @@ After modifying, `reboot` to make the configuration take effect.
 
 Video: https://www.youtube.com/watch?v=KrlTudL0_JE&list=PLSxjn4YS2IuFUWcLGj2_uuCfLYnNYw6Ld&index=7
 
-The development board integrates a 2.4GHz wireless WiFi module, which supports Soft AP and Station modes, and runs in Station mode by default. The following introduces how to use the two modes.
+The development board integrates a 2.4GHz wireless Wi-Fi module, which supports Soft AP and Station modes, and runs in Station mode by default. The following introduces how to use the two modes.
 
 ### Station Mode
 In Station mode, the development board as a client and accesses the router's wireless hotspot for internet connection.

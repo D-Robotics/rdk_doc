@@ -52,7 +52,7 @@ spi0: spi@0xA5004000 {
 
 File path: arch/arm64/boot/dts/hobot/hobot-x3-sdb.dts
 
-```
+```c
 /* Configure as master */
 &spi0 {
     status = "okay";
@@ -77,7 +77,7 @@ File path: arch/arm64/boot/dts/hobot/hobot-x3-sdb.dts
 Using spi0 and spi2 configurations as examples
 
 -   The nodes in hobot-x3.dtsi are shared nodes and generally do not need to be modified. For different hardware, modifications will be made in the corresponding dts files.
--   spi0 is configured as spi master and spi2 is configured as spi slave. The attribute isslave = \<1\> in spi2 represents that it is configured as a slave.
+-   spi0 is configured as SPI master and spi2 is configured as SPI slave. The attribute isslave = \<1\> in spi2 represents that it is configured as a slave.
 -   The nodes spidev@0x00 and slave@0x00 in both nodes will be recognized as /dev/spidev0.0 and /dev/spidev2.0 devices in spidev.c and can be accessed by user space.
 
 ## SPI Driver
@@ -190,7 +190,7 @@ static void hb_spi_init_hw(struct hb_spi *hbspi)
 
 ### Debug parameters
 
-The following are the debug parameters outputted in the spi driver:
+The following are the debug parameters outputted in the SPI driver:
 
 ```c
 static int debug;
@@ -281,7 +281,7 @@ root@x3dvbj3-hynix2G-2666:~# cat /sys/module/spi_hobot/parameters/slave_tout
 
 Kernel dts enables spi0 as master mode:
 
-```
+```dts
 /* Configure as master */
 &spi0 {
     status = "okay";
@@ -295,7 +295,7 @@ Kernel dts enables spi0 as master mode:
 
 You can observe the spidev0.0 device node
 
-```
+```bash
 # ls /dev/spidev0.0 
 /dev/spidev0.0
 ```
@@ -308,13 +308,13 @@ Connect the MOSI and MISO pins of the SPI using a connector.
 
 Compile the spidev_tc.c code, the specific code is as follows:
 
-```
+```text
 /opt/gcc-ubuntu-9.3.0-2020.03-x86_64-aarch64-linux-gnu/bin/aarch64-linux-gnu-gcc -o spidev_tc spidev_tc.c -lpthread
 ```
 
 Loopback test command: open /dev/spidev0.0, set the speed to 12MHz, perform read and write operations simultaneously, read and write 1000 bytes each time, test 50 rounds.
 
-```
+```bash
 # ./spidev_tc -D /dev/spidev0.0 -s 12000000 -m 3 -e 1000 -t 50
 spi mode: 0x0
 bits per word: 8

@@ -10,7 +10,7 @@ kernel 会将内核启动日志存储在 ring buffer 中。您若是开机时来
 
 ## 语法说明
 
-```
+```bash
  dmesg [options]
 
        dmesg -C / dmesg --clear
@@ -28,19 +28,19 @@ kernel 会将内核启动日志存储在 ring buffer 中。您若是开机时来
 
 - 显示所有 ring buffer 中的内核日志内容
 
-  ```
+  ```bash
   dmesg
   ```
 
 - 把内核日志保存到文件中
 
-  ```
+  ```bash
   dmesg > kernel.log
   ```
 
 - 清空缓存日志，在调试驱动时，可以减少日志内容
 
-  ```
+  ```bash
   dmesg -C
   ```
 

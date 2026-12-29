@@ -6,13 +6,13 @@ sidebar_position: 5
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=15
 
-Ubuntu系统添加自启动程序的方式有多种方法，本章节提供两种方法作为参考。
+Ubuntu 系统添加自启动程序的方式有多种方法，本章节提供两种方法作为参考。
 
-## 设置自启动Service
+## 设置自启动 Service {#设置自启动service}
 
 1. 创建启动脚本
 
-   使用任何文本编辑器，在`/etc/init.d`目录下创建一个新的启动脚本，假设命名为`your_script_name`，以下是示例脚本的参考内容：
+   使用任何文本编辑器，在 `/etc/init.d` 目录下创建一个新的启动脚本，假设命名为 `your_script_name`，以下是示例脚本的参考内容：
 
    ```bash
    #!/bin/bash
@@ -34,27 +34,27 @@ Ubuntu系统添加自启动程序的方式有多种方法，本章节提供两�
 
 2. 设置启动脚本具有可执行权限
 
-   ```
+   ```bash
    sudo chmod +x /etc/init.d/your_script_name
    ```
 
 3. 使用update-rc.d命令将脚本添加到系统的启动项中
 
-   ```
+   ```bash
    sudo update-rc.d your_script_name defaults
    ```
 
    
 
-4. 使用systemctl命令启用自启动
+4. 使用 systemctl 命令启用自启动
 
-   ```
+   ```bash
    sudo systemctl enable your_script_name
    ```
 
 5. 重启开发板验证自启动服务程序是否运行正常
 
-    ```
+    ```bash
     root@ubuntu:~# systemctl status your_script_name.service 
     ● your_script_name.service - LSB: Start your_service_name at boot time
         Loaded: loaded (/etc/init.d/your_script_name; generated)
@@ -69,9 +69,9 @@ Ubuntu系统添加自启动程序的方式有多种方法，本章节提供两�
 
 rc.local是一个系统服务，用于在系统启动时自动执行一些脚本或命令。这个服务在系统启动时会被自动调用，并在系统启动完成后执行一些用户指定的脚本或命令，以便在系统启动时进行自定义配置或操作。
 
-在早期的Linux发行版中，rc.local是系统启动过程中默认运行的最后一个服务。随着systemd的普及，rc.local被视为遗留的系统服务。
+在早期的 Linux 发行版中，rc.local是系统启动过程中默认运行的最后一个服务。随着 systemd 的普及，rc.local被视为遗留的系统服务。
 
-通过在`sudo vim /etc/rc.local`文件末尾添加启动命令的方式实现，例如：
+通过在 `sudo vim /etc/rc.local` 文件末尾添加启动命令的方式实现，例如：
 
 ```bash
 #!/bin/bash -e

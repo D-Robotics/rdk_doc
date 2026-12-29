@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```bash
 mount [-l|-h|-V]
 mount -a [-fFnrsvw] [-t fstype] [-O optlist]
 mount [-fnrsvw] [-o options] device|dir
@@ -48,24 +48,24 @@ mount [-fnrsvw] [-t fstype] [-o options] device dir
 
 将 /dev/hda1 挂在 /mnt 之下
 
-```
+```bash
 mount /dev/hda1 /mnt
 ```
 
 将 /dev/hda1 用只读模式挂在 /mnt 之下
 
-```
+```bash
 mount -o ro /dev/hda1 /mnt
 ```
 
 将 / 根目录重新挂载为读写模式
 
-```
+```bash
 mount -o remount,rw /
 ```
 
-挂载nfs网络文件系统
+挂载 nfs 网络文件系统
 
-```
+```bash
 mount -t nfs -o nolock 192.168.1.20:/home/ /tmp/nfs
 ```

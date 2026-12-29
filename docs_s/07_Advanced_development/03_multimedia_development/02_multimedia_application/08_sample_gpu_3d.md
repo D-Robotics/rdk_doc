@@ -19,7 +19,7 @@
 ##### 代码位置及目录结构
 - 代码位置 `/app/multimedia_samples/sample_gpu_3d/cl/sample_matrix_multiply`
 - 目录结构
-```
+```text
 └── sample_matrix_multiply
     ├── Makefile
     └── matrix_multiply.c
@@ -63,7 +63,7 @@ Matrices are identical!
 ##### 代码位置及目录结构
 - 代码位置 `/app/multimedia_samples/sample_gpu_3d/gles/sample_bezier`
 - 目录结构
-```
+```text
 sample_bezier/
 ├── bezier.c
 └── Makefile
@@ -76,8 +76,8 @@ sample_bezier/
 #### 运行
 ##### 程序运行方法
 程序执行前需要做如下准备工作：
-1. RDKS100 通过 HDMI 接口接上显示器
-2. RDKS100 接上鼠标和键盘，通过显示器界面登录到Ubuntu系统中
+1. RDK S100 通过 HDMI 接口接上显示器
+2. RDK S100 接上鼠标和键盘，通过显示器界面登录到 Ubuntu 系统中
 
 执行程序：
 1. 进入目录：`cd /app/multimedia_samples/sample_gpu_3d/gles/sample_bezier`

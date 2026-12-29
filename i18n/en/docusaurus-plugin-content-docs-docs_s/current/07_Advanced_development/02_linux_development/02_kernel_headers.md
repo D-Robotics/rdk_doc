@@ -240,7 +240,7 @@ sunrise@ubuntu:~/test_ko# ./drobot-sign-file.sh hello.ko
 Saving signed module to hello.ko ...Done!
 ```
 If you load the driver module without signing it, the following error will occur:
-```
+```text
 ERROR: could not insert module hello.ko: Required key not available
 ```
 

@@ -16,4 +16,4 @@ sidebar_position: 6
 - **<font color='Blue'>上电不开机</font>** ：
   - 请确保使用推荐的适配器供电；
   - 请确保开发板的 Micro SD 卡或 eMMC 已经烧录过 Ubuntu 系统镜像
-- **<font color='Blue'>使用中热插拔存储卡</font>** ：开发板不支持热插拔 Micro SD 存储卡，如发生误操作请重启开发板
+- **<font color='Blue'>使用中热插拔存储卡</font>** ：开发板不支持热插拔 Micro SD 卡，如发生误操作请重启开发板

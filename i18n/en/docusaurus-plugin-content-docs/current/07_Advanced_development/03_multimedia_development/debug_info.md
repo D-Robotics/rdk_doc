@@ -41,7 +41,7 @@ ISP's functions are relatively complex. It needs to interact with the sensor, lo
 
 View SIF debug information:
 
-```
+```bash
 cat /sys/devices/platform/soc/a4001000.sif/cfg_info
 ```
 
@@ -51,7 +51,7 @@ cat /sys/devices/platform/soc/a4001000.sif/cfg_info
 
 View ISP debug information:
 
-```
+```bash
 cat /sys/devices/platform/soc/b3000000.isp/isp_status
 ```
 
@@ -83,7 +83,7 @@ subdev0 corresponds to ipu src, subdev1~6 correspond to ipu us/ds0~ds4. The info
 
 View enabled pipelines:
 
-```
+```bash
 cat /sys/devices/platform/soc/a4042000.pym/info/enabled_pipeline
 ```
 
@@ -101,7 +101,7 @@ cat /sys/devices/platform/soc/a4042000.pym/info/pipeline0_info
 
 View IAR debug information:
 
-```
+```bash
 cat /sys/kernel/debug/iar
 ```
 
@@ -113,7 +113,7 @@ cat /sys/kernel/debug/iar
 
 View encoding information:
 
-```
+```bash
 cat /sys/kernel/debug/vpu/venc
 ```
 
@@ -125,7 +125,7 @@ cat /sys/kernel/debug/vpu/venc
 
 View decoding information:
 
-```
+```bash
 cat /sys/kernel/debug/vpu/vdec
 ```
 
@@ -136,7 +136,7 @@ cat /sys/kernel/debug/vpu/vdec
 ### JENC Debug Information
 
 View encoding information:
-```
+```bash
 cat /sys/kernel/debug/jpu/jenc
 ```
 
@@ -146,7 +146,7 @@ cat /sys/kernel/debug/jpu/jenc
 
 View decoding information:
 
-```
+```bash
 cat /sys/kernel/debug/jpu/jdec
 ```
 

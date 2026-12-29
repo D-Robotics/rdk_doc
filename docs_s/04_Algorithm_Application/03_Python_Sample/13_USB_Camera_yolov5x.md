@@ -4,7 +4,7 @@ sidebar_position: 13
 
 # USB Camera YOLOv5x 推理
 
-基于 `hbm_runtime` 的 Ultralytics YOLOv5x 实时推理示例，支持通过 USB 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于`/app/pydev_demo/09_usb_camera_sample/`目录下。
+基于 `hbm_runtime` 的 Ultralytics YOLOv5x 实时推理示例，支持通过 USB 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于 `/app/pydev_demo/09_usb_camera_sample/` 目录下。
 
 ## 功能说明
 - 模型加载
@@ -13,7 +13,7 @@ sidebar_position: 13
 
 - 摄像头采集
 
-    自动扫描 /dev/video* 下的设备，打开第一个可用的 USB 摄像头，设置为 MJPEG 编码、1080p 分辨率、30 FPS。
+    自动扫描 /dev/video* 下的设备，打开第一个可用的 USB 摄像头，设置为 MJPEG 编码、1080p 分辨率、30 fps。
 
 - 图像预处理
 
@@ -35,7 +35,7 @@ sidebar_position: 13
     参考 [Ultralytics YOLOv5x 目标检测示例小结](04_Ultralytics_YOLOv5x.md#目标检测-ultralytics-yolov5x)。
 
 ## 环境依赖
-- 确保安装了pydev中的环境依赖
+- 确保安装了 pydev 中的环境依赖
     ```bash
     pip install -r ../requirements.txt
     ```
@@ -51,7 +51,7 @@ sidebar_position: 13
 | 参数名           | 说明                              | 默认值                                                    |
 | --------------- | --------------------------------- | ------------------------------------------------------ |
 | `--model-path`  | BPU 量化模型路径（`.hbm`）          | `/opt/hobot/model/s100/basic/yolov5x_672x672_nv12.hbm` |
-| `--priority`    | 推理优先级（0\~255，255为最高）     | `0`                                                    |
+| `--priority`    | 推理优先级（0\~255，255 为最高）     | `0`                                                    |
 | `--bpu-cores`   | BPU 核心索引列表（如 `0 1`）        | `[0]`                                                  |
 | `--label-file`  | 类别标签文件路径                    | `/app/res/labels/coco_classes.names`                         |
 | `--nms-thres`   | 非极大值抑制的 IoU 阈值             | `0.45`                                                 |
@@ -77,7 +77,7 @@ sidebar_position: 13
         ```
 - 退出运行
 
-    把鼠标放置在显示框中，按q键退出
+    把鼠标放置在显示框中，按 q 键退出
 
 - 查看结果
 
@@ -86,7 +86,7 @@ sidebar_position: 13
 ## 注意事项
 - 该程序需运行在桌面环境。
 
-- 若指定模型路径不存在，可尝试去`/opt/hobot/model/s100/basic/`查找。
+- 若指定模型路径不存在，可尝试去 `/opt/hobot/model/s100/basic/` 查找。
 
 ## License
     ```license

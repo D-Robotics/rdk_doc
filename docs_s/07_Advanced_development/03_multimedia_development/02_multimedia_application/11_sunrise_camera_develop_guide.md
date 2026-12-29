@@ -268,7 +268,7 @@ typedef struct vpp_ops {
 
 #### Meida Server 模块
 
-本模块是对 ZLMediakit 的封装实现，把 ZLMediakit 封装成 init、 create_media、push_video 等几个简单接口。目前支持 H264和H265 码流的推流。
+本模块是对 ZLMediakit 的封装实现，把 ZLMediakit 封装成 init、 create_media、push_video 等几个简单接口。目前支持 H264 和 H265 码流的推流。
 
 本模块的启动和使用可以参考 主程序入口 章节的流程介绍。
 
@@ -294,11 +294,11 @@ typedef struct vpp_ops {
 
 ####  概述
 
-本模块通过 ZLMediakit 实现 HTTP协议的 web 服务，让用户可以直接通过浏览器预览视频和配置应用场景。
+本模块通过 ZLMediakit 实现 HTTP 协议的 web 服务，让用户可以直接通过浏览器预览视频和配置应用场景。
 
 ####  功能描述
 
-`WebServer/www`目录下提供了： 资源文件、web 页面、 css、 js 程序。
+`WebServer/www` 目录下提供了： 资源文件、web 页面、 css、 js 程序。
 
 
 ## 使用 BPU 进行算法推理

@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## 1. Feature Overview
 
-The Digua Stereo IMU Camera comes with complete pre-calibrated parameters, including stereo calibration parameters, IMU intrinsic parameters, and extrinsic parameters between the stereo cameras and IMU. Users can use it directly without additional calibration.
+The D-Robotics Stereo IMU Camera comes with complete pre-calibrated parameters, including stereo calibration parameters, IMU intrinsic parameters, and extrinsic parameters between the stereo cameras and IMU. Users can use it directly without additional calibration.
 
 With these parameters, high-precision depth maps can be computed via stereo matching algorithms to achieve real-time 3D environmental perception.  
 Additionally, the camera data can be used with open-source Visual-Inertial Odometry (VIO) algorithms such as OpenVINS to estimate camera pose and trajectory information.  
@@ -67,7 +67,7 @@ sudo apt install --only-upgrade tros-humble-mipi-cam
 1. Set the switch on the back of the module to `EXT` mode, **not** `LPWM` mode.
 2. Connect the black Dupont wire from the camera to pin `37` on the RDK X5. This external trigger is required for time synchronization between the camera and IMU. For pin definitions, refer to [3.1.1 Pin Definitions and Applications](../../../03_Basic_Application/01_40pin_user_sample/40pin_define.md).
 
-![RDK_X5_LH_IMU_cam](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/RDK_X5_LH_IMU_cam-en.png)
+![RDK_X5_LH_IMU_cam](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/RDK_X5_LH_IMU_cam-en.png)
 
 <br/>
 ![RDK_X5_LH_IMU_cam](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/01_40pin_user_sample/image/40pin_user_sample/image-20251021194124.png)

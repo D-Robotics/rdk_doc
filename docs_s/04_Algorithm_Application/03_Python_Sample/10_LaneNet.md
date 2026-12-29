@@ -4,14 +4,14 @@ sidebar_position: 10
 
 # 车道线检测-LaneNet
 
-本示例基于 `hbm_runtime` 运行 LaneNet 模型，实现车道线的实例分割与二值分割，并将结果图像保存到本地，本示例代码位于/`app/pydev_demo/06_lane_detection_sample/01_lanenet/`目录下。
+本示例基于 `hbm_runtime` 运行 LaneNet 模型，实现车道线的实例分割与二值分割，并将结果图像保存到本地，本示例代码位于/`app/pydev_demo/06_lane_detection_sample/01_lanenet/` 目录下。
 
 ## 模型说明
 - 简介：
 
     LaneNet 是一种用于实时车道线检测的语义分割模型。LaneNet 在图像预处理上采用归一化与标准化方式，适合自动驾驶与 ADAS 系统中的道路场景分析。本示例使用的是量化版本模型 lanenet256x512.hbm，支持 BPU 推理加速。
 
-- HBM模型名称：lanenet256x512.hbm
+- HBM 模型名称：lanenet256x512.hbm
 
 - 输入格式：RGB，大小为 256x512，归一化到 [0,1] 后进行标准化
 
@@ -49,7 +49,7 @@ sidebar_position: 10
     - binary_seg_pred：输出单通道二值图，用于提取车道区域
 
 ## 环境依赖
-本样例无特殊环境需求，只需确保安装了pydev中的环境依赖即可。
+本样例无特殊环境需求，只需确保安装了 pydev 中的环境依赖即可。
 ```bash
 pip install -r ../../requirements.txt
 ```

@@ -8,7 +8,7 @@ The **rdk-miniboot-update command** is used to update the minimum boot image (mi
 
 ## Syntax
 
-```
+```bash
 sudo rdk-miniboot-update [options]... [FILE]
 ```
 
@@ -25,19 +25,19 @@ Options are optional and not required. If run without any option parameters, `rd
 
 Update the `miniboot` image to the latest available version:
 
-```
+```bash
 sudo rdk-miniboot-update
 ```
 
 Update using a specified `miniboot` image:
 
-```
+```bash
 sudo rdk-miniboot-update -f /userdata/miniboot.img
 ```
 
 Check what image file will be used for the update when running without option parameters:
 
-```
+```bash
 sunrise@ubuntu:~$ rdk-miniboot-update -l
 /lib/firmware/rdk/miniboot/default/disk_nand_minimum_boot_2GB_3V3_20230413.img
 ```

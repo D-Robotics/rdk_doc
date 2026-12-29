@@ -8,7 +8,7 @@ The **dpkg-deb command** is a software package management tool for Debian Linux.
 
 ## Syntax
 
-```
+```text
   dpkg-deb [<option> ...] <command>
 ```
 

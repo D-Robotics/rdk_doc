@@ -9,7 +9,7 @@ vio2encoder is a **C language interface** development code sample located in the
 
 ## Effect Demonstration
 vio2encoder is a sample that generates video streams. For example, after executing `./vio2encoder -w 1920 -h 1080 --iwidth 1920 --iheight 1080 -o stream.h264`, a stream.h264 file will be generated in the current directory.
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -25,13 +25,13 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 ### Hardware Connection
 This sample requires a camera, here using the standard IMX219 for connection.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio2capture_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio2capture_hardware_connect.png)
 
 
 ## Quick Start
 
 ### Code and Board Location
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -40,7 +40,7 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 
 ### Compilation and Execution
 We can directly use make in this directory to compile the vio2encoder executable file.
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -50,7 +50,7 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 ```
 
 ### Execution Result
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# ./vio2encoder -w 1920 -h 1080 --iwidth 1920 --iheight 1080 -o stream.h264
 2000/01/01 13:07:01.434 !INFO [OpenCamera][0450]hbn module
 set camera fps: -1,width: 1920,height: 1080
@@ -187,7 +187,7 @@ sp_module_bind(vio -> encoder) success!
 
 ### Sample Program Parameter Options Description
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# ./vio2encoder 
 Usage: vio2encoder [OPTION...]
 vio2encode sample -- An example of using the camera to record and encode
@@ -215,12 +215,12 @@ root@ubuntu:/app/cdev_demo/vio2encoder#
 This sample encodes the data collected by the camera into H264 streams, so it requires resources such as the camera and encoder. When both the camera and encoder are initialized normally, it starts continuously collecting camera data and saving it to the stream.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_software_arch.png)
 </center>
 
 ### API Flow Description
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_api_flow.png)
 </center>
 
 

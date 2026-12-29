@@ -12,7 +12,7 @@ Similar commands include egrep, fgrep, rgrep.
 
 ## Syntax
 
-```
+```bash
   grep [OPTION]... PATTERNS [FILE]...
   grep [OPTION...] PATTERNS [FILE...]
   grep [OPTION...] -e PATTERNS ... [FILE...]
@@ -105,31 +105,31 @@ grep "match_pattern" file_1 file_2 file_3 ...
 
 Recursively search for lines matching the regular expression `pattern` in all files within the directory `dir`, and print the filenames and line numbers of the matching lines:
 
-```
+```bash
 grep -r -n pattern dir/
 ```
 
 Search for the string `world` in standard input and only print the number of matching lines:
 
-```
+```bash
 echo "hello world" | grep -c world
 ```
 
 In the current directory, search for files with the word "file" in their suffix that contain the string "test", and print the lines with that string. You can use the following command for this:
 
-```
+```bash
 grep test *file
 ```
 
 Search for files that meet the criteria recursively. For example, search for files in the specified directory `/etc/` and its subdirectories (if any) that contain the string `update`, and print the lines with that string. The command to use is:
 
-```
+```bash
 grep -r update /etc
 ```
 
 Perform a reverse search, using the `-v` parameter to print the contents of lines that do not match the criteria. Search for files with `conf` in their filenames that do not contain `test` on the lines. The command to use is:
 
-```
+```bash
 grep -v test *conf*
 ```
 

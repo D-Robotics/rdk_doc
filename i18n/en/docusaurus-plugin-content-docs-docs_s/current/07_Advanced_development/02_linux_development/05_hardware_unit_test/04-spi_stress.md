@@ -97,7 +97,7 @@ Then, connect SPI0_MOSI and SPI0_MISO using a female-to-female Dupont jumper wir
 ![Spi_Connection_diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/images_to_upload/Spi_Connection_diagram.png)
 
 :::caution Note
-The RDKS100 Acore supports two SPI interfaces, and both SPI0 and SPI1 can only operate as SPI Masters.  
+The RDK S100 Acore supports two SPI interfaces, and both SPI0 and SPI1 can only operate as SPI Masters.  
 Internal SPI loopback testing is only supported in SPI Master mode. The principle is that the SPI hardware IP’s TX FIFO sends data directly to the RX FIFO, forming a loopback.
 :::
 

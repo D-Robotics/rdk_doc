@@ -10,20 +10,20 @@ The CenterNet sample under `/app/pydev_demo/11_centernet_sample/` demonstrates a
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_runing.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/11_centernet_sample# tree
 .
 ├── kite.jpg
@@ -32,13 +32,13 @@ root@ubuntu:/app/pydev_demo/11_centernet_sample# tree
 
 ### Build and run
 
-```
+```bash
 python3 test_centernet.py
 ```
 
 ### Sample output
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/11_centernet_sample# ./test_centernet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -98,7 +98,7 @@ No arguments; uses `kite.jpg`.
 5. Draw and save  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_software_arch.png)
 </center>
 
 ### API flow
@@ -110,7 +110,7 @@ No arguments; uses `kite.jpg`.
 5. Visualize and save  
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_11_centernet_sample_api_flow.png)
 </center>
 
 ### FAQ

@@ -8,7 +8,7 @@ sidebar_position: 6
 The segmentation sample is a set of **Python interface** development code examples located in `/app/pydev_demo/06_segment_sample/`, used to demonstrate how to perform segmentation tasks using the `hbm_runtime` module. This sample uses the MobileNet-UNet model to achieve segmentation of categories such as people, vehicles, road surfaces, and traffic signs.
 
 Included model example:
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample$ tree -L 1
 .
 └── 01_mobilenet_unet
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/06_segment_sample$ tree -L 1
 ## Effect Display
 The sample performs pixel-level classification on images, using different colors to identify different categories (people, vehicles, road surfaces, traffic signs, etc.), and overlays the segmentation results on the original image.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_running_seg.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_running_seg.png)
 
 ## Hardware Preparation
 
 ### Hardware Connection
 This sample only requires the RDK development board itself, with no additional peripheral connections needed. Ensure the development board is properly powered on and the system is started.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ This sample only requires the RDK development board itself, with no additional p
 
 Navigate to `/app/pydev_demo/06_segment_sample/` to find the folder containing the semantic segmentation sample:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample# tree
 .
 └── 01_mobilenet_unet
@@ -44,14 +44,14 @@ root@ubuntu:/app/pydev_demo/06_segment_sample# tree
 ### Compilation and Execution
 Python samples do not require compilation; they can be run directly.
 
-```
+```bash
 cd /app/pydev_demo/06_segment_sample/01_mobilenet_unet
 python mobilenet_unet.py
 ```
 
 ### Execution Effect
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample/01_mobilenet_unet# python mobilenet_unet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -94,7 +94,7 @@ The semantic segmentation sample supports command-line parameter configuration. 
 This section introduces the software architecture and workflow of the semantic segmentation sample, explaining the complete execution process from model loading to result output, helping to understand the overall code structure and data flow.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_software_arch.png)
 </center>
 
 1. **Model Loading** - Load the model file using the `hbm_runtime` module
@@ -109,7 +109,7 @@ This section introduces the software architecture and workflow of the semantic s
 This section lists the main API interfaces used in the sample program, describing the functionality, input parameters, and return values of each interface to help developers quickly understand code implementation details and interface calling methods. Interfaces starting with `np.` are general Numpy library interfaces, while the rest are custom interfaces from D-Robotics.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

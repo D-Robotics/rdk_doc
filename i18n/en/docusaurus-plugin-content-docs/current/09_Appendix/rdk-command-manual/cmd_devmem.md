@@ -8,7 +8,7 @@ devmem is a command in busybox. It can read and write the values of hardware reg
 
 ## Syntax
 
-```
+```text
 devmem ADDRESS [WIDTH [VALUE]]
   
   Read/write from physical address

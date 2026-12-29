@@ -8,7 +8,7 @@ sidebar_position: 5
 The open domain instance segmentation example is a set of **Python interface** development code examples located in `/app/pydev_demo/05_open_instance_seg_sample/`, demonstrating how to use the `hbm_runtime` module for open domain object detection tasks. This example uses the YOLO-World model, which supports flexible object detection through text prompts without requiring a predefined list of categories.
 
 Included model example:
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample$ tree -L 1
 .
 └── 01_yolo_world
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample$ tree -L 1
 ## Result Demonstration
 The example detects objects in an image that match the text prompts and draws bounding boxes, category names, and confidence scores.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_running_yoloworld.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_running_yoloworld.png)
 
 ## Hardware Preparation
 
 ### Hardware Connection
 This example only requires the RDK development board itself, with no additional peripheral connections needed. Ensure the development board is properly powered on and the system is started.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ This example only requires the RDK development board itself, with no additional 
 
 Navigate to `/app/pydev_demo/05_open_instance_seg_sample/` to see the folder containing the open domain instance segmentation example:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample# tree
 .
 └── 01_yolo_world
@@ -46,14 +46,14 @@ root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample# tree
 ### Compilation and Execution
 Python examples do not require compilation and can be run directly.
 
-```
+```bash
 cd /app/pydev_demo/05_open_instance_seg_sample/01_yolo_world
 python yoloworld.py
 ```
 
 ### Execution Result
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_open_instance_seg_sample/01_yolo_world# python yoloworld.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -86,7 +86,7 @@ The open domain instance segmentation example supports command-line parameter co
 This section describes the software architecture and workflow of the open domain instance segmentation example, explaining the complete execution process from model loading to result output, helping to understand the overall code structure and data flow.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_software_arch.png)
 </center>
 
 1. **Vocabulary Loading** - Load vocabulary embedding vectors from a JSON file
@@ -103,7 +103,7 @@ This section describes the software architecture and workflow of the open domain
 This section lists the main API interfaces used in the example program, describing the functionality, input parameters, and return values of each interface to help developers quickly understand the code implementation details and interface calling methods. Interfaces prefixed with `cv2.` are general OPENCV interfaces, those prefixed with `np.` are general Numpy interfaces, and the rest are `hbm_runtime` and related interfaces.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_05_yoloworld_sample_api_flow.png)
 </center>
 
 1. `json.load(file)`

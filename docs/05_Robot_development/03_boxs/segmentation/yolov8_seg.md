@@ -10,22 +10,22 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-Ultralytics YOLOv8-Seg实例分割算法示例使用图片作为输入，利用BPU进行算法推理，发布包含检测和分割结果msg。
+Ultralytics YOLOv8-Seg 实例分割算法示例使用图片作为输入，利用 BPU 进行算法推理，发布包含检测和分割结果 msg。
 
-YOLOv8-Seg是使用[COCO128-seg数据集](http://cocodataset.org/)训练出来的Onnx模型，模型来源： https://github.com/D-Robotics/hobot_model 。
-支持对人、动物、水果、交通工具等共80种类型进行实例分割。
+YOLOv8-Seg 是使用 [COCO128-seg 数据集](http://cocodataset.org/) 训练出来的 Onnx 模型，模型来源： https://github.com/D-Robotics/hobot_model 。
+支持对人、动物、水果、交通工具等共 80 种类型进行实例分割。
 
 代码仓库： https://github.com/D-Robotics/hobot_dnn
 
-应用场景：YOLOv8-Seg能够识别图像中的单个物体并对其进行精确分割。这种技术可以应用在自动驾驶、遥感图像分析、医疗影像分析等领域。
+应用场景：YOLOv8-Seg 能够识别图像中的单个物体并对其进行精确分割。这种技术可以应用在自动驾驶、遥感图像分析、医疗影像分析等领域。
 
 
 ## 支持平台
 
 | 平台    | 运行方式      | 示例功能                       |
 | ------- | ------------ | ------------------------------ |
-| RDK X5, RDK X5 Module| Ubuntu 22.04 (Humble) | · 启动MIPI/USB摄像头/本地回灌，渲染结果保存在本地 |
-| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | · 启动MIPI/USB摄像头/本地回灌，渲染结果保存在本地 |
+| RDK X5, RDK X5 Module| Ubuntu 22.04 (Humble) | · 启动 MIPI/USB 摄像头/本地回灌，渲染结果保存在本地 |
+| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | · 启动 MIPI/USB 摄像头/本地回灌，渲染结果保存在本地 |
 
 ## 算法信息
 
@@ -36,24 +36,24 @@ YOLOv8-Seg是使用[COCO128-seg数据集](http://cocodataset.org/)训练出来�
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 22.04 系统镜像。
 
-2. RDK已成功安装TogetheROS.Bot。
+2. RDK 已成功安装TogetheROS.Bot。
 
-3. RDK已安装MIPI或者USB摄像头，无摄像头的情况下通过回灌本地JPEG/PNG格式图片的方式体验算法效果。
+3. RDK 已安装 MIPI 或者 USB 摄像头，无摄像头的情况下通过回灌本地 JPEG/PNG 格式图片的方式体验算法效果。
 
 
 ## 使用介绍
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
 #### 使用摄像头发布图片
 
-##### 使用MIPI摄像头发布图片
+##### 使用 MIPI 摄像头发布图片 {#使用mipi摄像头发布图片}
 
-YOLOv8-Seg实例分割示例订阅sensor package发布的图片, 经过推理后发布算法msg。默认不保存渲染图片, 如需保存, 需要在运行时设置 dnn_example_dump_render_img 为1, 会在运行路径下自动保存渲染后的图片，命名方式为render_frameid_时间戳秒_时间戳纳秒.jpg。
+YOLOv8-Seg 实例分割示例订阅 sensor package 发布的图片, 经过推理后发布算法 msg。默认不保存渲染图片, 如需保存, 需要在运行时设置 dnn_example_dump_render_img 为 1, 会在运行路径下自动保存渲染后的图片，命名方式为 render_frameid_时间戳秒_时间戳纳秒.jpg。
 
 <Tabs groupId="tros-distro">
 
@@ -76,7 +76,7 @@ export CAM_TYPE=mipi
 ros2 launch dnn_node_example dnn_node_example.launch.py dnn_example_dump_render_img:=0 dnn_example_config_file:=config/yolov8segworkconfig.json dnn_example_image_width:=1920 dnn_example_image_height:=1080
 ```
 
-##### 使用USB摄像头发布图片
+##### 使用 USB 摄像头发布图片 {#使用usb摄像头发布图片}
 
 <Tabs groupId="tros-distro">
 
@@ -101,7 +101,7 @@ ros2 launch dnn_node_example dnn_node_example.launch.py dnn_example_dump_render_
 
 #### 使用本地图片回灌
 
-YOLOv8-Seg分割示例使用本地JPEG/PNG格式图片回灌，经过推理后将算法结果渲染后的图片存储在本地的运行路径下。
+YOLOv8-Seg 分割示例使用本地 JPEG/PNG 格式图片回灌，经过推理后将算法结果渲染后的图片存储在本地的运行路径下。
 
 <Tabs groupId="tros-distro">
 
@@ -139,7 +139,7 @@ ros2 launch dnn_node_example dnn_node_example_feedback.launch.py dnn_example_con
 [example-3] [WARN] [0000001251.528909346] [example]: Sub img fps: 4.98, Smart fps: 5.00, infer time ms: 8, post process time ms: 67
 ```
 
-输出log显示，发布算法推理结果的topic为`hobot_dnn_detection`，订阅图片的topic为`/hbmem_img`，其中图片发布的帧率根据会根据算法推理输出帧率自适应。此外，RDK上会渲染实例分割结果并存储图片在运行路径下，会使帧率下降。
+输出 log 显示，发布算法推理结果的 topic 为 `hobot_dnn_detection`，订阅图片的 topic 为 `/hbmem_img`，其中图片发布的帧率根据会根据算法推理输出帧率自适应。此外，RDK 上会渲染实例分割结果并存储图片在运行路径下，会使帧率下降。
 
 原始图片：
 ![raw](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/segmentation/image/yolov8_seg/test.jpg)
@@ -180,6 +180,6 @@ ros2 launch dnn_node_example dnn_node_example_feedback.launch.py dnn_example_con
 [WARN] [0000001746.276824624] [ImageUtils]: Draw result to file: render_feedback_0_0.jpeg
 ```
 
-输出log显示，算法使用输入的图片config/test.jpeg推理，存储的渲染图片文件名为render_feedback_0_0.jpeg，渲染图片效果：
+输出 log 显示，算法使用输入的图片config/test.jpeg推理，存储的渲染图片文件名为render_feedback_0_0.jpeg，渲染图片效果：
 
 ![render_feedback](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/segmentation/image/yolov8_seg/local.jpeg)

@@ -8,7 +8,7 @@ Note: Using pcf8563 chip as an example
 
 ## Driver Code
 
-```
+```text
 drivers/rtc/rtc-pcf8563.c
 ```
 

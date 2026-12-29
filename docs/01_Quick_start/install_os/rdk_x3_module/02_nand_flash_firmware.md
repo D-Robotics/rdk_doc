@@ -6,11 +6,11 @@ sidebar_position: 2
 
 ## Bootloader 固件烧录概述
 
-Bootloader 固件烧录是指将启动相关的底层固件（如 Miniboot、U-Boot 等 Bootloader）写入开发板板载 NAND Flash 的过程。该固件负责设备上电后的初始化与启动流程，包括硬件初始化和引导加载操作系统，是系统能够正常启动的前提。一般在设备无法启动、启动固件损坏或需要升级底层引导程序时进行，用于决定设备“能否启动”。
+Bootloader 固件烧录是指将启动相关的底层固件（如 miniboot、U-Boot 等 Bootloader）写入开发板板载 NAND Flash 的过程。该固件负责设备上电后的初始化与启动流程，包括硬件初始化和引导加载操作系统，是系统能够正常启动的前提。一般在设备无法启动、启动固件损坏或需要升级底层引导程序时进行，用于决定设备“能否启动”。
 
 :::warning 固件烧录说明
 
-- RDK 最小系统存储于 NAND Flash 中，包含 Bootloader（Miniboot、U-Boot）等关键启动组件。
+- RDK 最小系统存储于 NAND Flash 中，包含 Bootloader（miniboot、U-Boot）等关键启动组件。
 - 设备出厂时已预装与硬件匹配的最新 NAND 固件。
 - 为确保兼容性与设备稳定性，严禁降级刷入旧版本固件，否则可能导致设备无法正常启动。
 - 若您已遇到设备无法启动的情况，请重新烧录 NAND 固件。
@@ -46,7 +46,7 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 2. 双击 `.exe` 应用程序文件即可打开 hbupdate 工具。
 
 <img
-  src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_exe.png"
+  src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_exe.png"
   style={{ width: '100%', height: 'auto', align: 'center' }}
 />
 
@@ -56,7 +56,7 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 [[点击此处]](https://archive.d-robotics.cc/downloads/miniboot/rdk_x3/) 下载固件，进入下载目录，根据产品容量选择对应的 `.img` 文件。
 
 <img
-  src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/miniboot_download.png"
+  src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/miniboot_download.png"
   style={{ width: '100%', height: 'auto', align: 'center' }}
 />
 
@@ -70,14 +70,14 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 1. 将载板的 Micro USB 接口（烧录口）通过 USB 线与 PC 连接，接口位置参考下图。
 
     <img
-    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/flashing_port.png"
+    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/flashing_port.png"
     style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
 2. 给设备上电，观察电脑设备管理器端口状态，如出现 `USB download gadget` 未知设备时，需要更新设备驱动。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_download_gadget.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_download_gadget.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
@@ -89,21 +89,21 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 2. 进入解压后的目录，以管理员身份运行 `5-runasadmin_register-CA-cer.cmd`，完成驱动程序的注册。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_driver_administrator.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_driver_administrator.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
 3. 双击 `USB download gadget` 未知设备，选择驱动包解压目录，然后点击下一步。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_download_gadget.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/usb_download_gadget.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
 4. 驱动安装完成后，设备管理器会显示 fastboot 设备 `Android Device`。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/android_device.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3_module/android_device.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
@@ -114,27 +114,27 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 
 1. **选择开发板型号**（必选项）：
 
-    - **RDK_X3_2GB**：RDK X3（旭日 X3 派），2GB 内存版本，仅支持烧写最小系统镜像。
-    - **RDK_X3_4GB**：RDK X3（旭日 X3 派），4GB 内存版本，仅支持烧写最小系统镜像。
+    - **RDK_X3_2GB**：RDK X3（旭日 X3 派），2GB 内存版本，仅支持烧录最小系统镜像。
+    - **RDK_X3_4GB**：RDK X3（旭日 X3 派），4GB 内存版本，仅支持烧录最小系统镜像。
     - **RDK_X3_MD_2GB**：RDK X3 Module，2GB 内存版本。
     - **RDK_X3_MD_4GB**：RDK X3 Module，4GB 内存版本。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_boardname.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_boardname.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
 2. 点击 `Browse` 按钮选择将要烧录的镜像文件（必选项）。
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_select_image.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_select_image.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
 3. 点击 `Start` 按钮开始烧录：
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_start.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_start.png"
       style={{ width: '80%', height: 'auto', align: 'center' }}
     />
 
@@ -147,14 +147,14 @@ RDK X3 Module 可借助 PC 端工具 **hbupdate** 来完成 Bootloader 固件的
 - 镜像烧录成功时，工具提示如下：
 
 <img
-  src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_success.png"
+  src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_success.png"
   style={{ width: '100%', height: 'auto', align: 'center' }}
 />
 
 - 镜像烧录失败时，工具提示如下，此时需要确认 PC 设备管理器是否存在 `Android Device` 设备：
 
 <img
-  src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_fail.png"
+  src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_fail.png"
   style={{ width: '100%', height: 'auto', align: 'center' }}
 />
 

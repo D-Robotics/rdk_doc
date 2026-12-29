@@ -8,7 +8,7 @@ The **ssh command** is a client connection tool in the openssh suite, which can 
 
 ## Syntax
 
-```
+```bash
 ssh [-46AaCfGgKkMNnqsTtVvXxYy] [-B bind_interface]
            [-b bind_address] [-c cipher_spec] [-D [bind_address:]port]
            [-E log_file] [-e escape_char] [-F configfile] [-I pkcs11]

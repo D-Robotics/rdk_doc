@@ -26,7 +26,7 @@ sidebar_position: 7
 
 **2.** 为避免其他进程干扰，建议关闭无关的后台程序，可以使用 `top` 命令查看并停止不必要的服务。
 
-**3.** 在 /app/chip_base_test/07_cpu_performance/coremark-main 路径下，已经提供了coremark的源码。
+**3.** 在 /app/chip_base_test/07_cpu_performance/coremark-main 路径下，已经提供了 coremark 的源码。
 
 **4.** 编译 O3 优化下的多核与单核性能程序
 

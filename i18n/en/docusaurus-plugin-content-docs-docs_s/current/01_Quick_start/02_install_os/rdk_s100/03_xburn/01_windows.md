@@ -37,7 +37,7 @@ Download the `sunrise5_winusb.zip` compressed package and proceed with the drive
 
    ![image-20220416105939067](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/remote_login/image-20220416105939067.png)  
 
-3. Download the remote connection tool [Mobaxterm](https://mobaxterm.mobatek.net/download.html).  
+3. Download the remote connection tool [MobaXterm](https://mobaxterm.mobatek.net/download.html).  
 
 4. Open the `MobaXterm` tool, click `Session`, then select `Serial`. Configure the port number, for example, `COM3`. The actual serial port number used should match the one recognized by the PC. After completing the settings, click `OK`.  
 
@@ -53,7 +53,7 @@ Download the `sunrise5_winusb.zip` compressed package and proceed with the drive
 
    ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/mobaxterm_2.png)  
 
-5. After powering on the development board, immediately press and hold the space bar to enter the uboot command line mode. Type `fastboot 0` to make the development board enter fastboot mode:  
+5. After powering on the development board, immediately press and hold the space bar to enter the U-Boot command line mode. Type `fastboot 0` to make the development board enter Fastboot mode:  
 
    ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/mobaxterm_4.png)
 
@@ -82,7 +82,7 @@ Download the `sunrise5_winusb.zip` compressed package and proceed with the drive
 :::warning Note
 
 - Currently, you need to set the **SW3 switch to [[Boot from onboard eMMC]](../../../01_hardware_introduction/01_rdk_s100.md#boot-device-selection-sw3)**; booting from an M.2 NVMe SSD is not supported at this time.
-- The Xburn tool on Windows PC can only be used after successfully [installing the driver](#driver-download-and-installation). Please ensure the driver is installed successfully before use.
+- The XBurn tool on Windows PC can only be used after successfully [installing the driver](#driver-download-and-installation). Please ensure the driver is installed successfully before use.
 
 :::
 
@@ -94,7 +94,7 @@ Download the `sunrise5_winusb.zip` compressed package and proceed with the drive
    4. If the `DOWNLOAD` LED lights up, the board is in DFU mode. Otherwise, press `K1` to reset the system.
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/board_dfu1-en.jpg)
 
-**Flashing with Xburn**
+**Flashing with XBurn**
 
 Configuration method is as follows:
 
@@ -124,10 +124,10 @@ Configuration method is as follows:
 
 There are two ways to enter Fastboot:
 
-- Enter Fastboot automatically: After the system starts, an ADB device is generated. Xburn detects the ADB device and sends a command to the board to enter Fastboot.
-- Enter Fastboot manually: After the board starts and enters uboot, enter `fastboot 0` to enter Fastboot.
+- Enter Fastboot automatically: After the system starts, an ADB device is generated. XBurn detects the ADB device and sends a command to the board to enter Fastboot.
+- Enter Fastboot manually: After the board starts and enters U-Boot, enter `fastboot 0` to enter Fastboot.
 
-**Flashing with Xburn in Fastboot Mode**
+**Flashing with XBurn in Fastboot Mode**
 
 Configuration method is as follows:
 
@@ -151,11 +151,11 @@ The RDK S100 supports flashing specific partitions via Xburn. The supported part
 
 | Partition       | Storage Medium | <center> Firmware Content </center> |  <center> Image </center>  |
 | :-------------: | :--------------: | ----------  | -------------------------|
-| miniboot_flash  | Norflash        | Basic boot images on Norflash, including images for system components like HSM/MCU0 etc. | img_packages/disk/miniboot_flash.img |
+| miniboot_flash  | NOR Flash        | Basic boot images on NOR Flash, including images for system components like HSM/MCU0 etc. | img_packages/disk/miniboot_flash.img |
 | miniboot_emmc   | eMMC            | Basic boot images on eMMC, including images for system components like BL31/Uboot etc. | img_packages/disk/miniboot_emmc.img |
 | emmc            | eMMC            | Full eMMC image, already includes miniboot_emmc | img_packages/disk/emmc_disk.img  |
 
-#### Flashing Specific Partitions with Xburn
+#### Flashing Specific Partitions with XBurn
 
 Example: Flashing `miniboot_flash` and `miniboot_emmc` specifically.
 
@@ -179,10 +179,10 @@ The RDK S100 supports backing up specific partitions via Xburn. The supported ba
 
 | Partition       | Storage Medium | <center> Firmware Content </center> |  <center> Backup Image Path </center>  |
 | :-------------: | :--------------: | ----------  | -------------------------|
-| miniboot_flash  | Norflash        | Full Norflash image | img_packages/disk/miniboot_flash_backup.img |
+| miniboot_flash  | NOR Flash        | Full NOR Flash image | img_packages/disk/miniboot_flash_backup.img |
 | emmc            | eMMC            | Full eMMC image | img_packages/disk/emmc_disk_backup.img  |
 
-#### Backing Up Specific Partitions with Xburn
+#### Backing Up Specific Partitions with XBurn
 
 Take the specified backup `miniboot_flash` as an example.
 

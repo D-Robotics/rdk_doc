@@ -4,27 +4,27 @@ sidebar_position: 10
 
 # 低功耗模式调试指南
 
-## S100芯片电源域
-S100内部有AON、MCU和Main域三个电源域。其中AON为非下电状态需要一直供电的电源域，MCU电源域用于给Hsm和MCU及其内部IP供电，Main域给其他部分供电。
+## S100 芯片电源域 {#s100芯片电源域}
+S100 内部有 AON、MCU 和 Main 域三个电源域。其中 AON 为非下电状态需要一直供电的电源域，MCU 电源域用于给 Hsm 和 MCU 及其内部 IP 供电，Main 域给其他部分供电。
 
-## S100电源状态列表
-S100目前实现了Off，MCU only，Working，Deep sleep和Light sleep五种电源状态，详细说明如下：
+## S100 电源状态列表 {#s100电源状态列表}
+S100 目前实现了 Off，MCU only，Working，Deep sleep 和 Light sleep 五种电源状态，详细说明如下：
 
-| 电源状态    |       描述                             |  AON  |  MCU  |  Main  |  DDR颗粒  |
+| 电源状态    |       描述                             |  AON  |  MCU  |  Main  |  DDR 颗粒  |
 | --------   | ---------------------------------------| ----  | ----- | -----  | ---------- |
 | Off        | 芯片完全下电                            | Off   |   Off |   Off  |   Off      |
-| MCU only   | MCU Rcore正常工作                       | On   |   On   |   Off  |   Off      |
-| Deep sleep | 只有AON工作，可被唤醒                    | On   |   Off  |   Off  |   自刷新    |
+| MCU only   | MCU Rcore 正常工作                       | On   |   On   |   Off  |   Off      |
+| Deep sleep | 只有 AON 工作，可被唤醒                    | On   |   Off  |   Off  |   自刷新    |
 | Working    | 正常工作模式                            | On    |   On  |   On   |   On    |
-| Light sleep | MCU正常工作，Main仅DDR颗粒供电维持自刷新  | On   |   On   |   Off  |   自刷新    |
+| Light sleep | MCU 正常工作，Main 仅 DDR 颗粒供电维持自刷新  | On   |   On   |   Off  |   自刷新    |
 
 
 ## 休眠唤醒
 
-**注意：以下介绍的唤醒源的API及命令，Light sleep模式下的唤醒API及命令，只能在MCU0内调用**
+**注意：以下介绍的唤醒源的 API 及命令，Light sleep 模式下的唤醒 API 及命令，只能在 MCU0 内调用**
 
 ### 设置休眠模式
-休眠模式默认为Deep sleep模式
+休眠模式默认为 Deep sleep 模式
 
 #### 显示当前支持的休眠模式
 ```Shell
@@ -32,7 +32,7 @@ root@ubuntu:~# cat /sys/devices/platform/suspend-mode/suspend_mode/suspend_mode
 light deep
 ```
 
-当前支持的休眠模式有deep和light，默认是deep
+当前支持的休眠模式有 deep 和 light，默认是 deep
 
 #### 显示当前的休眠模式
 ```Shell
@@ -51,9 +51,9 @@ light
 
 ### 设置唤醒源
 
-唤醒源默认是RTC，时间为15秒
+唤醒源默认是 RTC，时间为 15 秒
 
-#### 通过MCU命令设置唤醒源
+#### 通过 MCU 命令设置唤醒源 {#通过mcu命令设置唤醒源}
 
 ```Shell
 D-Robotics:/$ wakeupsource
@@ -64,25 +64,25 @@ D-Robotics:/$ wakeupsource
 [01504.151093 0]        type:  0:level other:edge
 [01504.151628 0]        level: 0:low   other:high
 ```
-目前仅支持设置RTC和GPIO作为唤醒源，以下是使用示例：
+目前仅支持设置 RTC 和 GPIO 作为唤醒源，以下是使用示例：
 
-- 设置RTC作为唤醒源，时间是60秒
+- 设置 RTC 作为唤醒源，时间是 60 秒
 ```Shell
 D-Robotics:/$ wakeupsource rtc 60
 [01620.452562 0]rtc init alarm time 60.
 Return: 0, 0x00000000
 ```
 
-- 设置GPIO为唤醒源，AON GPIO 11，低电平有效
+- 设置 GPIO 为唤醒源，AON GPIO 11，低电平有效
 ```Shell
 D-Robotics:/$ wakeupsource gpio 11 0 0
 [01680.254419 0]set gpio wakeup source with index 11 type 0 level 0.
 Return: 0, 0x00000000
 ```
 
-#### 通过MCU API设置唤醒源
+#### 通过 MCU API 设置唤醒源 {#通过mcu-api设置唤醒源}
 
-##### RTC唤醒时间设置
+##### RTC 唤醒时间设置 {#rtc唤醒时间设置}
 
 **SysPower_RtcWakeupSet**
 
@@ -99,9 +99,9 @@ Return: 0, 0x00000000
 | Description | Set rtc wakeup time |
 | Available via | as extern function |
 
-**RTC 唤醒时间设置后，从MCU实际开始做休眠动作才会计时；即SysPower_Suspend调用后，core0进入休眠再开始计时**
+**RTC 唤醒时间设置后，从 MCU 实际开始做休眠动作才会计时；即 SysPower_Suspend 调用后，core0 进入休眠再开始计时**
 
-##### GPIO唤醒源设置
+##### GPIO 唤醒源设置 {#gpio唤醒源设置}
 
 **SysPower_GpioWakeupSet**
 
@@ -118,7 +118,7 @@ Return: 0, 0x00000000
 | Description | Set gpio wakeup source |
 | Available via | as extern function |
 
-##### GPIO Index定义
+##### GPIO Index 定义 {#gpio-index定义}
 ```Shell
 0：CAN0_RX/(GPIO0)
 1：CAN1_RX/(GPIO1)
@@ -134,29 +134,29 @@ Return: 0, 0x00000000
 11：LIN2_RXD/GPIO(11)
 ```
 
-**可以单独设置RTC为唤醒源，不能单独设置GPIO为唤醒源。设置GPIO为唤醒源时必须同时设置RTC作为唤醒源**
+**可以单独设置 RTC 为唤醒源，不能单独设置 GPIO 为唤醒源。设置 GPIO 为唤醒源时必须同时设置 RTC 作为唤醒源**
 
 ### 休眠命令
 
-- 通过按键（SLEEP按键）休眠（短按）
-- Acore输入`systemctl suspend`
+- 通过按键（Sleep 按键）休眠（短按）
+- Acore 输入 `systemctl suspend`
 
 ### 唤醒命令
 
-- Deep sleep模式下，RTC作为唤醒源时可以自动唤醒
+- Deep sleep 模式下，RTC 作为唤醒源时可以自动唤醒
 
-- Deep sleep模式下，设置GPIO作为唤醒源，休眠之后短按按键（SLEEP按键）可以唤醒
+- Deep sleep 模式下，设置 GPIO 作为唤醒源，休眠之后短按按键（Sleep 按键）可以唤醒
 
-- Light sleep模式下，只能通过在MCU执行命令或者调用API接口唤醒
+- Light sleep 模式下，只能通过在 MCU 执行命令或者调用 API 接口唤醒
 
-#### Light sleep模式唤醒命令
+#### Light sleep 模式唤醒命令 {#light-sleep模式唤醒命令}
 ```Shell
 D-Robotics:/$ wakefromll
 D-Robotics:/$ [0544.238961 0] main on start
 ...
 ```
 
-#### Light sleep模式唤醒接口
+#### Light sleep 模式唤醒接口 {#light-sleep模式唤醒接口}
 
 **Pmu_PerformMainDomainOn**
 
@@ -173,4 +173,4 @@ D-Robotics:/$ [0544.238961 0] main on start
 | Description | main domain power on or resume, and main domain periperals |
 | Available via | Pmu.h |
 
-以上休眠唤醒API调用sample在```Service/Cmd_Utility/power_sample_cmd/src/PowerControl.c```
+以上休眠唤醒 API 调用 sample 在 ```Service/Cmd_Utility/power_sample_cmd/src/PowerControl.c```

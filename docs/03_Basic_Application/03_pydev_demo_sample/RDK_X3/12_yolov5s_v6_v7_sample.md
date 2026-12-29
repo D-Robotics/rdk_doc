@@ -8,20 +8,20 @@ sidebar_position: 7
 YOLOv5s v6/v7 目标检测示例是一个位于 `/app/pydev_demo/12_yolov5s_v6_v7_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 YOLOv5s 模型的不同版本（ v6 和 v7 ）进行目标检测任务。该示例展示了如何加载和使用不同版本的 YOLOv5s 模型，让开发者能够比较不同版本在检测精度和性能上的差异。
 
 ## 效果展示
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_runing_v6.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_runing_v6.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_hw_connect.png)
 
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入到 `/app/pydev_demo/12_yolov5s_v6_v7_sample/` 位置，可以看到 YOLOv5s v6/v7 示例包含以下文件：
-```
+```bash
 root@ubuntu:/app/pydev_demo/12_yolov5s_v6_v7_sample# tree
 .
 ├── coco_classes.names
@@ -43,7 +43,7 @@ python3 test_yolov5s_v7.py
 
 ### 执行效果
 运行后，程序会加载相应版本的 YOLOv5s 模型，对 kite.jpg 图像进行目标检测，并生成带有检测框的结果图像 output_image.jpg
-```
+```bash
 root@ubuntu:/app/pydev_demo/12_yolov5s_v6_v7_sample# ./test_yolov5s_v6.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -147,7 +147,7 @@ YOLOv5s v6/v7 目标检测示例的软件架构包含以下几个核心部分：
 结果保存：将可视化结果保存为图像文件
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_software_arch.png)
 </center>
 
 ### API 流程说明
@@ -170,7 +170,7 @@ v7: models = dnn.load('../models/yolov5s_v7_640x640_nv12.bin')
 结果保存：将结果保存为图像文件
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_api_flow.png)
 </center>
 
 ### YOLOv5s v6 与 v7 版本对比

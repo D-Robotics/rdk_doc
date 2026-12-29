@@ -10,7 +10,7 @@ The **ip** command is an enhanced version of the network configuration tool in L
 
 ## Syntax
 
-```
+```text
 ip [ OPTIONS ] OBJECT { COMMAND | help }
 ip [ -force ] -batch filename
 ```

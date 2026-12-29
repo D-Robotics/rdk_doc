@@ -15,11 +15,11 @@ The USB camera samples are two **Python** examples under `/app/pydev_demo/02_usb
 
 **usb_camera_fcos.py**
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_fcos.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_fcos.png)
 
 **usb_camera_snap.py**
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_snap.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_snap.png)
 
 ## Hardware setup
 
@@ -29,7 +29,7 @@ The USB camera samples are two **Python** examples under `/app/pydev_demo/02_usb
 - HDMI cable between the board and a display (required only for `usb_camera_fcos.py`)
 - Power and Ethernet
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_hw_connect.png)
 
 ## Quick start
 
@@ -37,7 +37,7 @@ The USB camera samples are two **Python** examples under `/app/pydev_demo/02_usb
 
 Under `/app/pydev_demo/02_usb_camera_sample/` you will find:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# tree
 .
 ├── usb_camera_fcos.py
@@ -49,14 +49,14 @@ Python samples do not require compilation; run them directly.
 
 Run `usb_camera_snap.py`:
 
-```
+```bash
 python3 usb_camera_snap.py
 
 ```
 
 Run `usb_camera_fcos.py`:
 
-```
+```bash
 python3 usb_camera_fcos.py
 
 ```
@@ -65,7 +65,7 @@ python3 usb_camera_fcos.py
 
 **usb_camera_snap.py:** the program finds an available USB camera, captures one frame, and saves it as `img.jpg` in the current directory.
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# ./usb_camera_snap.py 
 Opening video device: /dev/video0
 Open USB camera successfully
@@ -75,7 +75,7 @@ Image saved as img.jpg
 
 **usb_camera_fcos.py:** the program finds an available USB camera and runs real-time detection. Results are shown on HDMI and detection info plus FPS are printed to the console.
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/02_usb_camera_sample# ./usb_camera_fcos.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -175,7 +175,7 @@ Both samples accept an optional USB camera device node; if omitted, the first av
 
 - Run with a specific device:
 
-```
+```bash
 python3 usb_camera_snap.py /dev/video8
 python3 usb_camera_fcos.py /dev/video8
 ```
@@ -192,7 +192,7 @@ The two scripts implement different flows and are described separately.
 4. Save the image as JPEG.
 
 <center>
-![software_arch_1](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_software_arch.png)
+![software_arch_1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_software_arch.png)
 </center>
 
 **usb_camera_fcos.py**
@@ -203,7 +203,7 @@ The two scripts implement different flows and are described separately.
 4. Real-time loop: grab frame → preprocess → infer → post-process → draw boxes → show → print FPS.
 
 <center>
-![software_arch_2](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_software_arch.png)
+![software_arch_2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_software_arch.png)
 </center>
 
 ### API flow
@@ -211,13 +211,13 @@ The two scripts implement different flows and are described separately.
 **usb_camera_snap.py** — uses mainly OpenCV APIs, not the SP API.
 
 <center>
-![API_Flow_1](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_api_flow.png)
+![API_Flow_1](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_snap_api_flow.png)
 </center>
 
 **usb_camera_fcos.py** — uses OpenCV plus display resources and model APIs from `sp_dev`.
 
 <center>
-![API_Flow_2](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_api_flow.png)
+![API_Flow_2](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_02_usb_camera_fcos_api_flow.png)
 </center>
 
 ### FAQ

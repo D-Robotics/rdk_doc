@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## 1. Feature Introduction
 
-The Digua binocular depth estimation algorithm takes stereo image data as input and outputs the disparity map and depth map corresponding to the left view. Inspired by the IGEV network, the algorithm adopts a GRU architecture, offering strong data generalization capability and high inference efficiency.
+The D-Robotics binocular depth estimation algorithm takes stereo image data as input and outputs the disparity map and depth map corresponding to the left view. Inspired by the IGEV network, the algorithm adopts a GRU architecture, offering strong data generalization capability and high inference efficiency.
 
 Stereo algorithm code repository: https://github.com/D-Robotics/hobot_stereonet
 
@@ -956,4 +956,4 @@ bash run_stereo.sh --use_mipi_cam False --camera_info_topic /image_combine_raw/c
 | /StereoNetNode/rectify_right_image            | sensor_msgs::msg::Image        | Rectified right image (algorithm input) |
 | /StereoNetNode/origin_left_image              | sensor_msgs::msg::Image        | Original left image (not fed into algorithm) |
 | /StereoNetNode/origin_right_image             | sensor_msgs::msg::Image        | Original right image (not fed into algorithm) |
-```
+```text

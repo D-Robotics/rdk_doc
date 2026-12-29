@@ -5,7 +5,7 @@ sidebar_position: 1
 
 This chapter mainly introduces the complete deployment method of the D-Robotics algorithm toolchain development environment.
 
-## RDK-X3 
+## RDK X3 
 
 ### Instructions for Using Deliverables {#deliverables_instructions}
 
@@ -36,7 +36,7 @@ Extract the algorithm toolchain SDK source code package:
 
 The directory structure after unpacking is as follows:
 
-```
+```text
 ├── bsp
 │  ├── tools
 │  └── resolve.sh
@@ -233,7 +233,7 @@ The command is as follows:
 After successful installation, restart the development board and execute ``hrt_model_exec`` on the development board to verify the successful installation.
 :::
 
-## RDK-X5
+## RDK X5
 ### <span id="ai_toolchain_package"/>Instructions for Using Deliverables
 
 :::tip
@@ -267,7 +267,7 @@ Extract the algorithm toolchain SDK source code package:
 
 The extracted directory structure is as follows:
 
-```
+```text
 ├── package  # This directory contains basic libraries and components required for the release to run
 │   ├── board
 │   │   ├── hrt_tools  # Contains the source code and executables for hrt_model_exec and hrt_bin_dump

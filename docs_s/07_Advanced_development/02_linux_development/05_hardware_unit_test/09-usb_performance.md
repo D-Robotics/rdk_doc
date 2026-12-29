@@ -57,7 +57,7 @@ Bus 002 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
 Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
 ```
 
-lsblk 识别到了 /dev/sda1 u盘设备
+lsblk 识别到了 /dev/sda1 u 盘设备
 
 ```shell
 root@ubuntu:~# lsblk
@@ -236,7 +236,7 @@ USB 总线的理论速率（最高）：
 - USB 3.1 Gen 1 (即 USB 3.0)： 5Gbps 即 625MB/s
 - USB 3.1 Gen 2：10 Gbps 即 1250MB/s
 
-实际的传输速率通常会低于理论最大值，由于传输过程中存在协议开销、硬件限制、以及设备性能等因素， USB 2.0 的实际传输速率通常在 25 MB/s 到 35 MB/s 之间， USB 3.1 Gen 1的实际传输速率在 40 MB/s 到 200 MB/s 之间，USB 3.1 Gen 2实际传输速度通常在 600 MB/s 到 900 MB/s 之间。
+实际的传输速率通常会低于理论最大值，由于传输过程中存在协议开销、硬件限制、以及设备性能等因素， USB 2.0 的实际传输速率通常在 25 MB/s 到 35 MB/s 之间， USB 3.1 Gen 1 的实际传输速率在 40 MB/s 到 200 MB/s 之间，USB 3.1 Gen 2 实际传输速度通常在 600 MB/s 到 900 MB/s 之间。
 
 ### 常见影响因素
 

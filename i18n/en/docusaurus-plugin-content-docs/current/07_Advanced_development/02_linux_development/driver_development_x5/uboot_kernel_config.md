@@ -21,7 +21,7 @@ The specific U-Boot configuration file used can be checked in the `bootloader/de
 First, enter the `source/bootloader` directory. The directory structure is as follows:
 
 
-```
+```text
 ├── build           # System code compilation directory, provides shell scripts for compiling various functional modules, and tools used in compilation
 ├── device          # Board-level configuration directory, each hardware platform has its corresponding configuration file where you can set compilation options and partition tables
 ├── miniboot        # Generates the minimal boot firmware containing GPT, MBR, BL2, DDR, and BL3x
@@ -32,7 +32,7 @@ First, enter the `source/bootloader` directory. The directory structure is as fo
 `build/xbuild.sh` is the main build script that provides the following commands to help users configure U-Boot options. This command will automatically use the U-Boot configuration file set in the board-level configuration file. After the configuration is completed, it will automatically save the `savedefconfig` and other relevant files.
 
 
-```
+```bash
 ./xbuild.sh uboot menuconfig
 ```
 
@@ -47,7 +47,7 @@ After completing the configuration in the `menuconfig` interface, select `Exit` 
 After exiting the configuration, the configuration file will be automatically saved. The automatic tasks include:
 
 
-```
+```bash
 # Call `savedefconfig` to clean the configuration file, keep the necessary items, remove dependencies, and generate the `defconfig` file
 make savedefconfig
 
@@ -67,7 +67,7 @@ First, navigate to the `source/bootloader/uboot` directory and execute the comma
 
 The expanded command to be executed is:
 
-```
+```bash
 make -f ./scripts/Makefile.build obj=scripts/kconfig hobot_x5_rdk_nand_defconfig
 ```
 
@@ -120,7 +120,7 @@ The specific configuration file used by the kernel can be found in the `kernel_c
 The `mk_kernel.sh` script provides the following commands to help users configure Kernel options. This command will automatically use the Kernel configuration file set in the board-level configuration file. After the configuration is complete, it will automatically perform `savedefconfig` and save the changes.
 
 
-```
+```bash
 ./mk_kernel.sh menuconfig
 ```
 After executing the command successfully, the Kernel graphical configuration interface will open. You can complete the configuration options in this interactive interface, including removing unnecessary features and enabling the required ones.
@@ -134,7 +134,7 @@ After completing the configuration in the `menuconfig` interface, select `Exit` 
 After exiting the configuration, the configuration file will be automatically saved. The automatic tasks include:
 
 
-```
+```bash
 # Call `savedefconfig` to clean the configuration file, keep the necessary items, remove dependencies, and generate the `defconfig` file
 make savedefconfig
 
@@ -151,33 +151,33 @@ First, navigate to the `boot/kernel` directory and then follow these steps to co
 - Use `hobot_x5_rdk_ubuntu_defconfig` to generate the `.config` file. If a full build has been performed on the source code, the `.config` file will already be configured.
 
 
-```
+```bash
 make ARCH=arm64 hobot_x5_rdk_ubuntu_defconfig
 ```
 
 - Execute the following command to modify the configuration
 
 
-```
+```bash
 make ARCH=arm64 menuconfig
 ```
 
 - After making the changes, you can first check the differences between the modified and the original configuration.
 
 
-```
+```text
 diff .config arch/arm64/configs/hobot_x5_rdk_ubuntu_defconfig
 ```
 
 - Overwrite the `hobot_x5_rdk_ubuntu_defconfig` with the new configuration.
 
-```
+```bash
 cp .config arch/arm64/configs/hobot_x5_rdk_ubuntu_defconfig
 ```
 
 - Clean up the `.config` and other files in the source directory; otherwise, when recompiling the system, you may encounter a message saying `xxx is not clean, please run 'make mrproper'`.
 
-```
+```bash
 make distclean
 # or
 make mrproper
@@ -227,7 +227,7 @@ The hardware version can be identified from the silkscreen on the board, or by r
 
 In the `x5-rdk-gen` directory, use the `mk_kernel.sh` script to build the kernel:
 
-```
+```bash
 sudo ./mk_kernel.sh
 ```
 
@@ -236,7 +236,7 @@ You can copy them to the `/boot/hobot/` directory on the board, and the system w
 
 Alternatively, you can run the following command to package the kernel DTB files into a .deb package for system installation.
 
-```
+```bash
 sudo ./mk_debs.sh hobot-dtb
 ```
 

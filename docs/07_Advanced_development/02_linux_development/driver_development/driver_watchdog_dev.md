@@ -6,14 +6,14 @@ sidebar_position: 14
 
 ## 代码路径
 
-```
+```text
 drivers/watchdog/hobot_wdt.c # watchdog 驱动代码源文件
 include/linux/watchdog.h # watchdog 驱动代码头文件
 ```
 
-## dts配置
+## dts 配置 {#dts配置}
 
-```
+```dts
 /* arch/arm64/boot/dts/hobot/hobot-xj3.dtsi */
 watchdog: watchdog@0xA1002000 {
     compatible = "hobot,hobot-wdt";
@@ -42,7 +42,7 @@ watchdog: watchdog@0xA1002000 {
 
 ## 内核配置
 
-```
+```bash
 /* arch/arm64/configs/xj3_debug_defconfig */
 CONFIG_WATCHDOG=y
 CONFIG_WATCHDOG_CORE=y
@@ -93,7 +93,7 @@ CONFIG_HOBOT_WATCHDOG_ENABLE=y/*打开这个选项系统会自动喂狗*/
 
 ## 使用示例
 
-```
+```cpp
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h> //UNIX标准函数定义

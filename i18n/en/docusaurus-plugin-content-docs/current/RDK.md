@@ -127,7 +127,7 @@ After in-depth adaptation and system trimming, all core capabilities have been f
 
 3. System & Media Improvements
 
-- [System] Improved boot stability: Performed in-depth optimizations on the bootloader to improve compatibility with SD/TF cards from multiple vendors, significantly increasing cold boot and warm reboot success rates.
+- [System] Improved boot stability: Performed in-depth optimizations on the Bootloader to improve compatibility with SD/TF cards from multiple vendors, significantly increasing cold boot and warm reboot success rates.
 - [System] Audio configuration optimization: srpi-config now supports synchronized switching with Ubuntu PulseAudio channels, reducing the need for manual user configuration.
 - [Media] Media pipeline fixes: Fixed a wide range of stability issues in ISP, VIO, and codec modules under specific abnormal conditions, and improved HDMI compatibility with displays of various resolutions.
 
@@ -161,7 +161,7 @@ New features
 - Support ordinary kernel and real-time kernel switching;
 - Support CPU, GPU desktop switching, default CPU desktop;
 - After powering on, it will automatically switch to official source and Tsinghua source according to your location.
-- Support configuring WiFi hotspots through the desktop;
+- Support configuring Wi-Fi hotspots through the desktop;
 - Support for configuring wired networks via desktop;
 - Adapt to new hardware X5_MD_V1P1, X5_MD_V1P0;
 - rdk-miniboot-update restricts burning of older versions of miniboot;
@@ -183,7 +183,7 @@ System updates:
 
 - **Desktop Display Optimization:** Ubuntu desktop now supports 3D GPU acceleration for smoother visuals.
 - **Audio Sub-board Support:** Added support for Waveshare WM8960 Audio HAT and Huaner carrier board for faster voice solution integration.
-- **WiFi Driver Upgrade:** Improved connection stability in weak signal environments and optimized auto-reconnect during sleep/wake.
+- **Wi-Fi Driver Upgrade:** Improved connection stability in weak signal environments and optimized auto-reconnect during sleep/wake.
 - **Sensor Acquisition Framework Expansion:** Integrated V4L2 framework, supporting imx477, ov5647, imx219 sensors, with more to come.
 - **Network & Remote Optimization:** Default to iptables legacy mode, improved VNC display smoothness, and lag-free remote desktop.
 - **Interface Enhancement:** Improved CAN interface stability, resolved high-speed data loss, srpi-config tool adds Uart7 support.

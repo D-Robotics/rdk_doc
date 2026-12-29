@@ -2,155 +2,155 @@
 sidebar_position: 5
 ---
 
-# 多路Camera及与Lidar同步
+# 多路 Camera 及与 Lidar 同步 {#多路camera及与lidar同步}
 
 ## 简述
 
-在多路Camera接入使用场景中，为满足算法或应用需求，一般有多路Camera同步需要，同时还有与Lidar同步的要求，可通过ETH PPS等方式进行同步。
+在多路 Camera 接入使用场景中，为满足算法或应用需求，一般有多路 Camera 同步需要，同时还有与 Lidar 同步的要求，可通过 ETH PPS 等方式进行同步。
 
-S100上LPWM模块主要是给Camera trigger使用，能提供具有延时输出能力的PWM波形，用于校准sensor的曝光同步，同时其有多个外部trigger源可选，可支持与MCU或GPS设备时间同步。
+S100 上 LPWM 模块主要是给 Camera trigger 使用，能提供具有延时输出能力的 PWM 波形，用于校准 sensor 的曝光同步，同时其有多个外部 trigger 源可选，可支持与 MCU 或 GPS 设备时间同步。
 
-本文档主要基于该LPWM模块的基本功能，描述其原理与使用方法，提供多路Camera与Lidar典型场景的同步方案，便于实际项目中参考使用。
+本文档主要基于该 LPWM 模块的基本功能，描述其原理与使用方法，提供多路 Camera 与 Lidar 典型场景的同步方案，便于实际项目中参考使用。
 
 :::info 注意
 
-  本文档只基于一种Camera与Lidar的硬件连接方案，提供推荐方案作为参考，若使用其他硬件可参考本文档中的配置使用方式自行适配。
+  本文档只基于一种 Camera 与 Lidar 的硬件连接方案，提供推荐方案作为参考，若使用其他硬件可参考本文档中的配置使用方式自行适配。
 :::
 
 ## 硬件通路
 
-### LPWM模块
+### LPWM 模块 {#lpwm模块}
 
-S100总共有3个LPWM chip，每个LPWM chip下面有4个LPWM通道，请根据实际的硬件连接使用配置。
+S100 总共有 3 个 LPWM chip，每个 LPWM chip 下面有 4 个 LPWM 通道，请根据实际的硬件连接使用配置。
 
-S100的Camera同步功能的主体实现依赖LPWM模块，其支持S100多种trigger信号源，并产生多通道的可配置PWM信号，输出给外部Camera使用(可经SerDes转发)，从而实现trigger源与Camera的同步及所有多Camera之间的同步。
+S100 的 Camera 同步功能的主体实现依赖 LPWM 模块，其支持 S100 多种 trigger 信号源，并产生多通道的可配置 PWM 信号，输出给外部 Camera 使用(可经 SerDes 转发)，从而实现 trigger 源与 Camera 的同步及所有多 Camera 之间的同步。
 
-使用LPWM时主要需注意的是：
+使用 LPWM 时主要需注意的是：
 
 - 实际硬件连接配置使用的通道。
 
-- LPWM的同步触发源选择: 支持MCU RTC/PPS0/PPS1/ETH PPS0/ETH PPS1/MCU ETH PPS等。
+- LPWM 的同步触发源选择: 支持 MCU RTC/PPS0/PPS1/ETH PPS0/ETH PPS1/MCU ETH PPS 等。
 
-- LPWM基于同步触发源的offset偏移配置: 需求根据帧率要求、PPS周期、相位要求等适配。
+- LPWM 基于同步触发源的 offset 偏移配置: 需求根据帧率要求、PPS 周期、相位要求等适配。
 
-- LPWM目标信号波形: period，duty\_time等参数。
+- LPWM 目标信号波形: period，duty\_time 等参数。
 
-- LPWM的扩展功能: 缓慢同步 threshold，adjust\_step 配置。
+- LPWM 的扩展功能: 缓慢同步 threshold，adjust\_step 配置。
 
-关于LPWM模块的功能及使用，更多可参考: [LPWM使用](../01_S100/01_camsys.md#lpwm)
+关于 LPWM 模块的功能及使用，更多可参考: [LPWM 使用](../01_S100/01_camsys.md#lpwm)
 
-### LPWM同步源
+### LPWM 同步源 {#lpwm同步源}
 
-LPWM工作原理：LPWM 受PPS触发源trigger，其作为Trigger Bus的Target侧设备，每个LPWM设备可独立配置选择trigger源。
+LPWM 工作原理：LPWM 受 PPS 触发源 trigger，其作为 Trigger Bus 的 Target 侧设备，每个 LPWM 设备可独立配置选择 trigger 源。
 
-收到PPS信号传输给cam-trig的过程如下图所示，PPS trigger会连接到LPWM模块，触发LPWM输出，LPWM的输出连接到camera：
+收到 PPS 信号传输给 cam-trig 的过程如下图所示，PPS trigger 会连接到 LPWM 模块，触发 LPWM 输出，LPWM 的输出连接到 camera：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_01.png)
 
-关于同步源PPS的功能说明，更多可参考: [PPS说明](../../02_linux_development/04_driver_development_s100/12_driver_timesync.md#PPS)
+关于同步源 PPS 的功能说明，更多可参考: [PPS 说明](../../02_linux_development/04_driver_development_s100/12_driver_timesync.md#PPS)
 
 :::info 注意
 
-关于LPWM的trigger源使用，有注意如下：
+关于 LPWM 的 trigger 源使用，有注意如下：
 
-- 多种外部trigger源为多选1，一个LPWM模块只能选其中一种使用。
+- 多种外部 trigger 源为多选 1，一个 LPWM 模块只能选其中一种使用。
 
-- 不同的LPWM间通过外部trigger源来同步，选用同一源后可同步。
+- 不同的 LPWM 间通过外部 trigger 源来同步，选用同一源后可同步。
 
-- 同一LPWM模块的不同channel使用同一trigger源，可配不同的offset/period/duty参数。
+- 同一 LPWM 模块的不同 channel 使用同一 trigger 源，可配不同的offset/period/duty参数。
 :::
 
-### 多路Camera同步连接
+### 多路 Camera 同步连接 {#多路camera同步连接}
 
-对于单S100的Camera接入场景，其一般连接方式如下：
+对于单 S100 的 Camera 接入场景，其一般连接方式如下：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_02.png)
 
 其中：
 
-- S100的trigger源可来自外部GPS设备，或网络ETH PPS。
+- S100 的 trigger 源可来自外部 GPS 设备，或网络 ETH PPS。
 
-- MCU与S100之间也可同步。
+- MCU 与 S100 之间也可同步。
 
-- 同S100内的不同LPWM之间可选同一同步源实现。
+- 同 S100 内的不同 LPWM 之间可选同一同步源实现。
 
-- 不同的DES可以连接不同的LPWM通道。
+- 不同的 DES 可以连接不同的 LPWM 通道。
 
-- SerDes可通过Link线缆上的反向通道将LPWM信号透传到Sensor侧，连接为FSYNC，做同步触发。
+- SerDes 可通过 Link 线缆上的反向通道将 LPWM 信号透传到 Sensor 侧，连接为 FSYNC，做同步触发。
 
-### 与Lidar连接配合
+### 与 Lidar 连接配合 {#与lidar连接配合}
 
-在有Lidar使用的场景中，有连接方案有如下:
+在有 Lidar 使用的场景中，有连接方案有如下:
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_03.png)
 
 其中:
 
-- S100的trigger源可来自外部GPS设备，或通过网络授时等方式
+- S100 的 trigger 源可来自外部 GPS 设备，或通过网络授时等方式
 
-- Lidar设备可以通过相应的授时(如gPTP)方式，实现与S100同源时钟对齐
+- Lidar 设备可以通过相应的授时(如 gPTP)方式，实现与 S100 同源时钟对齐
 
-- Camera同步是由通过S100的LPWM输出触发给DES，再分发给各Camera实现同步曝光/出图
+- Camera 同步是由通过 S100 的 LPWM 输出触发给 DES，再分发给各 Camera 实现同步曝光/出图
 
-- Camera数据输入到S100内CIM模块时，会在Frame Start时刻打上时间戳记录该帧时间。
+- Camera 数据输入到 S100 内 CIM 模块时，会在 Frame Start 时刻打上时间戳记录该帧时间。
 
 ## 软件方案
 
-### Camera与Lidar时间对齐需求
+### Camera 与 Lidar 时间对齐需求 {#camera与lidar时间对齐需求}
 
-对于Camera与Lidar同时使用且有同步对齐的场景，其一般的功能需求有如下:
+对于 Camera 与 Lidar 同时使用且有同步对齐的场景，其一般的功能需求有如下:
 
-- Lidar与S100间有时间同步，在同源时间轴上工作;
+- Lidar 与 S100 间有时间同步，在同源时间轴上工作;
 
-- Lidar可基于同步时间按需求启动周期性扫描，此处以10Hz(100ms周期)为例，可在整百ms处开始扫描。
+- Lidar 可基于同步时间按需求启动周期性扫描，此处以 10Hz(100ms 周期)为例，可在整百 ms 处开始扫描。
 
-- Camera通过LPWM基于同步时间PPS作为触发源，触发每帧图像的曝光/读出，实现与Lidar扫描时间的对齐，此处以30fs为例。
+- Camera 通过 LPWM 基于同步时间 PPS 作为触发源，触发每帧图像的曝光/读出，实现与 Lidar 扫描时间的对齐，此处以 30fs 为例。
 
-- Camera图像数据的时间戳需与Lidar数据的时间戳在同一时间轴，并有一定的对齐关系，以便融合使用。
+- Camera 图像数据的时间戳需与 Lidar 数据的时间戳在同一时间轴，并有一定的对齐关系，以便融合使用。
 
 其期望的时间对齐目标有如下:
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_04.png)
 
-在PPS整秒开始: LPWM输出并曝光(若offset设为0)、Lidar开始扫描(若start为0)。
+在 PPS 整秒开始: LPWM 输出并曝光(若 offset 设为 0)、Lidar 开始扫描(若 start 为 0)。
 
 此处软件方案适配上述连接图中实线连接的硬件方案：
 
-- S100与Lidar设备都连接网络交换机，通过网络实现时间同步。
+- S100 与 Lidar 设备都连接网络交换机，通过网络实现时间同步。
 
-- Lidar扫描频率为10Hz，在整百ms时刻开始扫描，数据带对齐时间戳。
+- Lidar 扫描频率为 10Hz，在整百 ms 时刻开始扫描，数据带对齐时间戳。
 
-- 多个Camera通过SerDes连接S100,同时接有LPWM，用于Camera的曝光同步的触发。
+- 多个 Camera 通过 SerDes 连接 S100,同时接有 LPWM，用于 Camera 的曝光同步的触发。
 
-- LPWM的触发源使用Acore的ETH PPS0。
+- LPWM 的触发源使用 Acore 的 ETH PPS0。
 
-### LPWM触发源选择
+### LPWM 触发源选择 {#lpwm触发源选择}
 
-LPWM模块有多种触发源可选，对于上述硬件连接方式，仍可有多种源可以选择，可参考: [LPWM推荐使用配置]
+LPWM 模块有多种触发源可选，对于上述硬件连接方式，仍可有多种源可以选择，可参考: [LPWM 推荐使用配置]
 
-本方案中使用Acore ETH PPS0作为LPWM的触发源：
+本方案中使用 Acore ETH PPS0 作为 LPWM 的触发源：
 
-- 其与Lidar都使用网络同步，可使用PHC时间作为统一时间轴。
+- 其与 Lidar 都使用网络同步，可使用 PHC 时间作为统一时间轴。
 
-- Acore ETH PPS误差最小，建议优先使用。
+- Acore ETH PPS 误差最小，建议优先使用。
 
-对于使用Acore ETH PPS0同步源，使用fixed mode时，其上升沿基于PPS整秒时间有一固定偏移536.871ms，需要在使用时按需求进行offset计算与配置，更多可参考: [Acore ETH PPS说明](../../02_linux_development/04_driver_development_s100/12_driver_timesync.md#Acore\_Eth_\PPS)
+对于使用 Acore ETH PPS0 同步源，使用 fixed mode 时，其上升沿基于 PPS 整秒时间有一固定偏移 536.871ms，需要在使用时按需求进行 offset 计算与配置，更多可参考: [Acore ETH PPS 说明](../../02_linux_development/04_driver_development_s100/12_driver_timesync.md#Acore\_Eth_\PPS)
 
-### Camera同步模式选择
+### Camera 同步模式选择 {#camera同步模式选择}
 
-Sensor曝光输出一般有Master模式(主动曝光输出，按配置，只要开流自动出帧)与Slave模式(等待触发曝光输出、需trigger后才输出)，对于一般运行默认使用Master模式运行，而要同步输出则使用Slave模式。
+Sensor 曝光输出一般有 Master 模式(主动曝光输出，按配置，只要开流自动出帧)与 Slave 模式(等待触发曝光输出、需 trigger 后才输出)，对于一般运行默认使用 Master 模式运行，而要同步输出则使用 Slave 模式。
 
-以下为AR0820模组的Slave模式说明：以下以AR0820为例说明。
+以下为 AR0820 模组的 Slave 模式说明：以下以 AR0820 为例说明。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_05.png)
 
-同样的slave模式，还有多种同步方式，其中常用的为shutter sync: 该模式在trigger后固定时间出图(可保证FS时间戳对齐)，且下不会丢失trigger信号(即在出图过程中来了trigger信号，不会被忽略)。
+同样的 slave 模式，还有多种同步方式，其中常用的为 shutter sync: 该模式在 trigger 后固定时间出图(可保证 FS 时间戳对齐)，且下不会丢失 trigger 信号(即在出图过程中来了 trigger 信号，不会被忽略)。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_06.png)
 
 配置有如下:
 
-```
+```text
 // 参见: source/hobot-camera/drivers/sensor/ar0820/inc/ar0820_setting.h
 uint16_t ar0820_trigger_standard_setting[] = {
     //0x301A, 0x0058, // RESET_REGISTER_RESET,RESET_REGISTER_STDBY_EOF
@@ -196,22 +196,22 @@ uint16_t ar0820_trigger_gpio_setting[][8] = {
 };
 ```
 
-在实际使用时，根据config\_index的使能同步功能(需要sensor库有相应的实现)。
+在实际使用时，根据 config\_index 的使能同步功能(需要 sensor 库有相应的实现)。
 
 :::info 注意
 
-此上仅为AR0820的示例，其它Camera类似，此处Camera同步功能主要需配置:
+此上仅为 AR0820 的示例，其它 Camera 类似，此处 Camera 同步功能主要需配置:
 
-Slave模式：根据实际需要配置模组的SYNC模式。
+Slave 模式：根据实际需要配置模组的 SYNC 模式。
 
-FSYNC选择: 根据模组实际硬件连接，选用正常的GPIO作为FSYNC使用。有的模组包含ISP，只需要配置好FSYNC即可，不需要配置Sensor为Slave模式。
+FSYNC 选择: 根据模组实际硬件连接，选用正常的 GPIO 作为 FSYNC 使用。有的模组包含 ISP，只需要配置好 FSYNC 即可，不需要配置 Sensor 为 Slave 模式。
 :::
 
-对于Camera的FSYNC信号输出，不同的模组可能有不同的特性，如：
+对于 Camera 的 FSYNC 信号输出，不同的模组可能有不同的特性，如：
 
-- FSYNC信号只用于对齐曝光输出，并不能控制帧率，因此LPWM的周期需与实际帧率匹配设置。
+- FSYNC 信号只用于对齐曝光输出，并不能控制帧率，因此 LPWM 的周期需与实际帧率匹配设置。
 
-- 可能是纯Slave模式，没有FSYNC信号就不出帧，也可能只是用于对齐，就算无FSYNC也会出帧。
+- 可能是纯 Slave 模式，没有 FSYNC 信号就不出帧，也可能只是用于对齐，就算无 FSYNC 也会出帧。
 
 - 需注意同步模式的选择，是同步曝光，还是同步出图？
 
@@ -223,27 +223,27 @@ FSYNC选择: 根据模组实际硬件连接，选用正常的GPIO作为FSYNC使�
 
 ## 推荐方案
 
-### Camera与Lidar同步对齐方案
+### Camera 与 Lidar 同步对齐方案 {#camera与lidar同步对齐方案}
 
 基于上述硬件连接与软件方案，有同步方案如下：
 
-- 使用Acore ETH PPS0触发。
+- 使用 Acore ETH PPS0 触发。
 
-- Lidar在整百ms时刻开始扫描，数据带对齐时间戳。
+- Lidar 在整百 ms 时刻开始扫描，数据带对齐时间戳。
 
-- Camera(以AR0820为例)使用SHUTTER SYNC出图同步，自动曝光。
+- Camera(以 AR0820 为例)使用 SHUTTER SYNC 出图同步，自动曝光。
 
-- 通过LPWM的offset调整相位整百ms，如30fps适配offset=463.129ms对33.333ms取余数=29.8ms。
+- 通过 LPWM 的 offset 调整相位整百 ms，如 30 fps 适配 offset=463.129ms 对 33.333ms 取余数=29.8ms。
 
-- Camera在经offset正确配置后，可在整百ms(每3帧)同步输出，与Lidar数据对齐。
+- Camera 在经 offset 正确配置后，可在整百 ms(每 3 帧)同步输出，与 Lidar 数据对齐。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/cam_sync/05_camera_sync_07.png)
 
-### Camera配置
+### Camera 配置 {#camera配置}
 
-对于以下为单路AR0820的同步配置:
+对于以下为单路 AR0820 的同步配置:
 
-```
+```json
 {
              "deserial_0": {
              "deserial_name": "max96712",
@@ -274,9 +274,9 @@ FSYNC选择: 根据模组实际硬件连接，选用正常的GPIO作为FSYNC使�
 }
 ```
 
-此处同步的使能，主要通过config\_index的bit9(+512)完成：
+此处同步的使能，主要通过 config\_index 的 bit9(+512)完成：
 
-```
+```json
 {
     "config_0":{
         "port_0":{
@@ -286,23 +286,23 @@ FSYNC选择: 根据模组实际硬件连接，选用正常的GPIO作为FSYNC使�
 }
 ```
 
-Deserial下的trig\_pin是对硬件连接上LPWM连接的MFP索引的配置，需deserial库中进行相应的支持，同时在json中配置使用:
+Deserial 下的 trig\_pin 是对硬件连接上 LPWM 连接的 MFP 索引的配置，需 deserial 库中进行相应的支持，同时在 json 中配置使用:
 
-```
+```text
 "deserial_gpio": {
         "trig_pin": [5]
 },
 ```
 
-- 若一路LPWM同时触发多路Camera，则只需配置一个索引值，如MFP5：[5]。
+- 若一路 LPWM 同时触发多路 Camera，则只需配置一个索引值，如 MFP5：[5]。
 
-- 若多路LPWM分别触发不同路Camera，则需配置多个索引值对应多个Link，如MFP5-A,MFP14-B：[5,14]。
+- 若多路 LPWM 分别触发不同路 Camera，则需配置多个索引值对应多个 Link，如 MFP5-A,MFP14-B：[5,14]。
 
-### trigger配置
+### trigger 配置 {#trigger配置}
 
-LPWM的配置由json完成，配置示例如下，更多可参考: [LPWM JSON配置]
+LPWM 的配置由 json 完成，配置示例如下，更多可参考: [LPWM JSON 配置]
 
-```
+```json
 {
     "lpwm_chn0": {
         "trigger_source": 8,
@@ -343,14 +343,14 @@ LPWM的配置由json完成，配置示例如下，更多可参考: [LPWM JSON配
 }
 ```
 
-若使用trigger\_mode为1，trigger\_source为8，则使用的是ETH PPS0进行同步。
+若使用 trigger\_mode 为 1，trigger\_source 为 8，则使用的是 ETH PPS0 进行同步。
 
 ## 总结
 
-S100上多Camera同步主要通过LPWM模块的硬件连接与软件配置共同实现。
+S100 上多 Camera 同步主要通过 LPWM 模块的硬件连接与软件配置共同实现。
 
-在硬件设计时即需考虑不同帧率的场景需求，不同Camera模组的同步要求，及外部trigger信号的选择。
+在硬件设计时即需考虑不同帧率的场景需求，不同 Camera 模组的同步要求，及外部 trigger 信号的选择。
 
-在模组点亮配置时，也需进行SerDes上的LPWM同步透传，同时Sensor配置为Slave模式，选择相应的GPIO作为FSYNC信号，实现同步触发输出。
+在模组点亮配置时，也需进行 SerDes 上的 LPWM 同步透传，同时 Sensor 配置为 Slave 模式，选择相应的 GPIO 作为 FSYNC 信号，实现同步触发输出。
 
-在与Lidar设备同步场景，使用ETH PPS0同步源，使用fixed mode，需要正确计算并配置LPWM的offset，以达到完全相位对齐的要求。
+在与 Lidar 设备同步场景，使用 ETH PPS0 同步源，使用 fixed mode，需要正确计算并配置 LPWM 的 offset，以达到完全相位对齐的要求。

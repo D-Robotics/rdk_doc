@@ -5,11 +5,11 @@ sidebar_position: 1
 
 The **hrut_boardid** command is used to retrieve the board ID of the current development board (different development boards have different IDs).
 
-> ⚠️ The board ID will affect the hardware initialization during startup, so please set it carefully.
+> The board ID will affect the hardware initialization during startup, so please set it carefully.
 
 ## Syntax
 
-```
+```text
 Usage:  hrut_boardid [OPTIONS] <Values>
 Example:
        hrut_boardid g

@@ -10,7 +10,7 @@ The image classification samples are **Python API** examples under `/app/pydev_d
 
 Included layouts:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample$ tree -L 1
 .
 ├── 01_resnet18
@@ -21,20 +21,20 @@ root@ubuntu:/app/pydev_demo/01_classification_sample$ tree -L 1
 
 Both samples behave similarly; only the model differs. Below is ResNet18; MobileNetV2 looks similar.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_running.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required; power it and boot.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample# tree
 .
 ├── 01_resnet18
@@ -50,7 +50,7 @@ root@ubuntu:/app/pydev_demo/01_classification_sample# tree
 ### Build and run
 No compilation; enter each folder and run:
 
-```
+```bash
 cd /app/pydev_demo/01_classification_sample/01_resnet18
 python resnet18.py 
 
@@ -62,7 +62,7 @@ python mobilenetv2.py
 
 #### ResNet18
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample/01_resnet18# python resnet18.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -83,7 +83,7 @@ root@ubuntu:/app/pydev_demo/01_classification_sample/01_resnet18#
 
 #### MobileNetV2
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/01_classification_sample/02_mobilenetv2# python mobilenetv2.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -125,7 +125,7 @@ Both samples share the same CLI shape; default model paths differ. With no argum
 ### Software architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_software_arch1.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_software_arch1.png)
 </center>
 
 1. **Load model** — `hbm_runtime` loads the compiled model  
@@ -138,7 +138,7 @@ Both samples share the same CLI shape; default model paths differ. With no argum
 ### API flow
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_api_flow1.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_basic_api_flow1.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)` — load model  

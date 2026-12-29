@@ -2,48 +2,48 @@
 sidebar_position: 5
 ---
 
-# PWM使用指南
+# PWM 使用指南 {#pwm使用指南}
 
 ## 硬件支持
 
-S100 有1个PWM，每个PWM IP 有12个通道。
+S100 有 1 个 PWM，每个 PWM IP 有 12 个通道。
 
-- 每个通道都是独立的，支持irq requset和dma requset
+- 每个通道都是独立的，支持 irq requset 和 dma requset
 - 可以支持硬件触发脉冲输出
 - 每个通道有自己独立的时钟分频寄存器
-- 每个IP所有通道共享一个中断
-- 当目标边沿或者脉冲类型到来的时候，会触发中断或者dma req
-- 支持DMA更新period和duty
+- 每个 IP 所有通道共享一个中断
+- 当目标边沿或者脉冲类型到来的时候，会触发中断或者 dma req
+- 支持 DMA 更新 period 和 duty
 - 支持周期边沿对齐方式设置，可以设置为边沿对齐或者中心对齐
-- 支持pwm同步输出模式，6通道同步或者12通道同步。
+- 支持 pwm 同步输出模式，6 通道同步或者 12 通道同步。
 
 ## 软件驱动
 
-- 支持CPU更新PWM通道的周期和占空比
-- 支持DMA更新PWM通道的周期和占空比
-- 支持设置开启和关闭PWM中断，设置PWM通道的中断函数，支持中断类型：上升沿，下降沿，双边沿
-- 读取PWM输出信号的内部状态并将其返回
+- 支持 CPU 更新 PWM 通道的周期和占空比
+- 支持 DMA 更新 PWM 通道的周期和占空比
+- 支持设置开启和关闭 PWM 中断，设置 PWM 通道的中断函数，支持中断类型：上升沿，下降沿，双边沿
+- 读取 PWM 输出信号的内部状态并将其返回
 - 支持多通道同步输出
 
 
 ## 代码路径
 
-# PWM 模块相关文件说明
+### PWM 模块相关文件说明
 
 - Config/McalCdd/gen_s100_sip_B_mcu1/Pwm/src/Pwm_PBCfg.c: 正常模式下 PWM 的预编译配置源文件，包含通道和实例的具体配置参数（如周期、占空比、极性等）。
 - Config/McalCdd/gen_s100_sip_B_mcu1/Pwm/inc: 预编译配置头文件，定义宏开关。
 - McalCdd/Pwm/src/Pwm_Lld.c: 底层驱动实现文件，直接操作硬件寄存器，提供底层接口。
-- McalCdd/Pwm/src/Pwm.c: 上层驱动逻辑实现，封装API 接口，并处理错误检测、状态管理等控制逻辑。
+- McalCdd/Pwm/src/Pwm.c: 上层驱动逻辑实现，封装 API 接口，并处理错误检测、状态管理等控制逻辑。
 - McalCdd/Pwm/inc/Pwm_Lld.h: 底层驱动头文件，声明底层函数原型、结构体和枚举类型。
 - McalCdd/Pwm/inc/Pwm_Types.h: 定义通用数据类型、结构体和回调函数指针类型，供上下层共享使用。
-- McalCdd/Pwm/inc/Pwm.h: 主头文件，声明高层 API和核心结构体。
-- samples/Pwm/Pwm_sample/Pwm_test.c: Pwm测试sample。
+- McalCdd/Pwm/inc/Pwm.h: 主头文件，声明高层 API 和核心结构体。
+- samples/Pwm/Pwm_sample/Pwm_test.c: PWM 测试 sample。
 
 ## 平台特殊配置
 
-PWM驱动中的配置源文件是Pwm_PBCfg.c，S100芯片默认是支持12个Channel的配置，但是由于Pcb的差异，部分PWM通道的引脚被占用，例如RDKS100的PWM2和PWM3被占用，为避免冲突，在配置上需要做如下更改：
+PWM 驱动中的配置源文件是Pwm_PBCfg.c，S100 芯片默认是支持 12 个 Channel 的配置，但是由于 Pcb 的差异，部分 PWM 通道的引脚被占用，例如 RDK S100 的 PWM2 和 PWM3 被占用，为避免冲突，在配置上需要做如下更改：
 
-1. 修改Pwm_Channels_PB数组中结构体成员LldChannelCfg的值为NULL，表示这个PWM通道无效
+1. 修改 Pwm_Channels_PB 数组中结构体成员 LldChannelCfg 的值为 NULL，表示这个 PWM 通道无效
 ```c
 static Pwm_ChannelConfigType Pwm_Channels_PB[PWM_CONF_CHANNELS_PB] = {
     ......
@@ -67,7 +67,7 @@ static Pwm_ChannelConfigType Pwm_Channels_PB[PWM_CONF_CHANNELS_PB] = {
 }
 ```
 
-2. 修改Pwm_HwChannelConfig_PB数组中的最后一个结构体成员HwChannelId的值为PWM_HW_CHANNEL_INVALID_ID，表示从这个配置开始，后面的配置无效
+2. 修改 Pwm_HwChannelConfig_PB 数组中的最后一个结构体成员 HwChannelId 的值为 PWM_HW_CHANNEL_INVALID_ID，表示从这个配置开始，后面的配置无效
 ```c
 static Pwm_Lld_ChannelConfigType Pwm_HwChannelConfig_PB[PWM_HW_CONF_MODS_PB][12] = {
     {
@@ -114,44 +114,44 @@ static Pwm_Lld_ChannelConfigType Pwm_HwChannelConfig_PB[PWM_HW_CONF_MODS_PB][12]
 
 
 :::tip
-- Pwm_Channels_PB 结构体数组定义了逻辑PWM通道与底层硬件通道之间的映射关系。
-- Pwm_HwChannelConfig_PB 结构体数组定义了每个PWM通道的默认硬件参数，如周期、占空比、极性、中断使能等。
+- Pwm_Channels_PB 结构体数组定义了逻辑 PWM 通道与底层硬件通道之间的映射关系。
+- Pwm_HwChannelConfig_PB 结构体数组定义了每个 PWM 通道的默认硬件参数，如周期、占空比、极性、中断使能等。
 :::
 
 
 
-## 应用sample
+## 应用 sample {#应用sample}
 
 
 ### 使用示例
-S100 开发板将PWM引出供用户开发学习使用，已引出PWM Channel的PIN脚位置以及状态如下：
+S100 开发板将 PWM 引出供用户开发学习使用，已引出 PWM Channel 的 PIN 脚位置以及状态如下：
 
-| PWM通道 | 所属板子                  | 引脚状态/复用              |
+| PWM 通道 | 所属开发板                  | 引脚状态/复用              |
 |--------|---------------------------|---------------------------|
-| pwm0   | MCU扩展板                 |  与I2C9 SCL复用            |
-| pwm1   | MCU扩展板                 |  NONE                     |
-| pwm6   | Mainboad板的MCU expansion Header | NONE               |
-| pwm7   | Mainboad板的MCU expansion Header | NONE              |
-| pwm10  | MCU扩展板                 | 与I2C8 SCL复用            |
-| pwm11  | MCU扩展板                 | 与I2C8 SDA复用            |
+| pwm0   | MCU 扩展板                 |  与 I2C9 SCL 复用            |
+| pwm1   | MCU 扩展板                 |  NONE                     |
+| pwm6   | Mainboad 板的 MCU expansion Header | NONE               |
+| pwm7   | Mainboad 板的 MCU expansion Header | NONE              |
+| pwm10  | MCU 扩展板                 | 与 I2C8 SCL 复用            |
+| pwm11  | MCU 扩展板                 | 与 I2C8 SDA 复用            |
 
 
-`pwmtest`命令用于配置和控制PWM（脉冲宽度调制）通道。下面是`pwmtest`命令的使用说明和示例。
+`pwmtest` 命令用于配置和控制 PWM（脉冲宽度调制）通道。下面是 `pwmtest` 命令的使用说明和示例。
 
 - 使用方法
 
-设置PWM占空比：
+设置 PWM 占空比：
 ```sh
 pwmtest <pwm通道> <周期> <占空比>
 ```
 
-停止PWM输出：
+停止 PWM 输出：
 ```sh
 pwmtest stop <pwm通道>
 ```
 
-例如设置PWM通道0的周期为1000us，占空比为50%：
-```
+例如设置 PWM 通道 0 的周期为 1000us，占空比为 50%：
+```text
 pwmtest 0 0x30d40 0x4000
 ```
 
@@ -165,9 +165,9 @@ pwmtest 0 0x30d40 0x4000
 
 - 周期计算
 
-PWM周期=时钟源频率/周期寄存器值​
+PWM 周期=时钟源频率/周期寄存器值​
 
-例：输出周期为1000us的波，pwm时钟源默认为200Mhz，则需要在寄存器中写入 200000000/1000=200000(0x30d40)。
+例：输出周期为 1000us 的波，pwm 时钟源默认为 200Mhz，则需要在寄存器中写入 200000000/1000=200000(0x30d40)。
 
 
 ### Debug Sample
@@ -178,7 +178,7 @@ PWM周期=时钟源频率/周期寄存器值​
 pwmdumpregs <pwm通道>
 ```
 
-例如dump pwm channel0的寄存器
+例如 dump pwm channel0 的寄存器
 ```bash
 D-Robotics:/$ pwmdumpregs 0
 [06915.231597 0]INFO: Pwm_RegDump pwm channel:0

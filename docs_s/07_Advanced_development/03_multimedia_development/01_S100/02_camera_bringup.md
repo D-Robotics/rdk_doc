@@ -2,32 +2,32 @@
 sidebar_position: 2
 ---
 
-# Camera点亮
+# Camera 点亮 {#camera点亮}
 
 ## HBN mipi sensor 点亮
 
 ### 范围
 
-本章节概述了 RDK-S100 camera bring up 的过程，用于帮助读者快速了解并掌握
-RDK-S100 camera 框架，如何快速的新增 camera 配置，并点亮 camera。
+本章节概述了 RDK S100 camera bring up 的过程，用于帮助读者快速了解并掌握
+RDK S100 camera 框架，如何快速的新增 camera 配置，并点亮 camera。
 
-该部分内容以 RDK-S100 开发板 + imx219 camera
+该部分内容以 RDK S100 开发板 + imx219 camera
 模组为例，进行配置讲解，其他硬件平台或者 camera 模组以实际情况为准。
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_01.png)
 
 ### 准备工作
 
-硬件资源：RDK-S100 开发板、camera 模组。
+硬件资源：RDK S100 开发板、camera 模组。
 
 软件资源：系统 SDK、camera 驱动源码、sensor datasheet、sensor 的 initialize
 settings 等。
 
-RDK-S100 开发板 camera 相关硬件资源如下：
+RDK S100 开发板 camera 相关硬件资源如下：
 
-| RDK-S100                       | MIPI host    | I2C   | 管脚说明                          | 管脚说明                           | 其他                                                            |
+| RDK S100                       | MIPI host    | I2C   | 管脚说明                          | 管脚说明                           | 其他                                                            |
 |--------------------------------|------------------|-------|-----------------------------------|-----------------------------------|-----------------------------------------------------------------|
-| RX0<br /> 可接 imx219 模组 | **0**<br />  4 lane | **1** | SPI1_CSN0<br />  gpio_number:502 | 可通过拨码开关进行选择<br />  • LPWM0_DOUT0<br />  gpio_number:456<br />  • mclk 24Mhz  | 注意： imx219 模组本身外接 24M 晶振，所以不需要 SOC 端输出 mclk<br /> 注意：拨码开关决定输出 I2C/GPIO 电平 1.8V 还是 3.3V。<br /> 注意：拨码开关决定输出是 LPWM还是 24M mclk。 |
-| RX1<br /> 可接 imx219 模组 | **1**<br />   4 lane | **2** | SD_WPROT<br />  gpio_number:494 | 可通过拨码开关进行选择<br />  • LPWM0_DOUT1<br /> gpio_number:457<br />  • mclk 24Mhz  | 注意： imx219 模组本身外接 24M 晶振，所以不需要 SOC 端输出 mclk<br /> 注意：拨码开关决定输出 I2C/GPIO 电平 1.8V 还是 3.3V。<br /> 注意：拨码开关决定输出是 LPWM还是 24M mclk。|
+| RX0<br /> 可接 imx219 模组 | **0**<br />  4 lane | **1** | SPI1_CSN0<br />  gpio_number:502 | 可通过拨码开关进行选择<br />  • LPWM0_DOUT0<br />  gpio_number:456<br />  • mclk 24Mhz  | 注意： imx219 模组本身外接 24M 晶振，所以不需要 SOC 端输出 mclk<br /> 注意：拨码开关决定输出 I2C/GPIO 电平 1.8V 还是 3.3V。<br /> 注意：拨码开关决定输出是 LPWM 还是 24M mclk。 |
+| RX1<br /> 可接 imx219 模组 | **1**<br />   4 lane | **2** | SD_WPROT<br />  gpio_number:494 | 可通过拨码开关进行选择<br />  • LPWM0_DOUT1<br /> gpio_number:457<br />  • mclk 24Mhz  | 注意： imx219 模组本身外接 24M 晶振，所以不需要 SOC 端输出 mclk<br /> 注意：拨码开关决定输出 I2C/GPIO 电平 1.8V 还是 3.3V。<br /> 注意：拨码开关决定输出是 LPWM 还是 24M mclk。|
 | RX4<br /> 用于接 serdes    | **4**<br />  4 lane | **3** | poc EN:<br /> gpio_number:433<br />poc INT: <br />gpio_number:506 |  解串器 PWDNB:<br /> gpio_number:452<br />                          | 解串器 max96712, addr: 0x29<br /> poc max20087, addr: 0x28           |
 
 硬件连接示意图：
@@ -35,14 +35,14 @@ RDK-S100 开发板 camera 相关硬件资源如下：
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_02.png)
 
 RX0 和 RX1 对应拨码开关示意图：
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_02_1.png)
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_02_2.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_02_1.png)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_02_2.png)
 
 
 
 ### 添加新 sensor 点亮步骤
 
-RDK-S100 平台进行**新硬件**和**新 camera** 适配时，需要修改平台设备树
+RDK S100 平台进行**新硬件**和**新 camera** 适配时，需要修改平台设备树
 dts，camera 驱动库及相关配置文件即可，系统库一般无需改动。
 
 #### dts 修改
@@ -50,12 +50,12 @@ dts，camera 驱动库及相关配置文件即可，系统库一般无需改动�
 ##### sensor gpio 配置
 
 确保新硬件使用的 sensor gpio 在 drobot-s100-pinctrl.dtsi --\> pinctrl_video --\>
-video_gpio节点中有配置，这样在开机启动时，系统才会将对应的 pin 设置为
+video_gpio 节点中有配置，这样在开机启动时，系统才会将对应的 pin 设置为
 gpio，用户程序方可以操作 pin。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_03.png)
 
-vcon 是 RDK-S100 camera 用于管理 sensor 硬件相关的 dts 节点，如果 sensor
+vcon 是 RDK S100 camera 用于管理 sensor 硬件相关的 dts 节点，如果 sensor
 需要对应的时序才能正常启动，则需要在该节点中配置对应的
 gpio。请根据硬件连接的实际情况配置，该相关信息可以从原理图及 pin list 中获取。
 
@@ -94,13 +94,13 @@ I2C bus number 需要在 dts vcon 中与 MIPI RX
 
 ##### mclk 配置
 
-RDK-S100 底座硬件暂时不支持 SOC 输出的 mclk 连接到 sensor
+RDK S100 底座硬件暂时不支持 SOC 输出的 mclk 连接到 sensor
 模组，目前只支持外带晶振的模组。
 
 ##### dts 修改验证
 
 一般 dts 配置正确，硬件正确连接后，保证 sensor 供电及 mclk 正常 ，便可以使用 i2cdetect 检测到模组的 i2c 地址。
-通过 echo 命令进行控制 sensor 上电或者 reset （注：该说明使用 imx219模组无需操作 gpio）
+通过 echo 命令进行控制 sensor 上电或者 reset （注：该说明使用 imx219 模组无需操作 gpio）
 
 ```c
 echo 502 > /sys/class/gpio/export
@@ -109,7 +109,7 @@ echo 1 > /sys/class/gpio/gpio502/value
 echo 502 > /sys/class/gpio/unexport
 ```
 
-使用 i2cdetect 检测 sensor i2c地址。如果检测到正确的地址，如下图所示，则表示 dts 配置正确，否则需要检查dts 配置。
+使用 i2cdetect 检测 sensor i2c 地址。如果检测到正确的地址，如下图所示，则表示 dts 配置正确，否则需要检查 dts 配置。
 
 | ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_04.png) | ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_05.png) |
 |--------------------------------------|--------------------------------------|
@@ -118,7 +118,7 @@ echo 502 > /sys/class/gpio/unexport
 #### sensor 驱动文件添加
 
 不同厂家的 sensor，都会搭配风格各异的 driver 和 setting。因此需要将原厂 sensor
-驱动，转换成 RDK-S100 camera 驱动代码，并编译生成 so 库，然后将 so
+驱动，转换成 RDK S100 camera 驱动代码，并编译生成 so 库，然后将 so
 库拷贝到设备的 /usr/hobot/lib/sensor/ 目录下。**需要说明的是，在 mipi start
 之前，必须保证 sensor 没有开流。**
 
@@ -147,7 +147,7 @@ imx219_utility.c 以及适配过的其他 sensor 驱动，当添加新 camera se
  };
 ```
 
-如上代码所示，RDK-S100 camera 框架下的 sensor 驱动接口包含在 sensor_module_t
+如上代码所示，RDK S100 camera 框架下的 sensor 驱动接口包含在 sensor_module_t
 的结构体中，文件名、结构体名和 module 字段要统一，例如文件名为
 imx219_utility.c，那么结构体名和 module 字段要统一为 imx219。对于新 sensor
 点亮，下列函数需要用户自行实现：
@@ -175,8 +175,8 @@ imx219_utility.c，那么结构体名和 module 字段要统一为 imx219。对�
 
 | 函数              | 功能               | 传入参数                                                                                                                                                                                 |
 |-------------------|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| aexp_gain_control | sensor 增益控制    | info：sensor 总线信息 mode：senosr 运行模式；linear/hdr/pwl again：sensor again 参数，最大4个 dgain：sensor dgain 参数，最大4个 gain_num：sensor gain 参数个数                           |
-| aexp_line_control | sensor 曝光控制    | info：sensor 总线信息 mode：senosr 运行模式；linear/hdr/pwl line：sensor line 参数，最大4个 line_num：sensor line 参数个数                                                               |
+| aexp_gain_control | sensor 增益控制    | info：sensor 总线信息 mode：senosr 运行模式；linear/hdr/pwl again：sensor again 参数，最大 4 个 dgain：sensor dgain 参数，最大 4 个 gain_num：sensor gain 参数个数                           |
+| aexp_line_control | sensor 曝光控制    | info：sensor 总线信息 mode：senosr 运行模式；linear/hdr/pwl line：sensor line 参数，最大 4 个 line_num：sensor line 参数个数                                                               |
 | awb_control       | sensor 端 awb 控制 | info：sensor 总线信息； mode：senosr 运行模式；linear/hdr/pwl rgain：sensor rgain bgain：sensor bgain grgain：sensor rrgain gbgain：sensor gbgain                                        |
 | userspace_control | hal 层各类控制开关 | port：sensor 端口号 enable：使能用户回调控制开关，默认全部关闭。 位定义： \#define HAL_LINE_CONTROL 0x00000001 \#define HAL_GAIN_CONTROL 0x00000002 \#define HAL_AWB_CONTROL 0x00000004  |
 
@@ -248,22 +248,22 @@ if (turning_data.normal.dgain_lut != NULL) {
 
 • turning_data.sensor_data.analog_gain_max：a_gain
     最大倍数，举一个例子，turning_data.sensor_data.analog_gain_max
-    =126，最大倍率计算公式就是2\^(X/32)，其中 X 就是 126，X这个值每一个 sensor
+    =126，最大倍率计算公式就是 2\^(X/32)，其中 X 就是 126，X 这个值每一个 sensor
     厂家不一样，需要从 sensor 手册或者 sensor 厂家查找得到。
 
 • turning_data.sensor_data.digital_gain_max：d_gain 最大倍数。
 
-• turning_data.sensor_data.exposure_time_min：短曝光最小曝光时间(短曝光每帧最小曝光行数)，每行的曝光时间可以用公式1秒/(帧率\*(有效行+blank))即1/lines_per_second推算得出。
+• turning_data.sensor_data.exposure_time_min：短曝光最小曝光时间(短曝光每帧最小曝光行数)，每行的曝光时间可以用公式 1 秒/(帧率\*(有效行+blank))即1/lines_per_second推算得出。
 
 • turning_data.sensor_data.exposure_time_max：短曝光最大曝光时间(短曝光每帧最大曝光行数)，短曝光每帧最大曝光行数可以通过公式单帧曝光时间/单行曝光时间，即(1/fps)/(1/lines_per_second)。
 
 • turning_data.sensor_data.exposure_time_long_max：长曝光最大曝光时间(长曝光每帧最大曝光行数)，HDR
     sensor 会用到。
 
-• turning_data.sensor_data.lines_per_second：每秒多少曝光行，计算公式为1/每行时间或者(fps\*vts)，其中vts在不同
+• turning_data.sensor_data.lines_per_second：每秒多少曝光行，计算公式为 1/每行时间或者(fps\*vts)，其中 vts 在不同
     sensor
-    的里面的名字可能有所不同，可能是frame_length、vts等，但含义都是每帧的所含的总共行数，包括有效行和
-    blanking。lines_per_second 亦可以理解成HMAX,需要注意的是有些 sensor 无 HMAX
+    的里面的名字可能有所不同，可能是 frame_length、vts 等，但含义都是每帧的所含的总共行数，包括有效行和
+    blanking。lines_per_second 亦可以理解成 HMAX,需要注意的是有些 sensor 无 HMAX
     概念。
 
 • turning_data.normal.again_lut：again lut 表，fireware 根据 index 索引 lut
@@ -271,13 +271,13 @@ if (turning_data.normal.dgain_lut != NULL) {
     表格大小：again_lut[again_control_num][256],
     dgain_lut[dgain_control_num][256]。
 
-注意事项1：当某个 gain 值不存在时，该位填充 0xffffffff，分配 gain
+注意事项 1：当某个 gain 值不存在时，该位填充 0xffffffff，分配 gain
 时，程序会向下查找，直到可以查到可以分配的 gain，下发到 kernel 中的 lut
-表需要是完成高低位转换，避免在 kernel 中进行，比如gain = 0x1234，写入寄存器
+表需要是完成高低位转换，避免在 kernel 中进行，比如 gain = 0x1234，写入寄存器
 0x3012，0x3013，有些 sensor 在 0x3012 中写 0x12，有些 sensor 在 0x3013 中写
 0x12，在 hal 中转换屏蔽该差异性；
 
-注意事项2：lut 表示 [0,255] 共 256 gain 控制，转换公式为 2\^(x/32)，即实际的
+注意事项 2：lut 表示 [0,255] 共 256 gain 控制，转换公式为 2\^(x/32)，即实际的
 gain 倍数为[2\^(0/32),2\^(255/32)]， gain 的控制曲线为 log 类型，即任何一颗
 sensor 的 gain 的控制被离散为 256 个控制点，原因是现在 3a 的控制算法给出 256
 个控制点，给出更多的控制点并不会提高 gain 的控制精度
@@ -296,7 +296,7 @@ static uint32_t imx219_linear_init_setting[] = {
 对应目录中，并重新编译 SDK 生成 sensor 驱动库，生成文件位于
 out/deploy/rootfs/usr/hobot/lib/sensor 中。
 
-一般代码结构没有问题，即使 tuning_data 参数配置有不当的地方，框架也能正常加载 sensor驱动。如果 logcat 有 sensor so check 失败或者加载失败，则需要检查代码结构，是否按照 HBN 框架来编写。
+一般代码结构没有问题，即使 tuning_data 参数配置有不当的地方，框架也能正常加载 sensor 驱动。如果 logcat 有 sensor so check 失败或者加载失败，则需要检查代码结构，是否按照 HBN 框架来编写。
 
 
 #### 用户程序
@@ -316,8 +316,8 @@ out/deploy/rootfs/usr/hobot/lib/sensor 中。
 | mipiclk                           | mipi 总传输率 (所有 LANE)，可从 FAE 获取，一般 FAE 提供 sensor init setting 时有描述。                             |
 | width                             | 输入图像 宽度 piexl。                                                                                              |
 | height                            | 输入图像 高度 piexl。                                                                                              |
-| linelenth                         | mipi linelenth， 根据 sensor 实际情况配置，可从sensor spec 寄存器读取，或者实际硬件测量。                          |
-| framelenth                        | mipi framelenth， 根据 sensor 实际情况配置，可从sensor spec 寄存器读取，或者实际硬件测量。                         |
+| linelenth                         | mipi linelenth， 根据 sensor 实际情况配置，可从 sensor spec 寄存器读取，或者实际硬件测量。                          |
+| framelenth                        | mipi framelenth， 根据 sensor 实际情况配置，可从 sensor spec 寄存器读取，或者实际硬件测量。                         |
 | settle                            | mipi settle， phy 的 settle 时间配置，可实际硬件测量。报 mipi phy 错时可调整， 0 - 120 范围。                      |
 | channel_num                       | mipi 虚拟通道 number，linear mode 填 1，HDR DOL2 mode 填 2。                                                       |
 | channel_sel[MIPIHOST_CHANNEL_NUM] | mipi 虚拟通道对应的 ipi channel。                                                                                  |
@@ -338,9 +338,9 @@ https://horizonrobotics.feishu.cn/share/base/form/shrcnpBby71Y8LlixYF2N3ENbre
 
 | 字段                         | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name[CAMERA_MODULE_NAME_LEN] | camera 模组名称，需要和 sensor lib名称对应，如：sensor 驱动名称为：libimx219.so，那么 name 为 imx219                                                                                                                                                                                                                                                                                                                                                                                       |
-| addr                         | sensor 设备地址，一般是 i2c 7位地址。                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
-| sensor_mode                  | sensor 工作模式： 1：NORMAL_M，linear 模式 2：DOL2_M，hdr 2帧合成1帧 3：DOL3_M，hdr 3帧合成1帧 4: DOL4_M，hdr 4帧合成1帧 5: PWL_M，hdr 模式 sensor 内部合成                                                                                                                                                                                                                                                                                                                                |
+| name[CAMERA_MODULE_NAME_LEN] | camera 模组名称，需要和 sensor lib 名称对应，如：sensor 驱动名称为：libimx219.so，那么 name 为 imx219                                                                                                                                                                                                                                                                                                                                                                                       |
+| addr                         | sensor 设备地址，一般是 i2c 7 位地址。                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| sensor_mode                  | sensor 工作模式： 1：NORMAL_M，linear 模式 2：DOL2_M，hdr 2 帧合成 1 帧 3：DOL3_M，hdr 3 帧合成 1 帧 4: DOL4_M，hdr 4 帧合成 1 帧 5: PWL_M，hdr 模式 sensor 内部合成                                                                                                                                                                                                                                                                                                                                |
 | gpio_enable                  | 是否使用 gpio 控制 camera sensor 的引脚，以满足 sensor 上下电的时序要求。如：使用 gpio 来控制 sensor XSHUTDN 引脚。**注意**：需要在 dts 中配置对应的 gpio number。 0: 不使用 gpio 来控制。  非 0: 使用 gpio 来控制 sensor，按照 bit 来使能 gpio 数量。 比如: 0x07 则代表使能 [a, b, c] 3 个 gpio。                                                                                                                                                                                         |
 | gpio_level                   | 如果选择 gpio_enable_bit，则可以配置 gpio_level 来控制 sensor 引脚高低电平。某个 gpio bit 与 sensor 管脚高低电平关系如下： 0: 先输出低电平，sleep 1s (休眠时间可以在 sensor 驱动文件 power_on 函数中，通过 usleep 自行定义)，再输出高电平。 1: 先输出高电平，sleep 1s，再输出低电平 比如：0x05 = 101，从 bit0 到 bit2 分别代表 gpio a 先输出高电平，再输出低电平，gpio b 先输出低电平，再输出高电平，gpio c 先输出高电平，再输出低电平。 **注意**：需要根据 sensor spec 上电时序来自定义。 |
 | fps                          | sensor 帧率配置                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
@@ -354,7 +354,7 @@ https://horizonrobotics.feishu.cn/share/base/form/shrcnpBby71Y8LlixYF2N3ENbre
 
 ##### vio 配置
 
-| 字段1 | 字段2                | 字段3                                 | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| 字段 1 | 字段 2                | 字段 3                                 | 描述                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |-------|----------------------|---------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | VIN   | cim                  | mipi_en                               | 使能 mipi 接口                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |       |                      | mipi_rx                               | mipi rx 端口号                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
@@ -367,11 +367,11 @@ https://horizonrobotics.feishu.cn/share/base/form/shrcnpBby71Y8LlixYF2N3ENbre
 |       | output channel / ddr | ddr_en                                | 数据是否 dump 到 DDR                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |       |                      | wstride                               | 设置为 0，驱动会自动计算 wstride。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 |       |                      | format                                | 下 ddr 时，设置的 sensor format                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-|       |                      | buffers_num                           | cim/sif 下 ddr 的buffer number，设置为 1 - 6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+|       |                      | buffers_num                           | cim/sif 下 ddr 的 buffer number，设置为 1 - 6                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |       |                      | flags                                 | 一般在程序设置                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 |       |                      |                                       | HB_MEM_USAGE_CPU_READ_OFTEN \| HB_MEM_USAGE_CPU_WRITE_OFTEN \| HB_MEM_USAGE_CACHED                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| ISP   | base                 | hw_id 和 slot_id                      | CIM 硬件直连 ISP 情况： hw_id 需要与 cim 的 rx_index 一一对应。 在sched_mode配置为1的情况下，CIM online ISP slot_id 取值0 \~ 3，与cim vc_index一一对应。 在sched_mode配置为2的情况下，slot_id 固定为0，cim vc_index可视sensor实际接入情况设置为0 \~ 3。 CIM DDR 连接 ISP 情况： hw_id 无限制，可视 sensor 实际接入情况和项目需要选择hw_id。 slot id只需从4开始到11即可。 注意：在多路压力场景下，采用CIM DDR的连接方式情况时，大分辨率的sensor通路连接尽量选择slot id取值较小的ISP通道上，可保证对sensor实时控制。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-|       |                      | sched_mode                            | ISP的工作模式， 1: 表示manual，软件调度的方式， 2: 表示passthru模式，全online独占ISP的工作模式。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| ISP   | base                 | hw_id 和 slot_id                      | CIM 硬件直连 ISP 情况： hw_id 需要与 cim 的 rx_index 一一对应。 在 sched_mode 配置为 1 的情况下，CIM online ISP slot_id 取值 0 \~ 3，与 cim vc_index 一一对应。 在 sched_mode 配置为 2 的情况下，slot_id 固定为 0，cim vc_index 可视 sensor 实际接入情况设置为 0 \~ 3。 CIM DDR 连接 ISP 情况： hw_id 无限制，可视 sensor 实际接入情况和项目需要选择 hw_id。 slot id 只需从 4 开始到 11 即可。 注意：在多路压力场景下，采用 CIM DDR 的连接方式情况时，大分辨率的 sensor 通路连接尽量选择 slot id 取值较小的 ISP 通道上，可保证对 sensor 实时控制。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+|       |                      | sched_mode                            | ISP 的工作模式， 1: 表示 manual，软件调度的方式， 2: 表示 passthru 模式，全 online 独占 ISP 的工作模式。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |       |                      | width                                 | 输入图像高度                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |       |                      | height                                | 输入图像宽度                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 |       |                      | frame_rate                            | 输入帧率，无实际效果                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
@@ -413,8 +413,8 @@ bash run_tuning.sh
 
 **图像预览**
 
-1. [点击此处](../../../01_Quick_start/download.md#工具下载)下载图像浏览工具 hbplayer。
-2. 打开 hbplayer 并设置网络地址（PC需要与板子可以ping通），点 apply 设置生效，并点 connect 则可以看到实时视频流。实时预览操作示意如图所示。
+1. [点击此处](../../../01_Quick_start/download.md#工具下载) 下载图像浏览工具 hbplayer。
+2. 打开 hbplayer 并设置网络地址（PC 需要与开发板可以 ping 通），点 apply 设置生效，并点 connect 则可以看到实时视频流。实时预览操作示意如图所示。
 
     ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_06.png)
 
@@ -434,7 +434,7 @@ bash run_tuning.sh
 
 **control-tool 使用说明**
 
-进入tuning 目录，cd /app/tuning_tool/control_tool
+进入 tuning 目录，cd /app/tuning_tool/control_tool
 
 按照交互界面提示，执行启动脚本 sh server_isp\*_8000.sh，ISP 硬件具有两个 IP
 核，每个核可以单独运行，若需要启动 isp 的控制则运行脚本 sh server_isp0_8000.sh.
@@ -443,8 +443,8 @@ bash run_tuning.sh
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_07.png)
 
-脚本会自动识别板子ip, 默认检查eth1网卡ip地址。若需要修改为启动eth0
-网卡，修改脚本eth_id=eth0。修改位置如图所示。
+脚本会自动识别开发板 ip, 默认检查 eth1 网卡 ip 地址。若需要修改为启动 eth0
+网卡，修改脚本 eth_id=eth0。修改位置如图所示。
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_08.png)
 
@@ -455,25 +455,25 @@ bash run_tuning.sh
 
 ## HBN gmsl sensor 点亮
 
-### gmsl sensor驱动编写说明
+### gmsl sensor 驱动编写说明 {#gmsl-sensor驱动编写说明}
 本章节在 mipi camera 点亮说明的基础上，增加 gmsl 的差异部分。需要读者对 mipi camera 点亮说明及 gmsl 有一定的了解。
 
-该部分内容以 RDK-S100 开发板 + AR0820 (SG8S-AR0820C-5300-G2A) 模组为例，进行讲解，其他硬件平台或者 camera 模组以实际情况为准。
+该部分内容以 RDK S100 开发板 + AR0820 (SG8S-AR0820C-5300-G2A) 模组为例，进行讲解，其他硬件平台或者 camera 模组以实际情况为准。
 
 ### 资源准备
-硬件资源：RDK-S100 开发板、camera 模组。
+硬件资源：RDK S100 开发板、camera 模组。
 
 软件资源：系统 SDK、camera 驱动源码、sensor datasheet、sensor 的 initialize settings 、serdes datasheet 等。
 
-RDK-S100 开发板 camera 相关硬件资源参考 mipi camera 对应部分即可，下面图片用于表示解串器的 port 顺序。
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_15.png)
+RDK S100 开发板 camera 相关硬件资源参考 mipi camera 对应部分即可，下面图片用于表示解串器的 port 顺序。
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_15.png)
 
 ###  添加新 sensor 点亮步骤
 参考 mipi camera 点亮步骤，这里只说明差异部分。
 
 #### dts 修改
 1. sensor mclk 配置，GMSL sensor mclk 一般由加串器输出，HBN 需要在 sensor 驱动代码中配置，后面介绍 sensor 驱动文件时，将详细说明。
-2. gpio_poc，gpio_des，lpwm_chn 及其他 vcon 配置，如果使用 RDK-S100 硬件，也不用关注，目前 dts 已经配置完毕，仅在使用新硬件情况下，需要根据实际硬件情况进行修改，修改方式与 MIPI camera 一致。
+2. gpio_poc，gpio_des，lpwm_chn 及其他 vcon 配置，如果使用 RDK S100 硬件，也不用关注，目前 dts 已经配置完毕，仅在使用新硬件情况下，需要根据实际硬件情况进行修改，修改方式与 MIPI camera 一致。
 
 #### sensor 驱动文件添加
 代码位置：<br />
@@ -482,9 +482,9 @@ ar0820 驱动目录：hobot-camera/drivers/sensor/ar0820std<br />
 serial 驱动目录：hobot-camera/drivers/sensor/serial<br />
 deserial 驱动目录：hobot-camera/drivers/deserial<br />
 GMSL camera sensor 驱动需要实现的内容和 mipi 驱动类似，这里以 ar0820std 为例，解释差异部分。<br />
-其中 std 是HBN 后期重构的，长期维护的 sensor 驱动，所以建议参考 std 驱动，增加新模组配置。<br />
+其中 std 是 HBN 后期重构的，长期维护的 sensor 驱动，所以建议参考 std 驱动，增加新模组配置。<br />
 
-```
+```text
 static emode_data_t emode_data[MODE_TYPE_MAX] = {
 ...
     [SENSING_M25F120D4G3_S0R0T7] = {
@@ -496,12 +496,12 @@ static emode_data_t emode_data[MODE_TYPE_MAX] = {
     },
 };
 ```
-通常一个解串器会连接多个加串器和 sensor，而这些加串器和sensor，可能是相同的硬件，i2c 地址相同，为了区分各个加串器和 sensor，需要对其 i2c 地址进行重新映射。emode_data 中的 *_addr 是在 i2c 地址重新映射 过程中，提供器件的默认 i2c 地址。映射的新地址，将由应用程序中 *_addr 自定义。
+通常一个解串器会连接多个加串器和 sensor，而这些加串器和 sensor，可能是相同的硬件，i2c 地址相同，为了区分各个加串器和 sensor，需要对其 i2c 地址进行重新映射。emode_data 中的 *_addr 是在 i2c 地址重新映射 过程中，提供器件的默认 i2c 地址。映射的新地址，将由应用程序中 *_addr 自定义。
 
-在 serdes 模组中，sensor 需要的 mclk 可以由加串器来提供，也可以是外部晶振提供。前者情况需要将 serial_rclk_out 配置为 1，且 rclk_mfp 配置为对应的 mfp index，目前软件只配置了 MFP4，其他情况请咨询地瓜人员。后者情况将 serial_rclk_out 和 rclk_mfp 都配置为 0 即可。
+在 serdes 模组中，sensor 需要的 mclk 可以由加串器来提供，也可以是外部晶振提供。前者情况需要将 serial_rclk_out 配置为 1，且 rclk_mfp 配置为对应的 mfp index，目前软件只配置了 MFP4，其他情况请咨询 D-Robotics 人员。后者情况将 serial_rclk_out 和 rclk_mfp 都配置为 0 即可。
 
 **emode (extra_mode) 配置**
-```
+```text
 static const sensor_emode_type_t sensor_emode[MODE_TYPE_NUM] = {
         SENSOR_EMADD(SUNNY_M25F120D12G3_S1R8T2, "0.0.1", "lib_CA82GB_pwl12_WS_Fov120.so", "0.22.10.20", &emode_data[SUNNY_M25F120D
 12G3_S1R8T2]),
@@ -531,15 +531,15 @@ D12G2_S1R5T3E0]),
 7. T：用于配置加串器触发 sensor 同步曝光。如 T7，则代表加串器使用 MFP7 去触发 sensor 进行同步曝光。
 8. L：用于配置加串器 link 速率，可以选择 3Gbps 或者 6Gbps，需要根据实际硬件配置来选择。如 L3，则代表选择 3Gbps。如果没有配置，则软件中根据加串器型号自动配置其支持的最大速率。
 9. I：用于表示 sensor 的接口，是否为 DVP 接口。如 I1，则表示 sensor 与加串器的接口为 DVP 接口，I0 或者不配置，则为 MIPI 接口。
-10. 其他字符的解析，一般用不到，特殊情况，可以咨询地瓜人员。
+10. 其他字符的解析，一般用不到，特殊情况，可以咨询 D-Robotics 人员。
 
 "0.0.1" 和 "0.22.9.13" 分别为 sensor 驱动版本号及 isp 效果库 so 的版本号，前期点亮阶段，可以忽略。
 
 "lib_ar0820RGGB_pwl12_Sens_Fov30.so" 为选择 emode 的默认 isp 效果库 so，需要注意的是，在用户程序中，也可以通过 calib_lname 指定效果库名称，且优先级高于 emode 中的配置。
 
 **config_index 配置**
-HBN 框架通过 config_index 字段来配置一些功能，如写一些 emb data，配置mirror/flip，设置sensor 曝光等。
-```
+HBN 框架通过 config_index 字段来配置一些功能，如写一些 emb data，配置mirror/flip，设置 sensor 曝光等。
+```c
 static SENSOR_CONFIG_FUNC sensor_config_index_funcs[B_CONFIG_INDEX_MAX] = {
         [B_EMBEDDED_MODE] = sensor_config_index_embed_setting,
         [B_TEST_PATTERN] = sensor_config_index_test_pattern,
@@ -578,8 +578,8 @@ typedef enum CONFIG_INDEX_B {
 |------|------|
 |name[CAMERA_MODULE_NAME_LEN]  | deserial 名称，如 max96712 |
 | addr  |   deserial 设备地址 |
-| gpio_mfp[CAMERA_DES_GPIO_MAX] |MFP 的 GPIO功能选择，常见的<br /> CAMERA_DES_GPIO_TRIG0 = 0,<br /> CAMERA_DES_GPIO_TRIG1 = 1,<br /> CAMERA_DES_GPIO_TRIG2 = 2, <br /> CAMERA_DES_GPIO_TRIG3 = 3, <br /> 如 .gpio_mfp[CAMERA_DES_GPIO_TRIG0] = 5, <br /> 则表示 SOC 输出的 LPWM 触发信号，连接到了解串器 MFP5 管脚上。|
-|link_desp[CAMERA_DES_LINKMAX][CAMERA_DES_PORTDESP_LEN] | 各Link连接模组的配置描述，多进程需要使用，单进程可选。格式为：name:extra_mode@config_index<br />如： strcpy(g_deserial_config[0].link_desp[0], "ar0820std:5@256");<br />则代表：port0 选择的为 ar0820 模组，emode 为 5， config_index 为 256。|
+| gpio_mfp[CAMERA_DES_GPIO_MAX] |MFP 的 GPIO 功能选择，常见的<br /> CAMERA_DES_GPIO_TRIG0 = 0,<br /> CAMERA_DES_GPIO_TRIG1 = 1,<br /> CAMERA_DES_GPIO_TRIG2 = 2, <br /> CAMERA_DES_GPIO_TRIG3 = 3, <br /> 如 .gpio_mfp[CAMERA_DES_GPIO_TRIG0] = 5, <br /> 则表示 SOC 输出的 LPWM 触发信号，连接到了解串器 MFP5 管脚上。|
+|link_desp[CAMERA_DES_LINKMAX][CAMERA_DES_PORTDESP_LEN] | 各 Link 连接模组的配置描述，多进程需要使用，单进程可选。格式为：name:extra_mode@config_index<br />如： strcpy(g_deserial_config[0].link_desp[0], "ar0820std:5@256");<br />则代表：port0 选择的为 ar0820 模组，emode 为 5， config_index 为 256。|
 | poc_cfg_t | 参见 poc 配置 |
 | mipi_config_t | 参见 mipi camera 对应的配置，注意 extra_mode 和 config_index 配置。|
 | end_flag | 固定为 DESERIAL_CONFIG_END_FLAG |
@@ -597,13 +597,13 @@ typedef enum CONFIG_INDEX_B {
 
 ## V4L2 sensor 点亮
 
-### V4L2 sensor驱动编写说明
-S100 Camsys sensor v4l2 驱动软件框架为标准的v4l2 sub device驱动。
+### V4L2 sensor 驱动编写说明 {#v4l2-sensor驱动编写说明}
+S100 Camsys sensor v4l2 驱动软件框架为标准的 v4l2 sub device 驱动。
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_10.png)
-下面以IMX219驱动为例，介绍MIPI直连sensor v4l2 驱动开发流程，imx219驱动源码位于：kernel/drivers/media/i2c/imx219.c
+下面以 IMX219 驱动为例，介绍 MIPI 直连 sensor v4l2 驱动开发流程，imx219 驱动源码位于：kernel/drivers/media/i2c/imx219.c
 
-####定义sensor私有结构体
-imx219私有结构体如下：
+####定义 sensor 私有结构体
+imx219 私有结构体如下：
 ```c
 struct imx219 {
         struct v4l2_subdev sd;
@@ -614,14 +614,14 @@ struct imx219 {
         ...
 };
 ```
-sd: v4l2 sub device 句柄，用于操作subdev ops；
-pad: media pad，用于和后级模块建立media链接关系；
-i2c_client: i2c client 句柄，用来通过i2c总线与sensor交互；
-xxx_ctrl: v4l2控制属性，例如exposure、flip、blank控制，非必须实现；
+sd: v4l2 sub device 句柄，用于操作 subdev ops；
+pad: media pad，用于和后级模块建立 media 链接关系；
+i2c_client: i2c client 句柄，用来通过 i2c 总线与 sensor 交互；
+xxx_ctrl: v4l2 控制属性，例如 exposure、flip、blank 控制，非必须实现；
 
-#### V4L2回调函数实现
+#### V4L2 回调函数实现 {#v4l2回调函数实现}
 
-符合v4l2标准的sensor驱动需要实现一些ops函数，V4L2框架会通过ops函数控制sensor
+符合 v4l2 标准的 sensor 驱动需要实现一些 ops 函数，V4L2 框架会通过 ops 函数控制 sensor
 ```c
 static const struct v4l2_subdev_ops imx219_subdev_ops = {
         .core = &imx219_core_ops,
@@ -629,7 +629,7 @@ static const struct v4l2_subdev_ops imx219_subdev_ops = {
         .pad = &imx219_pad_ops,
 };
 ```
-实现v4l2 subdev ops回调，其中包含core ops、video ops、pad ops。
+实现 v4l2 subdev ops 回调，其中包含 core ops、video ops、pad ops。
 ```c
 static const struct v4l2_subdev_pad_ops imx219_pad_ops = {
         .enum_mbus_code = imx219_enum_mbus_code,
@@ -638,13 +638,13 @@ static const struct v4l2_subdev_pad_ops imx219_pad_ops = {
         .enum_frame_size = imx219_enum_frame_size,
 };
 ```
-pad ops定义了一些格式配置、格式协商的回调接口，必须实现。
+pad ops 定义了一些格式配置、格式协商的回调接口，必须实现。
 ```c
 static const struct v4l2_subdev_video_ops imx219_video_ops = {
         .s_stream = imx219_set_stream,
 };
 ```
-video ops主要定义了sensor开关流的接口，必须实现。
+video ops 主要定义了 sensor 开关流的接口，必须实现。
 ```c
 static const struct v4l2_subdev_core_ops imx219_core_ops = {
         .subscribe_event = v4l2_ctrl_subdev_subscribe_event,
@@ -652,15 +652,15 @@ static const struct v4l2_subdev_core_ops imx219_core_ops = {
 };
 ```
 
-core ops定义了一些如ioctl event实现等，可选实现。
+core ops 定义了一些如 ioctl event 实现等，可选实现。
 ```c
 static const struct v4l2_subdev_internal_ops imx219_internal_ops = {
         .open = imx219_open,
 };
 ```
-internal ops主要定义了一些ops用于管理子设备的生命周期，按需实现open、close、release等回调。
+internal ops 主要定义了一些 ops 用于管理子设备的生命周期，按需实现 open、close、release 等回调。
 
-#### sensor probe函数
+#### sensor probe 函数 {#sensor-probe函数}
 ```c
 static int imx219_probe(struct i2c_client *client)
 {
@@ -681,13 +681,13 @@ static int imx219_probe(struct i2c_client *client)
         ...
 }
 ```
-1. 初始化sensor结构体，分配内存；
+1. 初始化 sensor 结构体，分配内存；
 2. 初始化一个 v4l2 subdev，并绑定到 I2C client；
-3. 初始化 media entity 的 pad 信息，让media controller知道当前sensor有一个输出pad，可以连接到后级模块；
-4. 异步注册，把当前sensor subdev注册到v4l2框架；
+3. 初始化 media entity 的 pad 信息，让 media controller 知道当前 sensor 有一个输出 pad，可以连接到后级模块；
+4. 异步注册，把当前 sensor subdev 注册到 v4l2 框架；
 
 #### sensor device tree
-S100默认加载imx219设备树，设备树组织格式如下面所示，如果接入其他的mipi sensor，需要以dts overlay的方式覆盖掉imx219的dts。
+S100 默认加载 imx219 设备树，设备树组织格式如下面所示，如果接入其他的 mipi sensor，需要以 dts overlay 的方式覆盖掉 imx219 的 dts。
 ```c
 &i2c1 {
         status = "okay";
@@ -730,14 +730,14 @@ S100默认加载imx219设备树，设备树组织格式如下面所示，如果�
 
 
 
-### V4L2 GMSL SerDes接口调用说明
-S100 Camsys支持接入美信加串器的sensor，camera子板默认搭载美信解串器MAX96712。GMSL sensor同样作为一个v4l2 subdev接入v4l2框架，这里加串器及解串器驱动为gmsl sensor驱动提供操作函数集，不实现为v4l2 subdev。
+### V4L2 GMSL SerDes 接口调用说明 {#v4l2-gmsl-serdes接口调用说明}
+S100 Camsys 支持接入美信加串器的 sensor，camera 子板默认搭载美信解串器 MAX96712。GMSL sensor 同样作为一个 v4l2 subdev 接入 v4l2 框架，这里加串器及解串器驱动为 gmsl sensor 驱动提供操作函数集，不实现为 v4l2 subdev。
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_11.png)
 
 
 serdes 相关的一些数据结构及回调函数定义在 kernel/include/media/i2c/serdes_core.h，需要包含该头文件，#include \<media/i2c/serdes_core.h\>
-本小结以0820C GMSL sensor为例，介绍camsys gmsl sensor开发。
-####sensor结构体新增成员
+本小结以 0820C GMSL sensor 为例，介绍 camsys gmsl sensor 开发。
+####sensor 结构体新增成员
 ```c
 struct ar0820 {
         ...
@@ -748,8 +748,8 @@ struct ar0820 {
 };
 ```
 
-sensor驱动需要包含ser_dev与dser_dev两个结构体，用来操作加串和解串;
-需要包含serdes contex g_ctx成员，用来保存serdes相关属性，其中主要使用的结构体成员说明如下：
+sensor 驱动需要包含 ser_dev 与 dser_dev 两个结构体，用来操作加串和解串;
+需要包含 serdes contex g_ctx 成员，用来保存 serdes 相关属性，其中主要使用的结构体成员说明如下：
 ```c
 struct serdes_ctx {
         u32 serdes_csi_link;    // 在 sensor 驱动中保存解串器的port 值
@@ -763,8 +763,8 @@ struct serdes_ctx {
 };
 ```
 
-#### serdes回调函数
-加串器与解串器都提供了下面的回调函数，供sensor driver中调用，调用需要使用SERDES_OP宏
+#### serdes 回调函数 {#serdes回调函数}
+加串器与解串器都提供了下面的回调函数，供 sensor driver 中调用，调用需要使用 SERDES_OP 宏
 ```c
 /* 默认返回值大于等于 0 代表操作成功，返回值小于 0 则代表操作失败 */
 struct serdes_ops {
@@ -809,12 +809,12 @@ struct serdes_ops {
 };
 ```
 
-1. 在sensor probe中需要调用一些serdes的ops来做一些软件初始化，解析 dts 值，并通过 set_ctx 分别传递给加串器和解串器驱动。
+1. 在 sensor probe 中需要调用一些 serdes 的 ops 来做一些软件初始化，解析 dts 值，并通过 set_ctx 分别传递给加串器和解串器驱动。
 ```c
 ret = SERDES_OP(priv->ser_dev, set_ctx, priv->ser_dev, &priv->g_ctx);
 ret = SERDES_OP(priv->dser_dev, set_ctx, priv->dser_dev, &priv->g_ctx);
 ```
-分别调用加串器和解串器的set_ctx函数与加解串器建立软件上的链接关系；
+分别调用加串器和解串器的 set_ctx 函数与加解串器建立软件上的链接关系；
 ```c
         ret = SERDES_OP(priv->dser_dev, init, priv->dser_dev);
         ret = SERDES_OP(priv->dser_dev, setup_link, priv->dser_dev, sen_dev);
@@ -830,15 +830,15 @@ ret = SERDES_OP(priv->dser_dev, set_ctx, priv->dser_dev, &priv->g_ctx);
                         priv->mfp_reset);
 ```
 
-调用ops做一些加解串器link、addr、pipe、mfp等初始化；
-2. 在s_stream中配置解串器开流，加串器mfp使能等：
+调用 ops 做一些加解串器 link、addr、pipe、mfp 等初始化；
+2. 在 s_stream 中配置解串器开流，加串器 mfp 使能等：
 ```c
 SERDES_OP(priv->ser_dev, enable_mfp, priv->ser_dev,priv->mfp_trigger);
 SERDES_OP(priv->dser_dev, set_stream, priv->dser_dev, sen_dev, 1);
 ```
 
 #### sensor device tree
-S100 v4l2 gmsl sensor默认加载0820c的dts，gmsl sensor设备树组织格式如下面所示：
+S100 v4l2 gmsl sensor 默认加载 0820c 的 dts，gmsl sensor 设备树组织格式如下面所示：
 ```c
 ar0820@11 {
                 compatible="d-robotics,ar0820";
@@ -861,9 +861,9 @@ ar0820@11 {
 ```
 
 ### Sensor dtbo 文件编写配置说明
-S100 uboot 支持 DTB Overlay 功能，可以在不修改当前启动使用的dts文件的情况下，通过编写配置对应的dtbo文件。对当前启动使用的dtb文件进行增/改（不支持删减）的功能
+S100 U-Boot 支持 DTB Overlay 功能，可以在不修改当前启动使用的 dts 文件的情况下，通过编写配置对应的 dtbo 文件。对当前启动使用的 dtb 文件进行增/改（不支持删减）的功能
 #### sensor dtbo 文件生成
-1. 编写dtso文件
+1. 编写 dtso 文件
 ```c
 #include <dt-bindings/gpio/gpio.h>
 
@@ -900,12 +900,12 @@ S100 uboot 支持 DTB Overlay 功能，可以在不修改当前启动使用的dt
       };
 };
 ```
-2. 在板端编译生成dtbo
-  - 安装dtc 工具
+2. 在板端编译生成 dtbo
+  - 安装 dtc 工具
 ```c
 sudo apt install device-tree-compiler -y
 ```
-  - 预处理dtso 文件
+  - 预处理 dtso 文件
 ```c
 #当编写的dtso中include 头文件 或者 有定义时，才需要用以下命令预处理dtso文件
 
@@ -917,36 +917,36 @@ DTS_HEAD_PATH="$HEADER_DIR/include"
 #将编写的dtso文件预处理生成dtbi文件
 cpp -nostdinc -I "$DTS_HEAD_PATH" sample.dtso > sample.dtbi
 ```
-  - 编译生成dtbo 文件
-    如果有dtbi文件，则通过dtbi文件生成最终的dtbo文件
+  - 编译生成 dtbo 文件
+    如果有 dtbi 文件，则通过 dtbi 文件生成最终的 dtbo 文件
 ```c
 dtc -q -@ -I dts -O dtb -o sample.dtbo sample.dtbi
 ```
-    如果没有dtbi文件，则通过编写的dtso文件生成最终的dtbo文件
+    如果没有 dtbi 文件，则通过编写的 dtso 文件生成最终的 dtbo 文件
 ```c
 dtc -q -@ -I dts -O dtb -o sample.dtbo sample.dtso
 ```
 #### sensor dtbo 开机自动生效配置
-1. 将编译生成的dtbo 文件放置到 /boot/overlays 目录下
+1. 将编译生成的 dtbo 文件放置到 /boot/overlays 目录下
   若板端没有/boot/overlays目录，用户可自行添加/boot/overlays 目录， 或者通过安装hobot-camera.deb
 来获取/boot/overlays 目录 和 d457 sensor dtbo 文件
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_12.png)
 
-2. 修改config.txt 文件，配置要添加的dtbo文件
+2. 修改config.txt 文件，配置要添加的 dtbo 文件
 若该位置没有config.txt文件， 用户可自行添加config.txt 文件
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_13.png)
   按照下面的方法，修改config.txt
 dtbo_file_path=/overlays/v0p5_d457_2v_depth_color.dtbo
 
-3. 重启板子，使能配置的dtbo文件。在debug 版本的uboot log中，可以检查加载dtbo 的情况
+3. 重启开发板，使能配置的 dtbo 文件。在 debug 版本的 U-Boot log 中，可以检查加载 dtbo 的情况
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/camera_bringup/camera_bringup_14.png)
 
-### Sensor gain LUT表编写说明
-RAW格式的sensor，对接到S100 ISP图像系统，除了编写sensor v4l2 驱动，另外需要制作一个so，存放sensor增益lut转换表，包括again lut、dgain lut等。人眼对亮度的感知更接近对数尺度而非线性尺度，dB单位更符合这种感知，S100 ISP这里sensor增益lut表存放的gain数组，需要存放db单位连续的sensor gain 寄存器配置值，供ISP调节sensor增益时找到对应的sensor寄存器值，下发到sensor。下面以imx219为例，介绍v4l2 sensor lut so如何制作。
+### Sensor gain LUT 表编写说明 {#sensor-gain-lut表编写说明}
+RAW 格式的 sensor，对接到 S100 ISP 图像系统，除了编写 sensor v4l2 驱动，另外需要制作一个 so，存放 sensor 增益 lut 转换表，包括 again lut、dgain lut 等。人眼对亮度的感知更接近对数尺度而非线性尺度，dB 单位更符合这种感知，S100 ISP 这里 sensor 增益 lut 表存放的 gain 数组，需要存放 db 单位连续的 sensor gain 寄存器配置值，供 ISP 调节 sensor 增益时找到对应的 sensor 寄存器值，下发到 sensor。下面以 imx219 为例，介绍 v4l2 sensor lut so 如何制作。
 
-imx219 sensor gain lut表制作目录在sdk中位于hobot-camera/v4l2/v4l2_helper/imx219_v4l2;
+imx219 sensor gain lut 表制作目录在 sdk 中位于hobot-camera/v4l2/v4l2_helper/imx219_v4l2;
 
-1. 添加\<sensor_name\>_camera_helper.c文件、Makefile及版本文件version.mk
+1. 添加\<sensor_name\>_camera_helper.c文件、Makefile 及版本文件version.mk
 ```c
 imx219_v4l2
 ├── imx219_camera_helper.c
@@ -954,7 +954,7 @@ imx219_v4l2
 └── version.mk
 ```
 
-2. 在xxx_helper.c文件中，制作again lut表及dgain lut表，lut表为一个uint32类型的数组，最多256个成员，每个成员为gain寄存器的配置值，相邻成员对应的db要连续，以imx219为例：
+2. 在xxx_helper.c文件中，制作 again lut 表及 dgain lut 表，lut 表为一个 uint32 类型的数组，最多 256 个成员，每个成员为 gain 寄存器的配置值，相邻成员对应的 db 要连续，以 imx219 为例：
 ```c
 static uint32_t imx219_again_lut[] = {
         0x00,   // 0db
@@ -980,9 +980,9 @@ static uint32_t imx219_dgain_lut[] = {
         0xffff,  // end flag
 };
 ```
-lut表最后一个成员固定为0xffff。
+lut 表最后一个成员固定为 0xffff。
 
-3. 编写again index to reg、dgain index to reg callback函数，及获取callback的接口，复用219的即可：
+3. 编写 again index to reg、dgain index to reg callback 函数，及获取 callback 的接口，复用 219 的即可：
 ```c
 typedef uint32_t (*AGainIndexToReg_t)(uint8_t);  // 传入uint8 index，获得uint32 sensor寄存器配置值
 typedef uint32_t (*DGainIndexToReg_t)(uint8_t);  // 同上
@@ -1016,18 +1016,18 @@ Callbacks* get_index_to_reg_callbacks() {
 }
 ```
 
-生成的so命名为lib\<sensor_name\>_v4l2.so，运行时会自动匹配并dlopen该so，调用符号最终获取到lut表。
+生成的 so 命名为 lib\<sensor_name\>_v4l2.so，运行时会自动匹配并 dlopen 该 so，调用符号最终获取到 lut 表。
 
-### 曝光同步sensor驱动说明
-S100 camsys serdes提供了trigger相关接口，sensor驱动中可以调用来配置lpwm硬件、使能lpwm。
-硬件同步曝光目前仅支持gmsl sensor，sensor dts中需要配置正确的trigger mfp管脚。
+### 曝光同步 sensor 驱动说明 {#曝光同步sensor驱动说明}
+S100 camsys serdes 提供了 trigger 相关接口，sensor 驱动中可以调用来配置 lpwm 硬件、使能 lpwm。
+硬件同步曝光目前仅支持 gmsl sensor，sensor dts 中需要配置正确的 trigger mfp 管脚。
 ```c
 SERDES_OP(priv->dser_dev, trigger_cfg, priv->dser_dev, sen_dev, period, duty);
 ```
-在sensor的初始化配置format格式中调用trigger_cfg，下发lpwm配置
-period单位为ns，计算方式为（1000000/fps)*1000
-duty单位为ns，没有特殊要求可以配置为10000
+在 sensor 的初始化配置 format 格式中调用 trigger_cfg，下发 lpwm 配置
+period 单位为 ns，计算方式为（1000000/fps)*1000
+duty 单位为 ns，没有特殊要求可以配置为 10000
 ```c
 SERDES_OP(priv->dser_dev, trigger_enable, priv->dser_dev, sen_dev, enable);
 ```
-在stream开关流时，调用trigger_enable打开或关闭lpwm输出
+在 stream 开关流时，调用 trigger_enable 打开或关闭 lpwm 输出

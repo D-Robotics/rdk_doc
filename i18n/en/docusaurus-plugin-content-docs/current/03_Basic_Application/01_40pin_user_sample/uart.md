@@ -26,7 +26,7 @@ Connect TXD and RXD together directly on the hardware using a jumper cap.
 - Run `python3 /app/40pin_samples/test_serial.py`
 - From the printed serial devices (where `/dev/ttyS0` is the system debugging port and it is not recommended to test it unless you fully understand its purpose), select the bus number and the chip number as input options. For example, for RDK X3 choose to test `/dev/ttyS3`, for RDK X5 choose to test `/dev/ttyS1`, for RDK Ultra choose to test `/dev/ttyS2`. Press Enter to confirm, and enter the baud rate parameter:
 
-```
+```text
 List of enabled UART:
 /dev/ttyS0  /dev/ttyS1  /dev/ttyS3  /dev/ttyUSB0
 
@@ -37,7 +37,7 @@ Serial<id=0x7f819dcac0, open=True>(port='/dev/ttyS3', baudrate=921600, bytesize=
 
 - After the program runs correctly, it will continuously print `Send: AA55` and `Recv: AA55`:
 
-```
+```text
 Starting demo now! Press CTRL+C to exit
 Send: AA55
 Recv: AA55

@@ -278,7 +278,7 @@ alsa_device_init. hwparams(0x557d6e4fa0), swparams(0x557d6e5210)
 
 The above log shows that the audio device has been successfully initialized and opened, and audio capture is working properly.
 
-When a user speaks the command words “Digua hello”, “Move forward”, “Turn left”, “Turn right”, and “Move backward” near the microphone in sequence, the voice algorithm SDK processes the audio intelligently and outputs recognition results as shown in the following log:
+When a user speaks the command words “D-Robotics hello”, “Move forward”, “Turn left”, “Turn right”, and “Move backward” near the microphone in sequence, the voice algorithm SDK processes the audio intelligently and outputs recognition results as shown in the following log:
 
 ```text
 recv hrsc sdk event wakeup success, wkp count is 1

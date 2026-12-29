@@ -2,12 +2,12 @@
 sidebar_position: 2
 ---
 
-# MCU系统说明
+# MCU 系统说明 {#mcu系统说明}
 ## 编译系统基本说明
-MCU的编译系统基于Scons3.0.0创建（[Scons 3.0.0用户手册官网](https://scons.org/doc/3.0.0/HTML/scons-user.html)）。
+MCU 的编译系统基于 Scons3.0.0 创建（[Scons 3.0.0 用户手册官网](https://scons.org/doc/3.0.0/HTML/scons-user.html)）。
 
-## MCU1编译系统
-MCU1编译系统位于mcu/Build/FreeRtos_mcu1，具体目录结构，如下图所示：
+## MCU1 编译系统 {#mcu1编译系统}
+MCU1 编译系统位于mcu/Build/FreeRtos_mcu1，具体目录结构，如下图所示：
 ```c
 FreeRtos_mcu1
 ├── build_freertos.py                   # 编译的入口脚本
@@ -22,23 +22,23 @@ FreeRtos_mcu1
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/MCU_build_system/build_freertos.png)
 
 ## 编译中的重点文件关系介绍
-build_freertos.py是编译的整体入口，但是实际调度到scons时，能够对scons编译环境/流程产生影响的方式有以下几个：
-1. SConstruct文件：SConstruct文件是scons编译的定义文件，它和每个模块内的Sconscript组成了Cmake里Cmakefile；Make系统里makefile的作用；
-2. settings_freertos.py：该文件生效的入口实际上是SConstruct里面的“Variables”类的初始化，核心在于引入一系列静态定义的编译环境变量；环境变量的变量名就是settings_freertos.py里面的变量名，变量值就是settings_freertos.py里面的变量名对应的变量值；“Variables”类实例化后的示例会被Environment类使用，用于scons的编译
-3. gcc_arm.py：实际定义编译命令的定义文件，真正生效的入口是settings_freertos.py里面定义的“COMPILER_TOOL”字段，COMPILER_TOOL字段进一步会被Sconscruct文件的Variables添加并最后被env获取到其中的“CC”等配置
+build_freertos.py是编译的整体入口，但是实际调度到 scons 时，能够对 scons 编译环境/流程产生影响的方式有以下几个：
+1. SConstruct 文件：SConstruct 文件是 scons 编译的定义文件，它和每个模块内的 Sconscript 组成了 Cmake 里 Cmakefile；Make 系统里 makefile 的作用；
+2. settings_freertos.py：该文件生效的入口实际上是 SConstruct 里面的“Variables”类的初始化，核心在于引入一系列静态定义的编译环境变量；环境变量的变量名就是settings_freertos.py里面的变量名，变量值就是settings_freertos.py里面的变量名对应的变量值；“Variables”类实例化后的示例会被 Environment 类使用，用于 scons 的编译
+3. gcc_arm.py：实际定义编译命令的定义文件，真正生效的入口是settings_freertos.py里面定义的“COMPILER_TOOL”字段，COMPILER_TOOL 字段进一步会被 Sconscruct 文件的 Variables 添加并最后被 env 获取到其中的“CC”等配置
 
-## MCU1镜像layout
+## MCU1 镜像 layout {#mcu1镜像layout}
 |区域名称|起始地址|占用大小|作用|
 |----|---------------|---------------|---------|
 | FLASH_STARTUP| 0x0CAB0000|1K |启动代码位置 |
 | FLASH| 0x0CAB0400|2731K |代码、数据、栈等使用的区域 |
 | FREERTOS_HEAP| 0x0CD5B000|512K |堆空间 |
-| LOG_SHARE_Reserved| 0x0CDDB000|8K |MCU1 log存放的空间，log会循环覆盖 |
-| SCMI_IPC_Reserved| 0x0CDDD000|12K |SCMI IPC通信需要的空间，用于buffer及关键数据 |
+| LOG_SHARE_Reserved| 0x0CDDB000|8K |MCU1 log 存放的空间，log 会循环覆盖 |
+| SCMI_IPC_Reserved| 0x0CDDD000|12K |SCMI IPC 通信需要的空间，用于 buffer 及关键数据 |
 
-在上述SRAM的排布中， 强烈不建议客户修改SCMI_IPC_Reserved及其之后的区域。 这些部分大部分都是其他域一定会使用的关键位置，修改可能导致异常。如果要修改，请先咨询地瓜相关支持人员。
+在上述 SRAM 的排布中， 强烈不建议客户修改 SCMI_IPC_Reserved 及其之后的区域。 这些部分大部分都是其他域一定会使用的关键位置，修改可能导致异常。如果要修改，请先咨询 D-Robotics 相关支持人员。
 
-下面是地瓜版本中的链接文件，解释了链接脚本中提供的一些变量作用：
+下面是 D-Robotics 版本中的链接文件，解释了链接脚本中提供的一些变量作用：
 ```c
 MEMORY
 {
@@ -275,7 +275,7 @@ SECTIONS {
 ```
 
 ## startup.s启动代码简介
-1. 启动的第一条指令就是进入EL2_core_exceptions_table向量表
+1. 启动的第一条指令就是进入 EL2_core_exceptions_table 向量表
 ```c
     .text
     .align 4
@@ -292,7 +292,7 @@ EL2_core_exceptions_table:
     b   EL2_IRQ_Handler               /* IRQ Handler */
     b   EL2_FIQ_Handler               /* FIQ Handler */
 ```
-2. 从而进入EL2_Reset_Handler函数，正式开始启动；
+2. 从而进入 EL2_Reset_Handler 函数，正式开始启动；
 ```c
 EL2_Reset_Handler:
     mov r0, #0
@@ -313,7 +313,7 @@ EL2_Reset_Handler:
 
     b MPU_Init
 ```
-3. 在做其他操作前，通过MPU配置后续可能用到的各个地址空间，在 MPU_Init 这个标号；MPU region1是MCU sram区域， 用户可以按照自己的需求，切分sram，并配置各个切分区域的属性 ，比如sharebility/non-cache等等；启动代码对这一部分的配置仅供参考，对于MCU sram区域的划分，参考上一节MCU1镜像layout，MCU0相关区域的划分因MCU0的缘故不做展示；
+3. 在做其他操作前，通过 MPU 配置后续可能用到的各个地址空间，在 MPU_Init 这个标号；MPU region1 是 MCU sram 区域， 用户可以按照自己的需求，切分 sram，并配置各个切分区域的属性 ，比如sharebility/non-cache等等；启动代码对这一部分的配置仅供参考，对于 MCU sram 区域的划分，参考上一节 MCU1 镜像 layout，MCU0 相关区域的划分因 MCU0 的缘故不做展示；
 ```c
 MPU_Init:
           //.....其他省略
@@ -356,29 +356,29 @@ MPU_Init:
 
           //.....后续省略
 ```
-4. 地瓜版本中重要的MPU region说明如下：
+4. D-Robotics 版本中重要的 MPU region 说明如下：
 
 :::caution
-ARM R52的background region和RDK-S100芯片上实际实现的memory map是有差异的。
+ARM R52 的 background region 和 RDK S100 芯片上实际实现的 memory map 是有差异的。
 
-比如0x2200_0000在ARM的background region中默认是属于normal memory空间，但在RDK-S100芯片上这段地址空间对应是GIC这种device类的寄存器空间。
+比如 0x2200_0000 在 ARM 的 background region 中默认是属于 normal memory 空间，但在 RDK S100 芯片上这段地址空间对应是 GIC 这种 device 类的寄存器空间。
 
-所以，像这种芯片实际与background region有差异的区域，在进行访问之前，一定要通过MPU将memory类型和RDK-S100芯片实际实现保持一致，否则会导致访问异常。
+所以，像这种芯片实际与 background region 有差异的区域，在进行访问之前，一定要通过 MPU 将 memory 类型和 RDK S100 芯片实际实现保持一致，否则会导致访问异常。
 
-这些区域都是MCU正常运行可能需要访问的空间，缺少这些空间的配置，可能会导致运行异常。客户在自己的版本中 请保持和地瓜给的代码一样的地址空间属性配置。SRAM区域，客户则可以根据自己项目的需求做不同的切分。
+这些区域都是 MCU 正常运行可能需要访问的空间，缺少这些空间的配置，可能会导致运行异常。客户在自己的版本中 请保持和 D-Robotics 给的代码一样的地址空间属性配置。SRAM 区域，客户则可以根据自己项目的需求做不同的切分。
 :::
 
-| MPU region| 起始地址| 结束地址|memory类型|说明|
+| MPU region| 起始地址| 结束地址|memory 类型|说明|
 |--------|----------------------------------------|-----------------------------|----------------|---------|
-| 0| 0x0800_0000|0x0AFF_FFFF|normal memory|vdsp tcm及MCU TCM所在空间，SPL运行会使用vdsp tcm|
-| 7| 0x2200_0000|0x223F_FFFF|device memory|MCU GIC寄存器所在地址空间，影响对GIC寄存器的访问|
-| 8| 0x2300_0000|0x25FF_FFFF|device memory|MCU peri寄存器所在空间，影响对MCU上peri寄存器的访问|
-| 9| 0x2600_0000|0x7FFF_FFFF|device memory|CPUSYS各种寄存器所在空间，影响MCU对Acore侧的寄存器访问|
-| 10| 0x8000_0000|0xFFFF_FFFF|normal memory|DDR所在地址空间，影响MCU对DDR访问|
-| 11| 0x1800_0000|0x1FFF_FFFF|device memory|XSPI所在地址空间，影响MCU对flash的使用|
+| 0| 0x0800_0000|0x0AFF_FFFF|normal memory|vdsp tcm 及 MCU TCM 所在空间，SPL 运行会使用 vdsp tcm|
+| 7| 0x2200_0000|0x223F_FFFF|device memory|MCU GIC 寄存器所在地址空间，影响对 GIC 寄存器的访问|
+| 8| 0x2300_0000|0x25FF_FFFF|device memory|MCU peri 寄存器所在空间，影响对 MCU 上 peri 寄存器的访问|
+| 9| 0x2600_0000|0x7FFF_FFFF|device memory|CPUSYS 各种寄存器所在空间，影响 MCU 对 Acore 侧的寄存器访问|
+| 10| 0x8000_0000|0xFFFF_FFFF|normal memory|DDR 所在地址空间，影响 MCU 对 DDR 访问|
+| 11| 0x1800_0000|0x1FFF_FFFF|device memory|XSPI 所在地址空间，影响 MCU 对 flash 的使用|
 
-5. 启动代码接下来做了enable_prefetch/enable_peri_secure/使能VFP/配置SYSCNT寄存器等操作，建议客户保留这些代码；
-6. 紧接着让当前core从hyper模式跳转到el1；
+5. 启动代码接下来做了enable_prefetch/enable_peri_secure/使能 VFP/配置 SYSCNT 寄存器等操作，建议客户保留这些代码；
+6. 紧接着让当前 core 从 hyper 模式跳转到 el1；
 ```c
      /* Init ELR_hyp with stack_initialization address - init the return address when jumping from EL2 into EL1 */
      ldr r0, =EL1_Reset_Handler
@@ -389,7 +389,7 @@ ARM R52的background region和RDK-S100芯片上实际实现的memory map是有�
      /* Exception return - will jump to address pointed by ELR_hyp (main) */
      eret /* When executed in Hyp mode, ERET loads the PC from ELR_hyp and loads the CPSR from SPSR_hyp */
 ```
-7. 接下来是做栈的初始化，每个core都有自己的一段栈区域。启动代码只初始化了R52+上abort/undefined/system mode的栈寄存器 ，并没有初始化配置irq/fiq mode等等栈寄存器。客户需要根据自己OS的情况，确定R52+各个模式的栈寄存器是否需要初始化；
+7. 接下来是做栈的初始化，每个 core 都有自己的一段栈区域。启动代码只初始化了 R52+上abort/undefined/system mode 的栈寄存器 ，并没有初始化配置irq/fiq mode 等等栈寄存器。客户需要根据自己 OS 的情况，确定 R52+各个模式的栈寄存器是否需要初始化；
 ```c
      /* Setup the stack for supervisor mode (entered from reset) */
      mrs         r0, cpsr
@@ -416,7 +416,7 @@ ARM R52的background region和RDK-S100芯片上实际实现的memory map是有�
 
      //.....后续省略
 ```
-8. 跳转到main
+8. 跳转到 main
 ```c
     /* Enable IRQ and FIQ interrupts for the system/user mode */
     cpsie   i               /* Unmask interrupts (IRQ)*/

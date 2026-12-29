@@ -15,7 +15,7 @@ Under `/sys/class/hwmon/`, the `hwmon0` directory contains parameters related to
 
 Temperature readings have a precision of 0.001 degrees Celsius.
 
-```
+```bash
 root@ubuntu:~# cat /sys/class/hwmon/hwmon0/temp1_input
 46837
 root@ubuntu:~#
@@ -137,7 +137,7 @@ The emc2305 fan controller on the RDK S100 development board allows retrieval of
    5
    ```
 4. Set `thermal_zone0` policy to `user_space`:
-    ```
+    ```bash
     echo user_space > /sys/class/thermal/thermal_zone0/policy
     ```
 5. Set current fan level to 10:

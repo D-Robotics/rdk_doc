@@ -4,7 +4,7 @@ sidebar_position: 14
 
 # MIPI Camera YOLOv5x 推理
 
-基于 `hbm_runtime` 的 Ultralytics YOLOv5x 实时推理示例，支持通过 MIPI 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于`/app/pydev_demo/10_mipi_camera_sample/`目录下。
+基于 `hbm_runtime` 的 Ultralytics YOLOv5x 实时推理示例，支持通过 MIPI 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于 `/app/pydev_demo/10_mipi_camera_sample/` 目录下。
 
 ## 功能说明
 
@@ -42,15 +42,15 @@ sidebar_position: 14
 
 
 ## 环境依赖
-- 确保安装了pydev中的环境依赖
+- 确保安装了 pydev 中的环境依赖
     ```bash
     pip install -r ../requirements.txt
     ```
 
 ## 硬件环境
-- mipi camera的接口使用的自动检测模式，该sample运行时只能接入一个mipi摄像头（任意mipi接口都可以），同时接入多个会报错。
-- 目前该sample仅支持MIPI sensor: IMX219, SC230AI
-- mipi摄像头的安装方法可参考[相机扩展板-MIPI 相机接口](../../01_Quick_start/01_hardware_introduction/02_rdk_s100_camera_expansion_board.md)部分。
+- mipi camera 的接口使用的自动检测模式，该 sample 运行时只能接入一个 mipi 摄像头（任意 mipi 接口都可以），同时接入多个会报错。
+- 目前该 sample 仅支持 MIPI sensor: IMX219, SC230AI
+- mipi 摄像头的安装方法可参考 [相机扩展板-MIPI 相机接口](../../01_Quick_start/01_hardware_introduction/02_rdk_s100_camera_expansion_board.md) 部分。
 
 ## 目录结构
 
@@ -68,7 +68,7 @@ sidebar_position: 14
 | 参数名           | 说明                              | 默认值                                                    |
 | --------------- | --------------------------------- | ------------------------------------------------------ |
 | `--model-path`  | BPU 量化模型路径（`.hbm`）          | `/opt/hobot/model/s100/basic/yolov5x_672x672_nv12.hbm` |
-| `--priority`    | 推理优先级（0\~255，255为最高）     | `0`                                                    |
+| `--priority`    | 推理优先级（0\~255，255 为最高）     | `0`                                                    |
 | `--bpu-cores`   | BPU 核心索引列表（如 `0 1`）        | `[0]`                                                  |
 | `--label-file`  | 类别标签文件路径                    | `/app/res/labels/coco_classes.names`                         |
 | `--nms-thres`   | 非极大值抑制的 IoU 阈值             | `0.45`                                                 |
@@ -94,7 +94,7 @@ sidebar_position: 14
         ```
 - 退出运行
 
-    在命令行输入Ctrl C
+    在命令行输入 Ctrl C
 
 - 查看结果
 
@@ -103,7 +103,7 @@ sidebar_position: 14
 ## 注意事项
 - 该程序需运行在桌面环境。
 
-- 若指定模型路径不存在，可尝试去`/opt/hobot/model/s100/basic/`查找。
+- 若指定模型路径不存在，可尝试去 `/opt/hobot/model/s100/basic/` 查找。
 
 ## License
     ```license

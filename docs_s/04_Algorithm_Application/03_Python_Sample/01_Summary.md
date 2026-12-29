@@ -4,7 +4,7 @@ sidebar_position: 1
 
 # 示例概述
 
-本项目包含多个基于 Python 编写的 AI 示例程序，适用于 RDK S100平台，覆盖图像分类、目标检测、实例分割、姿态估计、OCR、语音识别等常见 AI 任务。示例使用 `.hbm` 格式的量化模型进行推理，便于开发者快速验证模型效果并开展应用开发。
+本项目包含多个基于 Python 编写的 AI 示例程序，适用于 RDK S100 平台，覆盖图像分类、目标检测、实例分割、姿态估计、OCR、语音识别等常见 AI 任务。示例使用 `.hbm` 格式的量化模型进行推理，便于开发者快速验证模型效果并开展应用开发。
 
 本项目的板端代码位置：`/app/pydev_demo/`。
 
@@ -32,7 +32,7 @@ sidebar_position: 1
     **以上依赖库列表和安装文件仅列举了模型运行的基本库，部分示例程序需要额外的三方库，可通过相应示例的README.md文档或此文档的相应章节查看。**
 
 #### 其他组件
-- hbm_rumtime：用于加载和运行`.hbm`模型，系统默认已安装，如需自行安装可参考 [4.1 Python 接口](../01_Python_API.md#4.1-python-接口) 部分。
+- hbm_rumtime：用于加载和运行 `.hbm` 模型，系统默认已安装，如需自行安装可参考 [4.1 Python 接口](../01_Python_API.md#4.1-python-接口) 部分。
 
 
 - Hobot VIO：用于访问相机图像流（hobot_vio，如 libsrcampy）
@@ -59,7 +59,7 @@ sidebar_position: 1
 
 ### 快速运行
 以图像分类示例 resnet18 为例：
-- 进入sample目录
+- 进入 sample 目录
     ```bash
     cd 01_classification_sample/01_resnet18
     ```
@@ -91,6 +91,6 @@ sidebar_position: 1
 * common_utils.py：模型信息打印、颜色定义等
 
 ### 注意事项
-* 所有示例程序均使用`.hbm`格式模型，需配合平台`hbm_runtime`的python推理接口使用。
+* 所有示例程序均使用 `.hbm` 格式模型，需配合平台 `hbm_runtime` 的 python 推理接口使用。
 
-* 注意：各子目录下提供的`README.md`会详细介绍对应模型所需环境说明、命令行参数、运行方式等内容。
+* 注意：各子目录下提供的 `README.md` 会详细介绍对应模型所需环境说明、命令行参数、运行方式等内容。

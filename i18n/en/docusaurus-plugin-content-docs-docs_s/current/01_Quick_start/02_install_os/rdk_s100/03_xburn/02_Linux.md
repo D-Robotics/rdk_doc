@@ -21,7 +21,7 @@ Please ensure that the Type-C data cable is of high quality to guarantee the sta
 
 Ubuntu users can install the tools using the following commands:
 
-```
+```bash
 sudo apt update
 sudo apt install android-tools-adb android-tools-fastboot
 sudo apt install dfu-util
@@ -36,7 +36,7 @@ sudo apt install dfu-util
 :::warning Note
 
 - Currently, you need to set the **SW3 switch to [[Boot from onboard eMMC]](../../../01_hardware_introduction/01_rdk_s100.md#boot-device-selection-sw3)**; booting from an M.2 NVMe SSD is not supported at this time.
-- The Xburn tool on Windows PC requires successful [driver installation](#driver-download-and-installation) before use. Ensure the driver is installed successfully before proceeding.
+- The XBurn tool on Windows PC requires successful [driver installation](#driver-download-and-installation) before use. Ensure the driver is installed successfully before proceeding.
 
 :::
 
@@ -48,7 +48,7 @@ sudo apt install dfu-util
    4. If the `DOWNLOAD` LED lights up, the device is in DFU mode. Otherwise, press the `K1` button to reset the system.
       ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/board_dfu1-en.jpg)
 
-**Flashing with Xburn**
+**Flashing with XBurn**
 
 Configuration steps:
 
@@ -79,10 +79,10 @@ Configuration steps:
 
 There are two ways to enter Fastboot:
 
-- Automatic entry: An ADB device is automatically generated after system boot. Xburn detects the ADB device and sends a command to put the board into Fastboot.
+- Automatic entry: An ADB device is automatically generated after system boot. XBurn detects the ADB device and sends a command to put the board into Fastboot.
 - Manual entry: After the board boots into U-boot, enter `fastboot 0` to enter Fastboot.
 
-**Flashing with Xburn using Fastboot**
+**Flashing with XBurn using Fastboot**
 
 Configuration steps:
 
@@ -106,11 +106,11 @@ The RDK S100 supports flashing specific partitions via Xburn. The supported part
 
 | Partition      | Storage Medium | Firmware Content                                                                 | Image Path                        |
 | :-------------: | :--------------: | --------------------------------------------------------------------------------- | ------------------------------------ |
-| miniboot_flash | Norflash        | Basic boot images on Norflash, including images for HSM, MCU0, etc.          | `img_packages/disk/miniboot_flash.img` |
-| miniboot_emmc  | eMMC            | Basic boot images on eMMC, including images for BL31, Uboot, etc.             | `img_packages/disk/miniboot_emmc.img`  |
+| miniboot_flash | NOR Flash        | Basic boot images on NOR Flash, including images for HSM, MCU0, etc.          | `img_packages/disk/miniboot_flash.img` |
+| miniboot_emmc  | eMMC            | Basic boot images on eMMC, including images for BL31, U-Boot, etc.             | `img_packages/disk/miniboot_emmc.img`  |
 | emmc           | eMMC            | Complete eMMC image, already includes miniboot_emmc                             | `img_packages/disk/emmc_disk.img`      |
 
-#### Flashing Specific Partitions with Xburn
+#### Flashing Specific Partitions with XBurn
 
 Example: Flashing `miniboot_flash` and `miniboot_emmc` only.
 
@@ -134,10 +134,10 @@ The RDK S100 supports backing up specific partitions via Xburn. The supported ba
 
 | Partition      | Storage Medium | Firmware Content                          | Backup Image Path                            |
 | :-------------: | :--------------: | ------------------------------------------- | ---------------------------------------------- |
-| miniboot_flash | Norflash        | Complete Norflash image                     | `img_packages/disk/miniboot_flash_backup.img` |
+| miniboot_flash | NOR Flash        | Complete NOR Flash image                     | `img_packages/disk/miniboot_flash_backup.img` |
 | emmc           | eMMC            | Complete eMMC image                         | `img_packages/disk/emmc_disk_backup.img`      |
 
-#### Backing Up Specific Partitions with Xburn
+#### Backing Up Specific Partitions with XBurn
 
 Take the specified backup `miniboot_flash` as an example.
 

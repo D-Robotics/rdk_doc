@@ -10,18 +10,18 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-DOSOD (Decoupled Open-Set Object Detector)[https://github.com/D-Robotics-AI-Lab/DOSOD] 是地瓜自研的开放词汇目标检测方法，利用输入文本特征进行重参数化，可以实现以零样本的方式更改目标检测类别。此为与常规检测器最大的差别。
+DOSOD (Decoupled Open-Set Object Detector)[https://github.com/D-Robotics-AI-Lab/DOSOD] 是 D-Robotics 自研的开放词汇目标检测方法，利用输入文本特征进行重参数化，可以实现以零样本的方式更改目标检测类别。此为与常规检测器最大的差别。
 
 代码仓库： (https://github.com/D-Robotics/hobot_dosod)
 
-应用场景：DOSOD强大的零样本检测能力使得其具有更强的泛化能力，可以应用在智能驾驶、智能家居、地质检测等领域。
+应用场景：DOSOD 强大的零样本检测能力使得其具有更强的泛化能力，可以应用在智能驾驶、智能家居、地质检测等领域。
 
 ## 支持平台
 
 | 平台                             | 运行方式     | 示例功能                                                 |
 | -------------------------------- | ------------ | -------------------------------------------------------- |
-| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | 启动MIPI/USB摄像头/本地回灌，并通过Web展示推理渲染结果 |
-| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | 启动MIPI/USB摄像头/本地回灌，并通过Web展示推理渲染结果 |
+| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | 启动 MIPI/USB 摄像头/本地回灌，并通过 Web 展示推理渲染结果 |
+| RDK S100, RDK S100P | Ubuntu 22.04 (Humble) | 启动 MIPI/USB 摄像头/本地回灌，并通过 Web 展示推理渲染结果 |
 
 ## 算法信息
 
@@ -32,24 +32,24 @@ DOSOD (Decoupled Open-Set Object Detector)[https://github.com/D-Robotics-AI-Lab/
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 22.04 系统镜像。
 
-2. RDK已成功安装TogetheROS.Bot。
+2. RDK 已成功安装TogetheROS.Bot。
 
-3. RDK已安装MIPI或者USB摄像头。
+3. RDK 已安装 MIPI 或者 USB 摄像头。
 
-4. 确认PC机能够通过网络访问RDK。
+4. 确认 PC 机能够通过网络访问 RDK。
 
 ## 使用介绍
 
-DOSOD (hobot_dosod) package订阅sensor package发布的图片，并输入模型推理，经过推理后发布算法msg，通过websocket package实现在PC端浏览器上渲染显示sensor发布的图片和对应的算法结果。
+DOSOD (hobot_dosod) package 订阅 sensor package 发布的图片，并输入模型推理，经过推理后发布算法 msg，通过 websocket package 实现在 PC 端浏览器上渲染显示 sensor 发布的图片和对应的算法结果。
 
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
-**使用MIPI摄像头发布图片**
+**使用 MIPI 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 
@@ -75,7 +75,7 @@ ros2 launch hobot_dosod dosod.launch.py
 
 </Tabs>
 
-**使用USB摄像头发布图片**
+**使用 USB 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 
@@ -130,9 +130,9 @@ ros2 launch hobot_dosod dosod.launch.py
 
 除了设定模型，还支持变更模型与配置。
 
-- X5: 更改模型文件配置为`dosod_model_file_name:="config/dosod_mlp3x_l_rep-int8.bin"`，更改模型类别配置为`dosod_vocabulary_file_name:=config/offline_vocabulary.json"`。
+- X5: 更改模型文件配置为 `dosod_model_file_name:="config/dosod_mlp3x_l_rep-int8.bin"`，更改模型类别配置为 `dosod_vocabulary_file_name:=config/offline_vocabulary.json"`。
 
-- S100: 更改模型文件配置为`dosod_model_file_name:="config/dosod_mlp3x_l_rep-int16.hbm"`，更改模型类别配置为`dosod_vocabulary_file_name:=config/offline_vocabulary.json"`。
+- S100: 更改模型文件配置为 `dosod_model_file_name:="config/dosod_mlp3x_l_rep-int16.hbm"`，更改模型类别配置为 `dosod_vocabulary_file_name:=config/offline_vocabulary.json"`。
 
 ## 结果分析
 
@@ -237,10 +237,10 @@ webserver has launch
 [hobot_dosod-3] [WARN] [1736305421.860964318] [hobot_dosod]: Sub img fps: 9.99, Smart fps: 9.99, pre process time ms: 14, infer time ms: 100, post process time ms: 7
 ```
 
-在PC端的浏览器输入http://IP:8000 即可查看图像和算法渲染效果（IP为RDK的IP地址）：
+在 PC 端的浏览器输入 http://IP:8000 即可查看图像和算法渲染效果（IP 为 RDK 的 IP 地址）：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/render_dosod.jpeg)
 
 
 ## 进阶使用
-如果您希望修改自定义类别, 请参考[模型重参数化方法](https://horizonrobotics.feishu.cn/docx/G5z3dOzWKozBtCxBZK9ceWEknTh)
+如果您希望修改自定义类别, 请参考 [模型重参数化方法](https://horizonrobotics.feishu.cn/docx/G5z3dOzWKozBtCxBZK9ceWEknTh)

@@ -8,7 +8,7 @@ The **hrut_ps** command prints process status information not supported by BusyB
 
 ## Syntax
 
-```
+```bash
   hrut_ps
 ```
 

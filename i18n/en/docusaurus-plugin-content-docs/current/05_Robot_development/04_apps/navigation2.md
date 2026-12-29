@@ -13,7 +13,7 @@ import TabItem from '@theme/TabItem';
 
 Nav2 (Navigation2) is the built-in navigation framework in ROS 2, designed to find a safe way for mobile robots to move from point A to point B. Nav2 can also be applied to other robotic navigation applications, such as dynamic waypoint tracking, which involves dynamic path planning, calculating motor velocities, obstacle avoidance, and more.
 
-The [SLAM Mapping](./slam) section explains how to run SLAM algorithms to create a map. This section describes how to use Nav2 for navigation based on an existing map. Similarly, we use Gazebo to create a virtual environment and robot car on a PC, set the navigation goal using Rviz2, and run the Nav2 program on the RDK for navigation.
+The [SLAM Mapping](./slam.md) section explains how to run SLAM algorithms to create a map. This section describes how to use Nav2 for navigation based on an existing map. Similarly, we use Gazebo to create a virtual environment and robot car on a PC, set the navigation goal using Rviz2, and run the Nav2 program on the RDK for navigation.
 
 ## Supported Platforms
 

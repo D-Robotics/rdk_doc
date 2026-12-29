@@ -8,7 +8,7 @@ sidebar_position: 4
 The pose estimation example is a set of **Python interface** code examples located in `/app/pydev_demo/04_pose_sample/`, designed to demonstrate how to use the `hbm_runtime` module for human pose estimation tasks. The example implements human keypoint detection functionality based on the YOLO11 model.
 
 Included model example:
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample$ tree -L 1
 .
 └── 01_ultralytics_yolo11_pose
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/04_pose_sample$ tree -L 1
 ## Effect Demonstration
 The example detects humans in an image and annotates human keypoints (such as head, shoulders, elbows, wrists, knees, ankles, etc.), while also drawing bounding boxes and confidence scores.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_running_yolov11_pose.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_running_yolov11_pose.png)
 
 ## Hardware Preparation
 
 ### Hardware Connection
 This example only requires the RDK development board itself, with no additional peripherals needed. Ensure the development board is properly powered and the system is booted.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## Quick Start
 
@@ -32,7 +32,7 @@ This example only requires the RDK development board itself, with no additional 
 
 Navigate to `/app/pydev_demo/04_pose_sample/` to find the folder containing the pose estimation example:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample# tree
 .
 └── 01_ultralytics_yolo11_pose
@@ -46,14 +46,14 @@ root@ubuntu:/app/pydev_demo/04_pose_sample# tree
 ### Compilation and Execution
 Python examples do not require compilation and can be run directly.
 
-```
+```bash
 cd /app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose
 python ultralytics_yolo11_pose.py 
 ```
 
 ### Execution Result
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/04_pose_sample/01_ultralytics_yolo11_pose# python ultralytics_yolo11_pose.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -85,7 +85,7 @@ The pose estimation example supports command-line parameter configuration. If no
 This section describes the software architecture and workflow of the pose estimation example, explaining the complete execution process from model loading to result output, helping to understand the overall code structure and data flow.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_sample_software_arch.png)
 </center>
 
 1. **Model Loading** - Load the precompiled model file using the `hbm_runtime` module
@@ -100,7 +100,7 @@ This section describes the software architecture and workflow of the pose estima
 This section lists the main API interfaces used in the example program, describing the functionality, input parameters, and return values of each interface to help developers quickly understand code implementation details and interface calling methods. Interfaces prefixed with `cv2.` are general OPENCV interfaces, while the rest are `hbm_runtime` and related interfaces.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_yolo11_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_04_pose_yolo11_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

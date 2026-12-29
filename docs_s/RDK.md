@@ -67,7 +67,7 @@ sidebar_position: 0
 
 ## 生态项目对接支持
 
-针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“地瓜生态项目对接中心”** 作为统一协同入口。
+针对基于 RDK 平台的产品开发、行业落地或批量部署项目，地瓜机器人设立 **“D-Robotics 生态项目对接中心”** 作为统一协同入口。
 
 当您涉及以下场景时，建议通过该入口提交项目信息：
 
@@ -85,8 +85,8 @@ sidebar_position: 0
 4. 问题闭环跟踪  
 5. 产品路线协同沟通（如涉及）  
 
-👉 项目对接入口：  
-[地瓜生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
+项目对接入口：
+[D-Robotics 生态项目对接交流](https://horizonrobotics.feishu.cn/share/base/form/shrcnpxBa3PjdjFmtxZS3tBXw0e)
 
 :::note 说明
 本入口适用于明确的项目或商业落地需求。  

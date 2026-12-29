@@ -11,7 +11,7 @@ vio2display is a **C language interface** development code example located in th
 
 As shown below, when executing the example, the display connected to the RDK's HDMI port captured the execution log displayed on the screen.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_example_effect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_example_effect.png)
 
 ## Hardware Preparation
 
@@ -19,13 +19,13 @@ As shown below, when executing the example, the display connected to the RDK's H
 
 This example does not require a mouse and keyboard, so only the camera, HDMI display, Ethernet cable interface, and power cable are connected here.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio_display_hardware_connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to the `/app/cdev_demo/vio2display` location, where you can see that the vio2display example contains 2 files:
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# tree
 .
 ├── Makefile
@@ -34,7 +34,7 @@ root@ubuntu:/app/cdev_demo/vio2display# tree
 
 ### Compilation and Execution
 We can directly use make in this directory to compile the vio2display executable file.
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# tree
 .
 ├── Makefile
@@ -47,7 +47,7 @@ root@ubuntu:/app/cdev_demo/vio2display# tree
 
 We first need to stop the lightdm service, then execute vio2display. Note that we need to pay attention to the camera resolution and fill in the -h and -w parameters according to the camera's resolution.
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# systemctl stop lightdm
 root@ubuntu:/app/cdev_demo/vio2display# ./vio2display -h 1080 -w 1920
 Opened DRM device: /dev/dri/card0
@@ -260,7 +260,7 @@ add mapping dma_buf_fd:60 fb_id:79, mapping_count: 2
 
 ### Example Program Parameter Options Description
 We can directly execute the target file to confirm the parameter options description:
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2display# ./vio2display 
 Usage: vio2display [OPTION...]
 vio(sensors) display sample -- An example of display sensor's image
@@ -283,12 +283,12 @@ Where: \
 This example mainly captures YUV and RAW images from the camera. The logic is relatively simple: after opening the camera, call the interfaces provided by the libspcdev library, and then directly obtain YUV and RAW images for saving.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_software_arch.png)
 </center>
 
 ### API Flow Description
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2display_api_flow.png)
 </center>
 

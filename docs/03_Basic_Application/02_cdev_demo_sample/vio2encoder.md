@@ -9,7 +9,7 @@ vio2encoder 是一个位于 /app/cdev_demo 目录中的 **C 语言接口** 开�
 
 ## 效果展示
 vio2encoder 是生成视频码流的示例，比如执行 ./vio2encoder -w 1920 -h 1080 --iwidth 1920 --iheight 1080 -o stream.h264 之后会在当前目录下生成 stream.h264 的文件
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -25,13 +25,13 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 ### 硬件连接
 该示例需要的硬件有摄像头，这里使用标配的 IMX219 进行连接。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio2capture_hardware_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/vio2capture_hardware_connect.png)
 
 
 ## 快速开始
 
 ### 代码以及板端位置
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -40,7 +40,7 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 
 ### 编译以及运行
 我们直接在该目录下使用 make 即可编译出 vio2encoder 可执行文件。
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# tree
 .
 ├── Makefile
@@ -50,7 +50,7 @@ root@ubuntu:/app/cdev_demo/vio2encoder# tree
 ```
 
 ### 执行效果
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# ./vio2encoder -w 1920 -h 1080 --iwidth 1920 --iheight 1080 -o stream.h264
 2000/01/01 13:07:01.434 !INFO [OpenCamera][0450]hbn module
 set camera fps: -1,width: 1920,height: 1080
@@ -187,7 +187,7 @@ sp_module_bind(vio -> encoder) success!
 
 ### 示例程序参数选项说明
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/vio2encoder# ./vio2encoder 
 Usage: vio2encoder [OPTION...]
 vio2encode sample -- An example of using the camera to record and encode
@@ -215,13 +215,13 @@ root@ubuntu:/app/cdev_demo/vio2encoder#
 本示例是将摄像头采集的数据编码成 H264 码流，所以需要使用到摄像头和编码器等资源，初始化摄像头以及编码器都正常的情况下，开始不断采集摄像头数据，并且保存到码流中。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_software_arch.png)
 </center>
 
 ### API 流程说明
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_api_flow.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_vio2encoder_api_flow.png)
 </center>
 
 

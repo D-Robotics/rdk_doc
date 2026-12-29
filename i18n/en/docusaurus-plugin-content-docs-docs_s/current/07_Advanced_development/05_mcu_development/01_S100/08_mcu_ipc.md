@@ -140,7 +140,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 
 ## IPC Usage Overview
 
-#### instance0
+### instance0
 | Instance   | Channel | receive core id    | Description       |
 |------------|---------|--------------------|-------------------|
 | instance0  | 0       | Ipc_Receive_Core1  | CAN Reserve       |
@@ -152,7 +152,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance0  | 6       | Ipc_Receive_Core1  | CAN6              |
 | instance0  | 7       | Ipc_Receive_Core1  | CAN7              |
 
-#### instance1
+### instance1
 
 | Instance   | Channel | receive core id    | Description         |
 |------------|---------|--------------------|---------------------|
@@ -165,14 +165,14 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance1  | 6       | Ipc_Receive_Core0  | Regulatory Reserve  |
 | instance1  | 7       | Ipc_Receive_Core0  | Regulatory Reserve  |
 
-#### instance2
+### instance2
 
 | Instance   | Channel | receive core id    | Description         |
 |------------|---------|--------------------|---------------------|
 | instance2  | 0       | Ipc_Receive_Core0  | Regulatory Reserve  |
 | instance2  | 1       | Ipc_Receive_Core0  | Regulatory Reserve  |
 
-#### instance3
+### instance3
 
 | Instance   | Channel | receive core id    | Description       |
 |------------|---------|--------------------|-------------------|
@@ -185,7 +185,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance3  | 6       | Ipc_Receive_Core0  | Crypto Reserve    |
 | instance3  | 7       | Ipc_Receive_Core0  | Crypto Reserve    |
 
-#### instance4
+### instance4
 
 | Instance   | Channel | receive core id    | Description              |
 |------------|---------|--------------------|--------------------------|
@@ -198,7 +198,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance4  | 6       | Ipc_Receive_Core0  | Customer Reserved: Reserve |
 | instance4  | 7       | Ipc_Receive_Core0  | Customer Reserved: Reserve |
 
-#### instance5
+### instance5
 
 | Instance | Channel | receive core id  | Description         |
 |----------|---------|------------------|---------------------|
@@ -211,7 +211,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance5| 6       | Ipc_Receive_Core0| RTC driver             |
 | instance5| 7       | Ipc_Receive_Core0| RTC driver             |
 
-#### instance6
+### instance6
 
 | Instance | Channel | receive core id  | Description         |
 |----------|---------|------------------|---------------------|
@@ -224,7 +224,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance6| 6       | Ipc_Receive_Core0| Customer Reserved: Reserve   |
 | instance6| 7       | Ipc_Receive_Core0| Customer Reserved: Reserve   |
 
-#### instance7
+### instance7
 
 | Instance | Channel | receive core id  | Description |
 |----------|---------|------------------|-------------|
@@ -237,7 +237,7 @@ Ipc_InstanceConfigType Ipc_ShmCfgInstances0 = {
 | instance7| 6       | Ipc_Receive_Core1| I2C         |
 | instance7| 7       | Ipc_Receive_Core1| I2C         |
 
-#### instance8
+### instance8
 
 | Instance  | Channel | Function          | Description |
 |-----------|---------|-------------------|-------------|
@@ -291,7 +291,7 @@ The implementation principle consists mainly of the following two processes:
 
 2. **Execution Process**  
    - The MCU runs a persistent thread that continuously checks whether the queue contains data. If data is present, it validates and parses the data, identifies the CMD command, and executes it.
-   - The CMD application in FreeRTOS is similar to Uboot’s CMD framework. This approach allows users to easily customize their own applications. In this scenario, the executed CMD reads the ADC value and returns it to Acore via IPC.
+   - The CMD application in FreeRTOS is similar to U-Boot’s CMD framework. This approach allows users to easily customize their own applications. In this scenario, the executed CMD reads the ADC value and returns it to Acore via IPC.
 
 ![Architecture Diagram of CAN Data Transparent Transmission between Acore and MCU](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/mcu-runcmd.jpg)
 

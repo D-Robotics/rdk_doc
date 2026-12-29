@@ -2,10 +2,10 @@
 sidebar_position: 16
 ---
 
-# RTSP视频拉流及YOLOv5x 推理
+# RTSP 视频拉流及 YOLOv5x 推理 {#rtsp视频拉流及yolov5x-推理}
 
 本示例演示如何在 RDK S100 等平台上，结合 SP 硬件模块（解码器、VIO、显示）和 BPU，实现：
-RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测框 → 实时显示，本示例代码位于`/app/pydev_demo/12_rtsp_yolov5x_display_sample/`目录下。
+RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测框 → 实时显示，本示例代码位于 `/app/pydev_demo/12_rtsp_yolov5x_display_sample/` 目录下。
 
 ## 功能说明
 
@@ -58,7 +58,7 @@ RTSP/H.264 视频流 → 硬件解码 (NV12) → YOLOv5x 推理 → 叠加检测
 
 
 ## 环境依赖
-本样例无特殊环境需求，只需确保安装了pydev中的环境依赖即可。
+本样例无特殊环境需求，只需确保安装了 pydev 中的环境依赖即可。
 ```bash
 pip install -r ../requirements.txt
 ```
@@ -76,7 +76,7 @@ pip install -r ../requirements.txt
 | ----------------------- | -------------------------- | ------------------------------------------------------ |
 | `--rtsp-urls` / `-u` | RTSP 视频流地址（可用分号分隔多路流，例如：`rtsp://192.168.1.10/stream1;rtsp://192.168.1.11/stream2`）                                     | `rtsp://127.0.0.1/1080P_test.h264`                          |
 | `--model-path`  | BPU 量化模型路径（`.hbm`）          | `/opt/hobot/model/s100/basic/yolov5x_672x672_nv12.hbm` |
-| `--priority`    | 推理优先级（0\~255，255为最高）     | `0`                                                    |
+| `--priority`    | 推理优先级（0\~255，255 为最高）     | `0`                                                    |
 | `--bpu-cores`   | BPU 核心索引列表（如 `0 1`）        | `[0]`                                                  |
 | `--label-file`  | 类别标签文件路径                    | `/app/res/labels/coco_classes.names`                   |
 | `--nms-thres`   | 非极大值抑制的 IoU 阈值             | `0.45`                                                 |
@@ -84,9 +84,9 @@ pip install -r ../requirements.txt
 
 
 ## 快速运行
-- 准备rtsp码流
+- 准备 rtsp 码流
 
-    使用系统预置的推流服务,准备rtsp码流作为输入源，该服务会把1080P_test.h264视频文件处理成 rtsp 流，url 地址为rtsp://127.0.0.1/assets/1080P_test.h264，用户可通过如下命令启动推流服务：
+    使用系统预置的推流服务,准备 rtsp 码流作为输入源，该服务会把1080P_test.h264视频文件处理成 rtsp 流，url 地址为 rtsp://127.0.0.1/assets/1080P_test.h264，用户可通过如下命令启动推流服务：
     ```bash
     cd /app/res
     sudo chmod +x live555MediaServer
@@ -111,7 +111,7 @@ pip install -r ../requirements.txt
 
 - 退出运行
 
-    在命令行输入Ctrl C
+    在命令行输入 Ctrl C
 
 - 查看结果
 

@@ -8,7 +8,7 @@ sample_gdc 目录下是用于演示如何使用 GDC 的示例程序，主要功�
 3. `gdc_static_valid`: 读取本地 `gdc.bin` 文件和原始 YUV 文件送入 GDC 做变化处理后保存为 YUV 文件。
 4. `gdc_stress_test`: 读取本地 `gdc.bin` 文件并将原始 YUV 文件循环送入 GDC 做 GDC 性能测试。
 5. `gdc_equisolid`: 读取本地 NV12 的 YUV 图，把图片送入 GDC 做（全景 panoramic）校正处理。
-6. `gdc_transformation`: 读取本地 的 json 配置文件，把图片送入 GDC 做180线性变换、圆柱形变换、等距变换和梯形校正+去畸变处理。
+6. `gdc_transformation`: 读取本地 的 json 配置文件，把图片送入 GDC 做 180 线性变换、圆柱形变换、等距变换和梯形校正+去畸变处理。
 
 ## 1-custom_config
 
@@ -33,15 +33,15 @@ sample_gdc 目录下是用于演示如何使用 GDC 的示例程序，主要功�
 
 ### 开发和使用流程
 
-![S100-gdc](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/S100-gdc.jpg)
+![S100-gdc](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/S100-gdc.jpg)
 
 在 PC 上使用 `generate_custom_config.py` 程序生成 GDC 的矫正标定配置参数。
 
 - 准备棋盘格图片（chessboard.png）， 可以打印出来，或者用显示器预览。
 
-- 使用目标 Camera Sensor 在不同角度下拍摄棋盘格图片，拍摄15张左右，建议多拍一些。
+- 使用目标 Camera Sensor 在不同角度下拍摄棋盘格图片，拍摄 15 张左右，建议多拍一些。
 
-  ![Checkerboard_Image](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Checkerboard_Image.png)
+  ![Checkerboard_Image](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Checkerboard_Image.png)
 
 - 以上面的棋盘格图片作为输入，执行以下 python 程序（确保系统支持 Python 3，和安装了 `opencv-python` 库），生成 GDC 的矫正标定参数文件（custom_config.txt）：
 
@@ -139,9 +139,9 @@ sample_gdc 目录下是用于演示如何使用 GDC 的示例程序，主要功�
 
   如果在图形化桌面的终端运行，会显示执行过程中的标定和矫正效果：
 
-  ![Calibration_Process](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Calibration_Process.png)
+  ![Calibration_Process](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Calibration_Process.png)
 
-  ![Correction_Effect](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Correction_Effect.png)
+  ![Correction_Effect](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Correction_Effect.png)
 
 generate_custom_config.py 的选项参数：
 
@@ -189,7 +189,7 @@ optional arguments:
 
 ####  程序部署
 
-安装hobot-multimedia-samples包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/2-generate_bin`。
+安装 hobot-multimedia-samples 包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/2-generate_bin`。
 
 ### 运行
 
@@ -259,7 +259,7 @@ gdc_static_valid 程序会读取本地 NV12 的 YUV 图，把 gdc.bin 和图片�
 
 #### 程序部署
 
-安装hobot-multimedia-samples包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/3-gdc_static_valid`。
+安装 hobot-multimedia-samples 包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/3-gdc_static_valid`。
 
 ### 运行
 
@@ -289,8 +289,8 @@ gdc_static_valid 的选项参数说明：
 参数选项：
 
 - `c, --config`：指定 gdc.bin 配置文件
-- `i, --input`：指定输入 NV12图像
-- `o, --output`：指定输出 NV12图像
+- `i, --input`：指定输入 NV12 图像
+- `o, --output`：指定输出 NV12 图像
 - `w, --iw`：指定输入图像水平方向分辨率（宽）
 - `h, --ih`：指定输入图像垂直方向分辨率（高）
 - `x, --ow`：指定输出图像水平方向分辨率（宽）（可选），默认和 --iw 保持一样
@@ -350,7 +350,7 @@ gdc_stress_test 程序会读取本地 NV12 的 YUV 图，把 gdc.bin 和图片�
 
 #### 程序部署
 
-安装hobot-multimedia-samples包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/4-gdc_stress_test`。
+安装 hobot-multimedia-samples 包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/4-gdc_stress_test`。
 
 ### 运行
 
@@ -382,8 +382,8 @@ gdc_stress_test 的选项参数说明：
 参数选项：
 
 - `c, --config`：指定 gdc.bin 配置文件
-- `i, --input`：指定输入 NV12图像
-- `o, --output`：指定输出 NV12图像
+- `i, --input`：指定输入 NV12 图像
+- `o, --output`：指定输出 NV12 图像
 - `w, --iw`：指定输入图像水平方向分辨率（宽）
 - `h, --ih`：指定输入图像垂直方向分辨率（高）
 - `x, --ow`：指定输出图像水平方向分辨率（宽）（可选），默认和 --iw 保持一样
@@ -475,7 +475,7 @@ gdc_equisolid 程序会读取本地 NV12 的 YUV 图，把图片送入 GDC 做�
 
 #### 程序部署
 
-安装hobot-multimedia-samples包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/5-gdc_equisolid`。
+安装 hobot-multimedia-samples 包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/5-gdc_equisolid`。
 
 ### 运行
 
@@ -499,8 +499,8 @@ gdc_equisolid 的选项参数说明：
 
 参数选项：
 
-- `i, --input`：指定输入 NV12图像
-- `o, --output`：指定输出 NV12图像（可选）
+- `i, --input`：指定输入 NV12 图像
+- `o, --output`：指定输出 NV12 图像（可选）
 - `w, --iw`：指定输入图像水平方向分辨率（宽）
 - `h, --ih`：指定输入图像垂直方向分辨率（高）
 - `f, --feedback`：使用回灌的方式。
@@ -529,13 +529,13 @@ handle 34661 GDC dump yuv 1920x1080(stride:1920), buffer size: 2073600 + 1036800
 
 ### 功能概述
 
-本文的 gdc_transformation 实现 GDC 模块将回灌输入的图像进行180线性变换、圆柱形变换、等距变换和梯形校正+去畸变。
+本文的 gdc_transformation 实现 GDC 模块将回灌输入的图像进行 180 线性变换、圆柱形变换、等距变换和梯形校正+去畸变。
 
 #### 软件架构说明
 
-gdc_transformation 程序采用回灌流程，即从系统存储中读取原始 YUV 文件和 GDC Tool 生成的 json 文件，作为 GDC 的输入图像。 依赖`libgdcbin.so`将 GDC 坐标点通过计算，把图像的变换结果保存为本地 NV12 格式的 YUV 图。
+gdc_transformation 程序采用回灌流程，即从系统存储中读取原始 YUV 文件和 GDC Tool 生成的 json 文件，作为 GDC 的输入图像。 依赖 `libgdcbin.so` 将 GDC 坐标点通过计算，把图像的变换结果保存为本地 NV12 格式的 YUV 图。
 
-使用 GDC Tool 生成生成的 json 文件都在 gdc_res 目录下，当前 gdc_res 目录有四个 json 文件，变换效果分别是 Affine、Equisolid(cylinder)、Equidistant、Keystone+dewarping，gdc_transformation 会根据这四个 json 去 dump 出4张 YUV 图。
+使用 GDC Tool 生成生成的 json 文件都在 gdc_res 目录下，当前 gdc_res 目录有四个 json 文件，变换效果分别是 Affine、Equisolid(cylinder)、Equidistant、Keystone+dewarping，gdc_transformation 会根据这四个 json 去 dump 出 4 张 YUV 图。
 
 注意：gdc_res 目录下有几个 json 文件就会 dump 出几张 YUV 图片。
 
@@ -567,7 +567,7 @@ gdc_transformation 程序采用回灌流程，即从系统存储中读取原始 
 
 #### 程序部署
 
-安装hobot-multimedia-samples包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/6-gdc_transformation`。
+安装 hobot-multimedia-samples 包并编译后 , 本 sample 的可执行文件位于板端 : `/app/multimedia_samples/sample_gdc/6-gdc_transformation`。
 
 ### 运行
 
@@ -589,7 +589,7 @@ gdc_transformation 的选项参数说明：
 
 参数选项：
 
-- `i, --input`：指定输入 NV12图像
+- `i, --input`：指定输入 NV12 图像
 - `x, --ix`：指定输入图像水平方向分辨率（宽）
 - `y, --iy`：指定输入图像垂直方向分辨率（高）
 
@@ -633,8 +633,8 @@ Options:
 #### 运行效果说明
 原始图像如下图所示：
 
-![Original_Image.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Original_Image.png)
+![Original_Image.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Original_Image.png)
 
-分别对每个 json 解析变换后，输出4张处理后的 NV12 格式的 YUV 图像，效果如下图所示：
+分别对每个 json 解析变换后，输出 4 张处理后的 NV12 格式的 YUV 图像，效果如下图所示：
 
-![Transformed_Effect](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Transformed_Effect.png)
+![Transformed_Effect](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/02_S100/02_multimedia_application/sample_gdc/Transformed_Effect.png)

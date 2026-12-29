@@ -11,7 +11,7 @@ The `srpi-config` configuration tool is only applicable to the `RDK X3`、`RDK X
 
 `srpi-config` is a system configuration tool. To open the configuration tool, type the following command in the command line:
 
-```
+```bash
 sudo srpi-config
 ```
 
@@ -94,7 +94,7 @@ The System Options menu allows you to configure changes to various parts such as
  
   Enable/disable SPI, I2C, Serial Port, I2S and other interfaces on the 40-pin interface. This configuration directly modifies the `status` of the corresponding bus in the device tree file and takes effect after reboot.
   [RDK X5] has added a PWM interface;
-  In the table below, each row of interfaces uses the same pins and can only have one function in effect. When all interfaces in a row are dsiable, the pins are gpio function pins
+  In the table below, each row of interfaces uses the same pins and can only have one function in effect. When all interfaces in a row are dsiable, the pins are GPIO function pins
 
 
 | fun1 | fun2 | 
@@ -199,7 +199,7 @@ Information about `srpi-config`
 
 Choosing this option will display the following information:
 
-![image-20231123110127905](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20231123110127905-en.png)
+![image-20231123110127905](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/02_System_configuration/image/srpi-config/image-20231123110127905-en.png)
 
 ## Finish button
 

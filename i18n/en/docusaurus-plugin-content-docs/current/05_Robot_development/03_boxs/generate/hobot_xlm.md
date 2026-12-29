@@ -75,7 +75,7 @@ Currently, two interaction methods are provided:
 1. Direct terminal-based text chat.  
 2. Subscribing to text messages and publishing results as text topics.
 
-#### Terminal Interaction
+### Terminal Interaction
 
 ```bash
 # Configure tros.b environment
@@ -94,7 +94,7 @@ After launching the program, you can directly chat with the robot in the current
 
 Supported model types are `"DeepSeek_R1_Distill_Qwen_1.5B"` and `"DeepSeek_R1_Distill_Qwen_7B"`. Note that the 7B model is only compatible with RDK S100P.
 
-#### Subscription/Publishing Interaction
+### Subscription/Publishing Interaction
 
 1. Launch `hobot_llm`:
 

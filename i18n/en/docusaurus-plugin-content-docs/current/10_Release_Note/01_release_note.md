@@ -76,7 +76,7 @@ Building on the RDK Ubuntu 22.04 and TROS Robot Operating System experience, thi
 
 **(1) System and Boot Stability**
 
-- **EMMC/SD Boot Reliability Enhancement**: Adapted for multiple brands of SD/TF cards, significantly improving success rates and compatibility for cold boots and hot restarts.
+- **eMMC/SD Boot Reliability Enhancement**: Adapted for multiple brands of SD/TF cards, significantly improving success rates and compatibility for cold boots and hot restarts.
 - **System Configuration Consistency Optimization**: Improved `srpi-config` audio configuration flow, synchronizing with Ubuntu PulseAudio channel switching to reduce additional user configuration costs.
 
 **(2) Media Pipeline and Display Adaptation**
@@ -365,7 +365,7 @@ This release brings many anticipated features and improvements for a better deve
 
 - Fixed [yolov8-seg image segmentation](../05_Robot_development/03_boxs/segmentation/yolov8_seg.md) post-processing box out-of-bounds crash.
 - [Image codec](../05_Robot_development/02_quick_demo/hobot_codec.md) fixed frame rate statistics error.
-- [Stereo MIPI image acquisition](../05_Robot_development/02_quick_demo/demo_sensor.md) fixed i2c detection, added lpwm switch config.
+- [Stereo MIPI image acquisition](../05_Robot_development/02_quick_demo/demo_sensor.md) fixed I2C detection, added lpwm switch config.
 
 #### Version: 2.3.1 (2024-11-20)
 
@@ -626,8 +626,8 @@ This release brings many anticipated features and improvements for a better deve
 - hobot_dnn fixed inference errors, upgraded prediction library.
 - hobot_cv supports pyramid output.
 - System software adds RTSP video hardware decoding, Python API.
-- Fixed AI model I2C error, python pwm period setting, spi write/read issues.
-- Fixed Ethernet and wifi simultaneous startup error.
+- Fixed AI model I2C error, python PWM period setting, SPI write/read issues.
+- Fixed Ethernet and Wi-Fi simultaneous startup error.
 - Added 4-mic audio sub-board instructions.
 
 #### V1.0.3

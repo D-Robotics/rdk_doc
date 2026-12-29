@@ -23,7 +23,7 @@ RDK IMU Module 为地瓜机器人官方 IMU 配件，采用 Bosch **BMI088** 方
 <Tabs groupId="bmi088-interface">
 <TabItem value="i2c" label="I2C 接口">
 
-![rdk_x5_bmi088_hw_connect.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_hw_connect.png)
+![rdk_x5_bmi088_hw_connect.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_hw_connect.png)
 
 1. 将 RDK IMU Module 按说明书接入 RDK X5 的 40pin 排针。
 2. 确认供电与 I2C 引脚连接牢固。
@@ -34,7 +34,7 @@ RDK IMU Module 为地瓜机器人官方 IMU 配件，采用 Bosch **BMI088** 方
 i2cdetect -y -r 5
 ```
 
-![rdk_x5_bmi088_i2cdetect.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_i2cdetect.png)
+![rdk_x5_bmi088_i2cdetect.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_i2cdetect.png)
 
 
 </TabItem>
@@ -43,7 +43,7 @@ i2cdetect -y -r 5
 1. 将 RDK IMU Module 按说明书接入 RDK X5 的 40pin 排针。
 2. 特别注意载板上面的排针，是否都插入了 SPI 这一侧
 
-![rdk_x5_bmi088_hw_connect_spi.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_hw_connect_spi.png)
+![rdk_x5_bmi088_hw_connect_spi.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_hw_connect_spi.png)
 
 </TabItem>
 </Tabs>
@@ -57,19 +57,19 @@ i2cdetect -y -r 5
 
 1. 进入 `3 Interface Options` → `I6 IMU`
 
-![rdk_x5_bmi088_srpiconfig_1.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_1.png)
+![rdk_x5_bmi088_srpiconfig_1.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_1.png)
 
-![rdk_x5_bmi088_srpiconfig_2.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_2.png)
+![rdk_x5_bmi088_srpiconfig_2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_2.png)
 
 2. 选择 `BMI088-I2C-Interface`
 
-![rdk_x5_bmi088_srpiconfig_3.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_3.png)
+![rdk_x5_bmi088_srpiconfig_3.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_3.png)
 
 3. 选择 `Finish`，确认后选择 `Yes` 重启
 
-![rdk_x5_bmi088_srpiconfig_4.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_4.png)
+![rdk_x5_bmi088_srpiconfig_4.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_4.png)
 
-![rdk_x5_bmi088_srpiconfig_5.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_5.png)
+![rdk_x5_bmi088_srpiconfig_5.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_5.png)
 
 
 
@@ -81,19 +81,19 @@ i2cdetect -y -r 5
 
 1. 进入 `3 Interface Options` → `I6 IMU`
 
-![rdk_x5_bmi088_srpiconfig_6.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_6.png)
+![rdk_x5_bmi088_srpiconfig_6.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_6.png)
 
-![rdk_x5_bmi088_srpiconfig_7.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_7.png)
+![rdk_x5_bmi088_srpiconfig_7.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_7.png)
 
 2. 选择 BMI088 的 **SPI** 相关选项（与 I2C 选项区分，以 `srpi-config` 菜单为准）
 
-![rdk_x5_bmi088_srpiconfig_8.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_8.png)
+![rdk_x5_bmi088_srpiconfig_8.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_8.png)
 
 3. 选择 `Finish`，确认后重启
 
-![rdk_x5_bmi088_srpiconfig_9.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_9.png)
+![rdk_x5_bmi088_srpiconfig_9.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_9.png)
 
-![rdk_x5_bmi088_srpiconfig_10.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_10.png)
+![rdk_x5_bmi088_srpiconfig_10.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_srpiconfig_10.png)
 
 </TabItem>
 </Tabs>
@@ -116,7 +116,7 @@ i2cdetect -y -r 5
 ```shell
 i2cdetect -y -r 5
 ```
-![rdk_x5_bmi088_i2cdetect_2.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_i2cdetect_2.png)
+![rdk_x5_bmi088_i2cdetect_2.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_i2cdetect_2.png)
 
 若扫描结果出现一个地址为 `UU`、另一个为 `69`，需**断电重启**后再继续。
 
@@ -151,7 +151,7 @@ cat /sys/bus/iio/devices/iio:device1/gyr_val
 ```shell
 dmesg | grep BS_LOG
 ```
-![rdk_x5_bmi088_spi_dmesg.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_dmesg.png)
+![rdk_x5_bmi088_spi_dmesg.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_dmesg.png)
 
 ### 2. 基础数据验证
 
@@ -163,11 +163,11 @@ cat /sys/bus/iio/devices/iio:device1/gyr_val
 
 能读到正确的 `name` 与数值即表示 SPI 通路正常。参考如下：
 
-![rdk_x5_bmi088_spi_cat_gyr_name.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_gyr_name.png)
+![rdk_x5_bmi088_spi_cat_gyr_name.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_gyr_name.png)
 
-![rdk_x5_bmi088_spi_cat_gyr_val.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_gyr_val.png)
+![rdk_x5_bmi088_spi_cat_gyr_val.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_gyr_val.png)
 
-![rdk_x5_bmi088_spi_cat_acc_val.png](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_acc_val.png)
+![rdk_x5_bmi088_spi_cat_acc_val.png](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/07_accessory_instructions/imu/rdk_x5_bmi088_spi_cat_acc_val.png)
 
 注意：IIO 的实际节点编号可能根据实际注册的设备有所不同，请以板端实际情况为准
 

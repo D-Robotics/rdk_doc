@@ -2,54 +2,54 @@
 sidebar_position: 6
 ---
 
-# SPI使用指南
+# SPI 使用指南 {#spi使用指南}
 
 ## 硬件支持
 
-- 如果SPI使用DMA传输，必须保证以下限制:
-    - 传输长度需要保证8字节对齐，否则会出现数据越界的问题;
-    - 发送和接收数据的buffer地址必须对齐为64字节;
-    - Channel单次传输数据量不能超过4096字节；
-- 支持SPI作为Slave功能;
-- Mcu侧SPI做Slave时，速率大于9M，只能采用DMA模式;
-- Mcu侧SPI在8位模式下工作时，具有以下限制:
-    - 1个SPI并行收发最大速度: 50M;
-    - 2个SPI并行收发最大速度: 33.3M;
-    - 3个SPI并行收发最大速度: 25M;
-    - 4个SPI并行收发最大速度: 20M;
-    - 5个SPI并行收发最大速度: 15.6M;
-    - 6个SPI并行收发最大速度: 12.5M;
-- SPI外设只支持MSB;
-- SPI SpiCsPolarity和spitimeclk2c都不支持配置，SpiCsPolarity默认为低电平有效。
-- SPI SpiCsToggleEnable配置使能后，Spi传输完一个frame后，会拉高CS引脚，仅支持TRAILING模式，LEADING模式不支持。
-- SPI DMA模式相对于非DMA模式，消耗CPU负载更低。
-- 当SPI采用非DMA方式发送数据时，若系统负载比较大，会因为SPI中断响应不及时导致SPI FIFO未能及时写入，从而导致CS引脚短暂拉高，此时推荐采用DMA模式。
-- 如果使用场景是多个Sequence使用同一个SPI IP进行异步传输，且Sequence之间并没有传输完成先后顺序，则会存在Sequence传输排队的现象，此时需要在SchM_Spi.c文件中实现关中断临界区保护。
+- 如果 SPI 使用 DMA 传输，必须保证以下限制:
+    - 传输长度需要保证 8 字节对齐，否则会出现数据越界的问题;
+    - 发送和接收数据的 buffer 地址必须对齐为 64 字节;
+    - Channel 单次传输数据量不能超过 4096 字节；
+- 支持 SPI 作为 Slave 功能;
+- Mcu 侧 SPI 做 Slave 时，速率大于 9M，只能采用 DMA 模式;
+- Mcu 侧 SPI 在 8 位模式下工作时，具有以下限制:
+    - 1 个 SPI 并行收发最大速度: 50M;
+    - 2 个 SPI 并行收发最大速度: 33.3M;
+    - 3 个 SPI 并行收发最大速度: 25M;
+    - 4 个 SPI 并行收发最大速度: 20M;
+    - 5 个 SPI 并行收发最大速度: 15.6M;
+    - 6 个 SPI 并行收发最大速度: 12.5M;
+- SPI 外设只支持 MSB;
+- SPI SpiCsPolarity 和 spitimeclk2c 都不支持配置，SpiCsPolarity 默认为低电平有效。
+- SPI SpiCsToggleEnable 配置使能后，SPI 传输完一个 frame 后，会拉高 CS 引脚，仅支持 TRAILING 模式，LEADING 模式不支持。
+- SPI DMA 模式相对于非 DMA 模式，消耗 CPU 负载更低。
+- 当 SPI 采用非 DMA 方式发送数据时，若系统负载比较大，会因为 SPI 中断响应不及时导致 SPI FIFO 未能及时写入，从而导致 CS 引脚短暂拉高，此时推荐采用 DMA 模式。
+- 如果使用场景是多个 Sequence 使用同一个 SPI IP 进行异步传输，且 Sequence 之间并没有传输完成先后顺序，则会存在 Sequence 传输排队的现象，此时需要在SchM_Spi.c文件中实现关中断临界区保护。
 
 
 ## 代码路径
 
-- McalCdd/Spi/inc/Spi.h - SPI驱动程序的头文件
-- McalCdd/Spi/inc/Spi_Lld.h - SPI底层驱动程序的头文件
-- McalCdd/Spi/src/Spi.c - SPI驱动程序的源文件
-- McalCdd/Spi/src/Spi_Lld.c - SPI底层驱动程序的源文件
-- McalCdd/Common/Register/inc/Spi_Register.h - SPI寄存器定义文件
-- Platform/Schm/SchM_Spi.h - SPI模块的调度管理头文件
-- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/inc/Spi_Cfg.h - SPI配置头文件
-- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/inc/Spi_PBcfg.h - SPI PB配置头文件
-- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/src/Spi_PBcfg.c - SPI PB配置源文件
+- McalCdd/Spi/inc/Spi.h - SPI 驱动程序的头文件
+- McalCdd/Spi/inc/Spi_Lld.h - SPI 底层驱动程序的头文件
+- McalCdd/Spi/src/Spi.c - SPI 驱动程序的源文件
+- McalCdd/Spi/src/Spi_Lld.c - SPI 底层驱动程序的源文件
+- McalCdd/Common/Register/inc/Spi_Register.h - SPI 寄存器定义文件
+- Platform/Schm/SchM_Spi.h - SPI 模块的调度管理头文件
+- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/inc/Spi_Cfg.h - SPI 配置头文件
+- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/inc/Spi_PBcfg.h - SPI PB 配置头文件
+- Config/McalCdd/gen_s100_sip_B_mcu1/Spi/src/Spi_PBcfg.c - SPI PB 配置源文件
 - samples/Spi/SPI_sample/Spi_sample.c - SPI sample 代码
 
-## 应用sample
+## 应用 sample {#应用sample}
 
 ### 软件操作流程
 
 一般的软件操作流程如下:
 
 1. 初始化
-    - 修改 `ChannelCfgArrayPtr` , `JobCfgArrayPtr` , `SeqCfgArrayPtr` , `HwCfgPtr` , `PhyCfgPtr` 等配置结构体，将SPI对应instance配置为自己需要的波特率和传输模式，可参考SPI配置说明[Spi 配置说明](./06_mcu_spi.md#spi_config)
-    - 调用 `Spi_Init(&Spi_Config)` 或者 `Spi_Init(NULL)` ，当传入为NULL时，使用 `Spi_PBcfg.c` 中的默认配置
-    - 驱动程序遍历 ，根据配置信息初始化内部数据结构（如 `Spi_ChannelState` , `Spi_JobState` , `Spi_HwQueueArray` 等）和物理SPI硬件单元（根据 `Spi_PhyCfgType` 和 `Spi_IpCfg` 设置寄存器）
+    - 修改 `ChannelCfgArrayPtr` , `JobCfgArrayPtr` , `SeqCfgArrayPtr` , `HwCfgPtr` , `PhyCfgPtr` 等配置结构体，将 SPI 对应 instance 配置为自己需要的波特率和传输模式，可参考 SPI 配置说明 [SPI 配置说明](./06_mcu_spi.md#spi_config)
+    - 调用 `Spi_Init(&Spi_Config)` 或者 `Spi_Init(NULL)` ，当传入为 NULL 时，使用 `Spi_PBcfg.c` 中的默认配置
+    - 驱动程序遍历 ，根据配置信息初始化内部数据结构（如 `Spi_ChannelState` , `Spi_JobState` , `Spi_HwQueueArray` 等）和物理 SPI 硬件单元（根据 `Spi_PhyCfgType` 和 `Spi_IpCfg` 设置寄存器）
 
 2. 设置传输模式:
     - 应用程序通过 `Spi_SetAsyncMode()` 选择使用中断模式还是轮询模式。
@@ -64,11 +64,11 @@ sidebar_position: 6
     - 驱动程序根据 `sequence ID` 找到对应的 `Spi_SeqCfg`
     - 根据 `Spi_SeqCfg.JobIndexList`  获取作业列表。
     - 对于序列中的每个作业：
-    - 根据 `Spi_JobCfg.HWUnit` 确定要使用的物理SPI硬件单元。
+    - 根据 `Spi_JobCfg.HWUnit` 确定要使用的物理 SPI 硬件单元。
     - 根据 `Spi_JobCfg.HwCfgPtr` 获取该作业对应的外部设备通信参数。
     - 根据 `Spi_JobCfg.ChannelIndexList` 获取通道列表。
     - 遍历通道列表，从 `Spi_ChannelCfg.BufferDescriptor` 指向的缓冲区中获取发送数据。
-    - 配置物理SPI硬件单元。
+    - 配置物理 SPI 硬件单元。
     - 启动硬件传输。
 
 6. 传输完成:
@@ -80,14 +80,14 @@ sidebar_position: 6
 
 
 :::tip
-- SPI只需要在INIT之后配置一次`set_AsyncMode()`，不需要反复调用，反复调用会导致传输异常。
-- 当传输发生异常的时候，SPI的状态机不会自动复位，需要手动调用 `Spi_Cancel()` 函数复位传输状态机。
-- Sample里用了DMA，但没进行初始化，这是因为在 `Target/Target-hobot-lite-freertos-mcu1/target/HorizonTask.c` 文件中已经完成了初始化。
+- SPI 只需要在 INIT 之后配置一次 `set_AsyncMode()`，不需要反复调用，反复调用会导致传输异常。
+- 当传输发生异常的时候，SPI 的状态机不会自动复位，需要手动调用 `Spi_Cancel()` 函数复位传输状态机。
+- Sample 里用了 DMA，但没进行初始化，这是因为在 `Target/Target-hobot-lite-freertos-mcu1/target/HorizonTask.c` 文件中已经完成了初始化。
 :::
 
 ### 单片选使用示例
 
-spi_test 命令用于测试SPI（Serial Peripheral Interface，串行外设接口）功能。该命令支持初始化和参数设置、显示当前参数以及执行SPI数据传输测试。
+spi_test 命令用于测试 SPI（Serial Peripheral Interface，串行外设接口）功能。该命令支持初始化和参数设置、显示当前参数以及执行 SPI 数据传输测试。
 
 **命令语法**
 ```bash
@@ -98,13 +98,13 @@ spi_test <operation> [bus_id] [sync_mode] [trans_mode]
 - operation: 指定要执行的操作。
     - 0: 初始化和参数设置。
     - 1: 显示当前设置的参数。
-    - 2: 执行SPI测试（异步或同步）。
-- bus_id (仅当 operation 为 0 时需要): 指定要使用的SPI总线。
+    - 2: 执行 SPI 测试（异步或同步）。
+- bus_id (仅当 operation 为 0 时需要): 指定要使用的 SPI 总线。
     - 取值范围: 2 到 6，分别对应 SPI2 到 SPI6。
-- sync_mode (仅当 operation 为 0 时需要): 指定SPI通信的同步模式。
+- sync_mode (仅当 operation 为 0 时需要): 指定 SPI 通信的同步模式。
     - 0: 异步模式 (async)
     - 1: 同步模式 (sync)
-- trans_mode (仅当 operation 为 0 时需要): 指定SPI数据传输的底层机制。
+- trans_mode (仅当 operation 为 0 时需要): 指定 SPI 数据传输的底层机制。
     - 0: 轮询模式 (polling)
     - 1: 中断模式 (interrupt)
 
@@ -112,7 +112,7 @@ spi_test <operation> [bus_id] [sync_mode] [trans_mode]
 应用层配置与底层配置应保持一致，否则会出现错误。
 :::
 
-以SPI3 为例，将SPI3的MISO和MOSI短接，运行以下命令，设置传输参数
+以 SPI3 为例，将 SPI3 的 MISO 和 MOSI 短接，运行以下命令，设置传输参数
 ```shell
 D-Robotics:/$ spi_test 0 3 0 0
 [055.578172 0]Init&&Parameter setting
@@ -165,7 +165,7 @@ TxChBuf0 (256 bytes):
 ```
 ### 双片选使用示例
 
-SpiTest_Mul_cs 命令用于测试SPI（Serial Peripheral Interface，串行外设接口）功能。
+SpiTest_Mul_cs 命令用于测试 SPI（Serial Peripheral Interface，串行外设接口）功能。
 
 使用方式和参数解析如下：
 ```shell
@@ -179,16 +179,16 @@ usag: SpiTest_Mul_cs Case_num Sequences Cs DataWidth DataLen Loop_times
 other: SpiTest 110  -- help
 ```
 - 参数解析：
-    - Case_num (argv[1]): 指定要执行的操作，支持5种模式，如使用中断异步传输， Case_num设置为4
-    - Sequences (argv[2]): 指定使用哪路spi， 如使用spi4，Sequences参数设置为4
-    - Cs (argv[3]): 表示使用哪路cs， 如使用cs0， Cs参数设置为0
-    - DataWidth (argv[4]): 表示传输数据位宽， 如位宽为8bit，DataWidth设置为8
-    - Datalen (argv[5]): 表示传输的数据量，如传输10组数据， Datalen设置为10
-    - Loop_times (argv[6]): 表示测试几次， 如测试5次， Loop_times设置为5
+    - Case_num (argv[1]): 指定要执行的操作，支持 5 种模式，如使用中断异步传输， Case_num 设置为 4
+    - Sequences (argv[2]): 指定使用哪路 spi， 如使用 spi4，Sequences 参数设置为 4
+    - Cs (argv[3]): 表示使用哪路 cs， 如使用 cs0， Cs 参数设置为 0
+    - DataWidth (argv[4]): 表示传输数据位宽， 如位宽为 8bit，DataWidth 设置为 8
+    - Datalen (argv[5]): 表示传输的数据量，如传输 10 组数据， Datalen 设置为 10
+    - Loop_times (argv[6]): 表示测试几次， 如测试 5 次， Loop_times 设置为 5
 - 举例说明：
-    - spi4，async interrupt传输，cs1，8bit数据宽度， 10组数据， 测试1次： SpiTest_Mul_cs 4 4 1 8 10 1
+    - spi4，async interrupt 传输，cs1，8bit 数据宽度， 10 组数据， 测试 1 次： SpiTest_Mul_cs 4 4 1 8 10 1
 
-将SPI4的MISO和MOSI短接，运行以下命令
+将 SPI4 的 MISO 和 MOSI 短接，运行以下命令
 ```shell
 Robotics:/$ SpiTest_Mul_cs 4 4 1 8 10 1
 [get_spi_status 98] [INFO]: SPI status: SPI_IDLE
@@ -208,7 +208,7 @@ RX | 00 01 02 03 04 05 06 07 08 09 __ __ __ __ __ __ __ __ __ __ __ __ __ __ __ 
 
 ### 配置文件说明{#spi_config}
 
-配置文件`Spi_PBcfg.c` 存放着SPI的驱动配置，其中`Spi_ConfigType`为顶层容器，它将所有配置信息（通道、作业、序列、硬件单元等）组织在一起，形成一个完整的、用于初始化 SPI 驱动程序的配置集。
+配置文件 `Spi_PBcfg.c` 存放着 SPI 的驱动配置，其中 `Spi_ConfigType` 为顶层容器，它将所有配置信息（通道、作业、序列、硬件单元等）组织在一起，形成一个完整的、用于初始化 SPI 驱动程序的配置集。
 
 ```c
 /**
@@ -236,21 +236,21 @@ typedef struct
 ```
 **成员解释**
 
-1. **SpiCoreUse**：指定哪个CPU核心可以使用这个SPI配置，单核系统保持原状即可
-2. **ChannelCfgArrayPtr**：指向一个包含所有Spi_ChannelCfg配置的数组。这个数组定义了系统中所有可用的SPI通道（Channel）的属性，如缓冲区类型（IB/EB）、帧大小、默认值、缓冲区指针等
-3. **JobCfgArrayPtr**：指向一个包含所有Spi_JobCfg配置的数组。这个数组定义了系统中所有可用的SPI作业（Job）的属性，如包含的通道列表、通知函数、优先级、关联的物理单元（HWUnit）等
-4. **SeqCfgArrayPtr**：指向一个包含所有Spi_SeqCfg配置的数组。这个数组定义了系统中所有可用的SPI序列（Sequence）的属性，如包含的作业列表、通知函数、是否可中断等
-5. **HwCfgPtr**：指向一个包含所有Spi_HwCfg配置的数组。这个数组定义了系统中所有外部设备（External Device）的硬件属性，主要是与通信相关的参数（如波特率、时钟极性、片选等）
-6. **PhyCfgPtr**：指向一个包含所有Spi_PhyCfgType配置的数组。这个数组定义了系统中所有物理SPI硬件单元（Physical SPI Unit, PhyUnit）的基本工作模式和特性（如主/从模式、DMA 使用、传输模式等）。
+1. **SpiCoreUse**：指定哪个 CPU 核心可以使用这个 SPI 配置，单核系统保持原状即可
+2. **ChannelCfgArrayPtr**：指向一个包含所有 Spi_ChannelCfg 配置的数组。这个数组定义了系统中所有可用的 SPI 通道（Channel）的属性，如缓冲区类型（IB/EB）、帧大小、默认值、缓冲区指针等
+3. **JobCfgArrayPtr**：指向一个包含所有 Spi_JobCfg 配置的数组。这个数组定义了系统中所有可用的 SPI 作业（Job）的属性，如包含的通道列表、通知函数、优先级、关联的物理单元（HWUnit）等
+4. **SeqCfgArrayPtr**：指向一个包含所有 Spi_SeqCfg 配置的数组。这个数组定义了系统中所有可用的 SPI 序列（Sequence）的属性，如包含的作业列表、通知函数、是否可中断等
+5. **HwCfgPtr**：指向一个包含所有 Spi_HwCfg 配置的数组。这个数组定义了系统中所有外部设备（External Device）的硬件属性，主要是与通信相关的参数（如波特率、时钟极性、片选等）
+6. **PhyCfgPtr**：指向一个包含所有 Spi_PhyCfgType 配置的数组。这个数组定义了系统中所有物理 SPI 硬件单元（Physical SPI Unit, PhyUnit）的基本工作模式和特性（如主/从模式、DMA 使用、传输模式等）。
 7. **SpiMaxChannel**: 配置中定义的通道总数。用于驱动程序内部数组的大小分配和边界检查
 8. **SpiMaxJob**：配置中定义的作业总数。用于驱动程序内部数组的大小分配和边界检查
 9. **SpiMaxSequence**：配置中定义的序列总数。用于驱动程序内部数组的大小分配和边界检查
-10. **SpiMaxHwNum**：配置中涉及的物理SPI硬件单元（PhyUnit）的数量。用于驱动程序内部数组的大小分配和边界检查
-11. **SpiErrorHwCfg**：用于配置SPI硬件错误的报告参数
+10. **SpiMaxHwNum**：配置中涉及的物理 SPI 硬件单元（PhyUnit）的数量。用于驱动程序内部数组的大小分配和边界检查
+11. **SpiErrorHwCfg**：用于配置 SPI 硬件错误的报告参数
 
 **成员之间的关联关系**
 
-应用程序通常通过调用 `Spi_AsyncTransmit()` 或 `Spi_SyncTransmit()` 并传入一个序列ID来启动传输，因此序列是用户直接交互的入口点，它与通道、作业、硬件配置和物理单元配置的简略实体关系如下：
+应用程序通常通过调用 `Spi_AsyncTransmit()` 或 `Spi_SyncTransmit()` 并传入一个序列 ID 来启动传输，因此序列是用户直接交互的入口点，它与通道、作业、硬件配置和物理单元配置的简略实体关系如下：
 
  ```mermaid
 erDiagram
@@ -286,11 +286,11 @@ erDiagram
 ```
 
 
-`SPI_HWUNIT` 和 `SPI_EXTERNAL_DEVICE` 都需要关联一个硬件实例（Instance），该实例决定了使用哪一个SPI接口进行通信。由于RDKS100平台共提供8个SPI 控制器，其中MAIN域包含2个（SPI0、SPI1），MCU域包含6个（SPI2 至 SPI7），因此MCU域中的 SPI 实际从 SPI2 开始编号。下表<font color='green'>**绿色**</font>字体部分展示了 SPI 序列配置（Spi SeqCfg）与对应硬件资源（Spi BusId、HWUnit、Instance）之间的映射关系。
+`SPI_HWUNIT` 和 `SPI_EXTERNAL_DEVICE` 都需要关联一个硬件实例（Instance），该实例决定了使用哪一个 SPI 接口进行通信。由于 RDK S100 平台共提供 8 个 SPI 控制器，其中 MAIN 域包含 2 个（SPI0、SPI1），MCU 域包含 6 个（SPI2 至 SPI7），因此 MCU 域中的 SPI 实际从 SPI2 开始编号。下表<font color='green'>**绿色**</font>字体部分展示了 SPI 序列配置（SPI SeqCfg）与对应硬件资源（SPI BusId、HWUnit、Instance）之间的映射关系。
 
 
 
-| **SPI SeqCfg** | <font color='green'>**Spi BusId**</font>  | <font color='green'>**HWUnit**</font>  | <font color='green'>**Instance**</font>  | **Spi Baudrate** | **Spi Cs** | **Frame size**|
+| **SPI SeqCfg** | <font color='green'>**SPI BusId**</font>  | <font color='green'>**HWUnit**</font>  | <font color='green'>**Instance**</font>  | **SPI Baudrate** | **SPI Cs** | **Frame size**|
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | SpiSequence_0 | <font color='green'>SPI2</font> | <font color='green'>CSIB0</font> | <font color='green'>0</font> | 2000000 | CS0 | 16 bit |
 | SpiSequence_1 | <font color='green'>SPI3</font> | <font color='green'>CSIB1</font> | <font color='green'>1</font> | 2000000 | CS0 | 16 bit |

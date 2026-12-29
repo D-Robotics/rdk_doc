@@ -13,7 +13,7 @@ The X3 chip has 4 UART ports: UART0, UART1, UART2, UART3
 
 ### Code Path
 
-```
+```text
 drivers/tty/serial/hobot_serial.c
 drivers/tty/serial/hobot_serial.h
 ```

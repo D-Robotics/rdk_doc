@@ -8,7 +8,7 @@ sidebar_position: 10
 The MIPI camera real-time detection example is a **Python interface** development code example located in `/app/pydev_demo/08_mipi_camera_sample`. It demonstrates how to use the onboard MIPI camera for real-time object detection. This example uses the YOLOv5x object detection model to perform real-time inference on the video stream captured by the MIPI camera, and displays the detection results via HDMI, outputting bounding box information.
 
 Included examples:
-```
+```bash
 root@ubuntu:/app/pydev_demo/08_mipi_camera_sample$ tree
 .
 ├── 01_mipi_camera_yolov5s.py
@@ -37,31 +37,31 @@ To view the real-time camera feed and visualization of detection results on a di
 
 :::
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_yolov5s_runing.jpg)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_yolov5s_runing.jpg)
 
 ### 02 Image Capture and Save Effect
 
 After running, multiple YUV format image files will be saved in the same directory as the script, with a default resolution of 1920x1080.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_dump.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_dump.png)
 
 ### 03 Image Scaling Effect
 
 After running, scaled YUV image files will be saved in the same directory as the script, with a default resolution of 640x360.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_scale.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_scale.png)
 
 ### 04 Image Cropping and Scaling Effect
 
 After running, cropped and scaled YUV image files (NV12 format) will be saved in the same directory as the script. By default, the center of the image is cropped and scaled. Adjusting the cropping position yields the following YUV image.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_crop_scale.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_crop_scale.png)
 
 ### 05 Real-time Streaming Effect
 
 After running, the camera feed is displayed in real-time on the HDMI screen (streaming test). Note that for the Desktop version, you need to first execute `sudo systemctl stop lightdm` to stop the desktop service.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_stream.gif)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_08_mipi_camera_stream.gif)
 
 ## Hardware Preparation
 
@@ -71,7 +71,7 @@ After running, the camera feed is displayed in real-time on the HDMI screen (str
 3. Connect the monitor and development board via an HDMI cable
 4. Connect the power cable and network cable
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_hw_connect.png)
 
 ## Quick Start
 
@@ -83,21 +83,21 @@ Python examples do not require compilation; they can be run directly:
 
 Running 01_mipi_camera_yolov5s.py:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 01_mipi_camera_yolov5s.py
 ```
 
 Running 02_mipi_camera_dump.py:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 02_mipi_camera_dump.py -f 30 -c 10 -w 1920 -h 1080
 ```
 
 Running 03_mipi_camera_scale.py:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 
 # This example requires input.yuv as input. Here we use output0.yuv from the previous example as input, execute the copy command
@@ -109,13 +109,13 @@ python 03_mipi_camera_scale.py -i input.yuv -o output_640x360.yuv -w 640 -h 360 
 
 Running 04_mipi_camera_crop_scale.py:
 
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 04_mipi_camera_crop_scale.py -i input.yuv -o output_640x480.yuv -w 640 -h 480 --iwidth 1920 --iheight 1080 -x 304 -y 304 --crop_w 896 --crop_h 592
 ```
 
 Running 05_mipi_camera_streamer.py:
-```
+```bash
 cd /app/pydev_demo/08_mipi_camera_sample
 python 05_mipi_camera_streamer.py -w 1920 -h 1080
 ```
@@ -192,7 +192,7 @@ This section describes the software architecture and workflow of the MIPI camera
 #### Real-time Object Detection Example Software Architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch1.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch1.png)
 </center>
 
 1. **Model Loading** - Load the model file using the `hbm_runtime` module
@@ -209,7 +209,7 @@ This section describes the software architecture and workflow of the MIPI camera
 #### Image Capture and Save Example Software Architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch2.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch2.png)
 </center>
 
 1. **Camera Initialization** - Initialize the MIPI camera
@@ -220,7 +220,7 @@ This section describes the software architecture and workflow of the MIPI camera
 #### Image Scaling Example Software Architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch3.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch3.png)
 </center>
 
 1. **Parameter Retrieval** - Parse command-line parameters to get input/output file paths and image dimensions
@@ -233,7 +233,7 @@ This section describes the software architecture and workflow of the MIPI camera
 #### Image Cropping and Scaling Example Software Architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch4.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch4.png)
 </center>
 
 1. **Parameter Retrieval** - Parse command-line parameters to get input/output file paths, image dimensions, and crop area coordinates
@@ -246,7 +246,7 @@ This section describes the software architecture and workflow of the MIPI camera
 #### Real-time Streaming Display Example Software Architecture
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch5.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_mipi_sample_software_arch5.png)
 </center>
 
 1. **Parameter Retrieval** - Parse command-line parameters to get display resolution
@@ -264,7 +264,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### Main Interfaces for Real-time Object Detection:
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow1.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow1.png)
 </center>
 
 1. `srcampy.Camera()`
@@ -359,7 +359,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### Main Interfaces for Image Capture and Save:
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow2.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow2.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -385,7 +385,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### Main Interfaces for Image Scaling:
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow3.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow3.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -419,7 +419,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### Main Interfaces for Image Cropping and Scaling:
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow4.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow4.png)
 </center>
 
 1. `libsrcampy.Camera()`
@@ -453,7 +453,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### Main Interfaces for Real-time Streaming Display:
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow5.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_10_01_flow5.png)
 </center>
 
 1. `libsrcampy.Display()`

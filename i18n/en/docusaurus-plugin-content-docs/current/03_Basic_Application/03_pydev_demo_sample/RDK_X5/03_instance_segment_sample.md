@@ -8,7 +8,7 @@ sidebar_position: 3
 The semantic segmentation examples are a set of **Python interface** development code examples located in `/app/pydev_demo/03_instance_segmentation_sample/`, used to demonstrate how to perform semantic segmentation tasks using the `hbm_runtime` module. These examples implement semantic segmentation functionality based on different neural network models.
 
 Included model examples:
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample$ tree -L 1
 .
 ├── 01_unetmobilenet
@@ -20,17 +20,17 @@ Both examples achieve semantic segmentation, but with different effects. Below a
 
 ### unetmobilenet Effect Demonstration
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_unetmobilenet.png)
 
 ### yolov11 Effect Demonstration
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_running_yolov11.png)
 
 ## Hardware Preparation
 
 ### Hardware Connection
 This example only requires the RDK development board itself, no additional peripheral connections are needed. Ensure the development board is properly powered and the system is booted.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## Quick Start
 
@@ -38,7 +38,7 @@ This example only requires the RDK development board itself, no additional perip
 
 Navigate to `/app/pydev_demo/03_instance_segmentation_sample/` to see the two example folders:
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 .
 ├── 01_unetmobilenet
@@ -56,7 +56,7 @@ root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample# tree
 ### Compilation and Execution
 Python examples do not require compilation; run them directly:
 
-```
+```bash
 cd /app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet
 python unet_mobilenet.py 
 
@@ -68,7 +68,7 @@ python ultralytics_yolo11_seg.py
 
 #### UNetMobileNet Execution Results
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/01_unetmobilenet# python unet_mobilenet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -92,7 +92,7 @@ unet_mobilenet_1024x2048_nv12:
 
 #### YOLOv11 Instance Segmentation Execution Results
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/03_instance_segmentation_sample/02_ultralytics_yolo11_seg# python ultralytics_yolo11_seg.py
 [BPU_PLAT]BPU Platform Version(1.3.6)! soc info(x5)
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -155,7 +155,7 @@ The semantic segmentation examples support command-line parameter configuration.
 This section describes the software architecture and workflow of the semantic segmentation examples, explaining the complete execution process from model loading to result output, helping to understand the overall code structure and data flow. Since the architecture of the two examples is roughly the same, a software architecture diagram is provided below:
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_software_arch.png)
 </center>
 
 1. **Model Loading** - Load the pre-compiled model file using the `hbm_runtime` module
@@ -172,7 +172,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### UNetMobileNet API Flow
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_unet_sample_api_flow.png)
 </center>
 
 <!-- <center>
@@ -218,7 +218,7 @@ This section lists the main API interfaces used in the example programs, describ
 #### YOLOv11 Instance Segmentation API Flow
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_03_instance_seg_yolo11_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

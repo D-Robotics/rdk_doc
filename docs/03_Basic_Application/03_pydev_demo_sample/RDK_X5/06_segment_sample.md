@@ -8,7 +8,7 @@ sidebar_position: 6
 分割示例是一组位于 `/app/pydev_demo/06_segment_sample/` 中的 **Python 接口** 开发代码示例，用于演示如何使用 `hbm_runtime` 模块进行分割任务。该示例使用 MobileNet-UNet 模型实现人、车辆、路面、路标等类别的分割。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample$ tree -L 1
 .
 └── 01_mobilenet_unet
@@ -17,14 +17,14 @@ root@ubuntu:/app/pydev_demo/06_segment_sample$ tree -L 1
 ## 效果展示
 示例会对图像进行像素级别的分类，使用不同颜色标识不同类别（人、车辆、路面、路标等），并将分割结果叠加在原图上。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_running_seg.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_running_seg.png)
 
 ## 硬件准备
 
 ### 硬件连接
 该示例只需要 RDK 开发板本身，无需额外的外设连接。确保开发板正常供电并启动系统。
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_01_hw_connect.png)
 
 ## 快速开始
 
@@ -32,7 +32,7 @@ root@ubuntu:/app/pydev_demo/06_segment_sample$ tree -L 1
 
 进入到 `/app/pydev_demo/06_segment_sample/` 位置，可以看到包含了语义分割示例文件夹：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample# tree
 .
 └── 01_mobilenet_unet
@@ -44,14 +44,14 @@ root@ubuntu:/app/pydev_demo/06_segment_sample# tree
 ### 编译以及运行
 Python 示例无需编译，直接运行即可。
 
-```
+```bash
 cd /app/pydev_demo/06_segment_sample/01_mobilenet_unet
 python mobilenet_unet.py
 ```
 
 ### 执行效果
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/06_segment_sample/01_mobilenet_unet# python mobilenet_unet.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -86,7 +86,7 @@ root@ubuntu:/app/pydev_demo/06_segment_sample/01_mobilenet_unet#
 | `--model-path` | BPU 量化模型路径（`.bin`） | str | `/app/model/basic/mobilenet_unet_1024x2048_nv12.bin` |
 | `--test-img` | 输入测试图像路径 | str | `segmentation.png` |
 | `--save-path` | 分割结果图像保存路径 | str | `segmentation_result.png` |
-| `--priority` | 推理优先级（0~255，255为最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 为最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 
 ### 软件架构说明
@@ -94,7 +94,7 @@ root@ubuntu:/app/pydev_demo/06_segment_sample/01_mobilenet_unet#
 本部分介绍语义分割示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_software_arch.png)
 </center>
 
 1. **模型加载** - 使用 `hbm_runtime` 模块加载模型文件
@@ -106,10 +106,10 @@ root@ubuntu:/app/pydev_demo/06_segment_sample/01_mobilenet_unet#
 
 ### API 流程说明
 
-本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中，`np.` 开头的是 Numpy 库的通用接口，其余的为地瓜自定义的接口。
+本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中，`np.` 开头的是 Numpy 库的通用接口，其余的为 D-Robotics 自定义的接口。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_06_seg_sample_api_flow.png)
 </center>
 
 1. `hbm_runtime.HB_HBMRuntime(model_path)`

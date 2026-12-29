@@ -14,7 +14,7 @@ sidebar_position: 1
 
 ## Flashing Modes
 
-The full system image flashing process supports two modes: dfu-fastboot and fastboot. These can be selected in the `Download Mode` option on the Xburn tool interface. The differences between the two modes are as follows:
+The full system image flashing process supports two modes: dfu-fastboot and fastboot. These can be selected in the `Download Mode` option on the XBurn tool interface. The differences between the two modes are as follows:
 
 | Download Mode   | Connection Type | <center>Scenario</center> | <center>Notes</center> |
 | :-------------: | :-------------: | :-----------------------: | :---------------------: |
@@ -23,7 +23,7 @@ The full system image flashing process supports two modes: dfu-fastboot and fast
 
 ## Flashing Tool
 
-The RDK S100 development kit can use the PC-side tool Xburn to flash the Ubuntu system.
+The RDK S100 development kit can use the PC-side tool XBurn to flash the Ubuntu system.
 
 - Supported Platforms: Windows, macOS, Linux
 - Can perform the following firmware update operations:
@@ -37,7 +37,7 @@ The RDK S100 development kit can use the PC-side tool Xburn to flash the Ubuntu 
 
 1.  **Product Type:** Please select the product type corresponding to the device you want to flash.
 
-    - Each product type corresponds to a specific hardware model or configuration (e.g., X5, RDKS100, etc.).
+    - Each product type corresponds to a specific hardware model or configuration (e.g., X5, RDK S100, etc.).
     - Ensure you select the option matching your device's actual model to guarantee firmware compatibility and avoid flashing failures.
 
 2.  **Connection Type:** Please select the communication method between the device and the host computer. It supports Serial Port, USB, and Ethernet.
@@ -48,7 +48,7 @@ The RDK S100 development kit can use the PC-side tool Xburn to flash the Ubuntu 
 
 3.  **Download Mode:** Based on the selected device's connection type, the system will automatically match the applicable download mode. Common download modes are as follows:
 
-    - **fastboot (Recommended):**
+    - **Fastboot (Recommended):**
         - Connection Type: USB
         - Suitable for non-blank board devices, enabling fast flashing. This is the fastest method.
     - **dfu_fastboot (Blank Board Flashing):**

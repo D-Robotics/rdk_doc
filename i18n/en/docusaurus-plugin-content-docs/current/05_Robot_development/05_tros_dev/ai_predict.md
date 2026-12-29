@@ -908,7 +908,7 @@ Summary: 1 package finished [33.4s]
 
 Specific error message:
 
-```
+```bash
 # colcon build --packages-select cpp_dnn_demo
 Starting >>> cpp_dnn_demo
 --- stderr: cpp_dnn_demo                         
@@ -939,7 +939,7 @@ Summary: 0 packages finished [3.44s]
 
 This indicates that the ROS2 environment has not been configured properly. Verify your environment setup by entering the `ros2` command in the terminal:
 
-```
+```bash
 # ros2
 
 -bash: ros2: command not found
@@ -947,7 +947,7 @@ This indicates that the ROS2 environment has not been configured properly. Verif
 
 If you receive a "command not found" error, the ROS2 environment hasn't been set up correctly. Check whether the command `source /opt/tros/setup.bash` was executed successfully. A successful setup yields output similar to:
 
-```
+```bash
 # ros2
 
 usage: ros2 [-h] Call `ros2 <command> -h` for more detailed usage. ...
@@ -962,7 +962,7 @@ optional arguments:
 
 Specific error message:
 
-```
+```bash
 colcon build --packages-select cpp_dnn_demo
 Starting >>> cpp_dnn_demo
 [Processing: cpp_dnn_demo]
@@ -1442,7 +1442,7 @@ ros2 topic echo /hobot_hand_detection
 
 Output:
 
-```
+```yaml
 header:
   stamp:
     sec: 1660034025
@@ -1498,7 +1498,7 @@ ros2 topic echo /hobot_hand_lmk_detection
 
 Output:
 
-```
+```yaml
 header:
   stamp:
     sec: 1660034025

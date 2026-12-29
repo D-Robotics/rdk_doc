@@ -17,7 +17,7 @@ This section addresses frequently asked questions related to video codec, audio 
     * **Solution:**
         * If you use `ffmpeg` to stream from a video file (such as `.mp4`, `.avi`), add the `-bsf:v h264_mp4toannexb` (H.264 Bitstream Filter: MP4 to Annex B) option to your command (note: in newer ffmpeg versions, `-vbsf` is replaced by `-bsf:v`). This filter will automatically add `PPS` and `SPS` information to the stream.
             **Example `ffmpeg` streaming command:**
-            ```
+            ```text
             ffmpeg -re -stream_loop -1 -i xxx.mp4 -c:v copy -bsf:v h264_mp4toannexb -f rtsp rtsp://192.168.1.195:8554/h264_stream
             ```
             (Replace `xxx.mp4` with your video file name and `rtsp://192.168.1.195:8554/h264_stream` with your actual RTSP server address.)

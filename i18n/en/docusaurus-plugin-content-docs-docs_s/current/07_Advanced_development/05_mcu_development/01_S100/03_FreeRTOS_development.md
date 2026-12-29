@@ -369,7 +369,7 @@ Currently used interrupts on MCU0:
 
 ## Guide to Adding Compilation Directories
 ### Brief Introduction to SCons
-Currently, the RDK-S100 MCU only supports building for s100_sip_B, and uses SCons instead of Makefile for compilation.
+Currently, the RDK S100 MCU only supports building for s100_sip_B, and uses SCons instead of Makefile for compilation.
 
 SCons works similarly to Makefile: each directory contains an SConscript file (analogous to a Makefile), and a top-level SConstruct file controls the overall build process.  
 For example, the MCU1 image is controlled by SConstruct_Lite_FRtos_S100_sip_B.
@@ -386,7 +386,7 @@ For example, the MCU1 image is controlled by SConstruct_Lite_FRtos_S100_sip_B.
 ## Introduction to MCU FreeRTOS System
 The MCU system includes several key functionalities, as illustrated below:
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/FreeRTOS_development/freertos_system-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/FreeRTOS_development/freertos_system-en.jpg)
 
 The diagram shows the relative task priorities of each function and the calling sequence within the same task. When integrating, customers must maintain the relative priorities, assigned core, and calling order within each task. Descriptions and important notes for each function are provided below:
 
@@ -420,7 +420,7 @@ There are two mainstream startup approaches for FreeRTOS:
 1. In the main function, perform hardware initialization, RTOS system initialization, and create all tasks before finally starting the RTOS scheduler to begin multitasking.  
 2. In the main function, initialize hardware and the RTOS system first, then create a single startup task and start the scheduler. Within this startup task, create all application tasks. Once all tasks are successfully created, the startup task deletes itself.  
 
-Neither approach is inherently superior; RDK-S100 adopts the first method.
+Neither approach is inherently superior; RDK S100 adopts the first method.
 
 ### FreeRTOS Task Creation  
 Task creation is located in `/mcu/Target/Target-hobot-lite-freertos-mcu1/target/FreeRtosOsHal/Task_Hal.c`. Example:
@@ -520,8 +520,8 @@ Like `heap_2.c`, `heap_4.c` uses a best-fit algorithm but also includes a coales
 #### heap_5.c  
 `heap_5.c` uses the same best-fit and coalescing algorithms as `heap_4.c` but supports memory heaps spanning multiple non-contiguous memory regions (e.g., internal RAM and external SDRAM). This scheme is more complex and slightly less real-time efficient than `heap_4.c`.
 
-#### RDK-S100 Memory Scheme  
-RDK-S100 uses `heap_4.c`, which combines best-fit allocation and coalescing. It supports allocation and deallocation of arbitrary-sized memory blocks, minimizes fragmentation, covers all real-time system scenarios, and offers good real-time performance.
+#### RDK S100 Memory Scheme  
+RDK S100 uses `heap_4.c`, which combines best-fit allocation and coalescing. It supports allocation and deallocation of arbitrary-sized memory blocks, minimizes fragmentation, covers all real-time system scenarios, and offers good real-time performance.
 
 ## LOG Area Adjustment  
 ### MCU1 Area Adjustment  

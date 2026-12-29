@@ -14,7 +14,7 @@ When testing the performance of a real-time kernel, a commonly used tool is `rt-
 
 If `rt-tests` is not yet installed, use the following commands to install it:
 
-```
+```bash
 sudo apt update
 sudo apt install rt-tests
 ```
@@ -23,7 +23,7 @@ sudo apt install rt-tests
 
 `cyclictest` is a commonly used test within `rt-tests` for evaluating a system's timing behavior and response latency. Execute the following command to run the `cyclictest`:
 
-```
+```bash
 sudo cyclictest -l50000000 -m -S -p90 -i200 -h400
 ```
 

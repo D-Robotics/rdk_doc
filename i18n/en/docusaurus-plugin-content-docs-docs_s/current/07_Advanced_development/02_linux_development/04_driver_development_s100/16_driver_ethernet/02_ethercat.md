@@ -1,16 +1,19 @@
 ---
 sidebar_position: 2
 ---
+
+# EtherCAT
+
 ## EtherCAT Usage Guide
 :::warning
 <font color="red">**Note:**</font> The EtherCAT protocol is mutually exclusive with the Ethernet protocol and **cannot coexist**.
 :::
 1. Start the EtherCAT service:
-    ```
+    ```bash
     systemctl start ethercat.service
     ```
 2. Use user-space commands to check the master:
-    ```
+    ```bash
     sudo ethercat master
     # Sample output:
     sunrise@ubuntu:~$ sudo ethercat master
@@ -48,7 +51,7 @@ sidebar_position: 2
       Application time:  0
     ```
 3. Configure IgH service to start automatically at boot:
-   ```
+   ```bash
    sudo cp script/ethercat.service /lib/systemd/system/
    sudo systemctl enable ethercat
    ```
@@ -107,7 +110,7 @@ Host-side builds support two methods:
    sudo make modules_install
    ```
 3. Edit `/usr/local/etc/ethercat.conf` and add the following:
-   ```
+   ```text
    MASTER0_DEVICE="eth0" // Device or MAC
    DEVICE_MODULES="generic"
    ```

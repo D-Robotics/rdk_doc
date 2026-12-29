@@ -9,7 +9,7 @@ MIPI 摄像头示例是一个位于 `/app/pydev_demo/03_mipi_camera_sample` 中�
 
 ## 效果展示
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_runing.png)
 
 ## 硬件准备
 
@@ -19,7 +19,7 @@ MIPI 摄像头示例是一个位于 `/app/pydev_demo/03_mipi_camera_sample` 中�
 3. 通过 HDMI 线连接显示器和开发板
 4. 连接电源线和网线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_hw_connect.png)
 
 ## 快速开始
 
@@ -62,13 +62,13 @@ MIPI 摄像头示例的软件架构包含以下几个核心部分：
 - 计算并打印 FPS
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_software_arch.png)
 </center>
 
 ### API 流程说明
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_03_mipi_camera_sample_api_flow.png)
 </center>
 
 ### FAQ

@@ -34,25 +34,25 @@ There are multiple ways to add auto-start programs in Ubuntu. This section provi
 
 2. Make the startup script executable
 
-   ```
+   ```bash
    sudo chmod +x /etc/init.d/your_script_name
    ```
 
 3. Use the `update-rc.d` command to add the script to the system's startup items
 
-   ```
+   ```bash
    sudo update-rc.d your_script_name defaults
    ```
 
 4. Enable auto-start using the `systemctl` command
 
-   ```
+   ```bash
    sudo systemctl enable your_script_name
    ```
 
 5. Reboot the development board to verify that the auto-start service runs correctly
 
-    ```
+    ```bash
     root@ubuntu:~# systemctl status your_script_name.service 
     ● your_script_name.service - LSB: Start your_service_name at boot time
         Loaded: loaded (/etc/init.d/your_script_name; generated)

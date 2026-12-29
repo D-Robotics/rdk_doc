@@ -8,7 +8,7 @@ The **rdkos_info command** is used to collect, in one go, software and hardware 
 
 ## Syntax
 
-```
+```bash
 sudo rdkos_info [options]
 ```
 
@@ -26,13 +26,13 @@ All options are optional. If run without any options, `rdkos_info` defaults to t
 
 Default usage:
 
-```
+```bash
 sudo rdkos_info
 ```
 
 Partial output is shown below:
 
-```
+```bash
 sunrise@ubuntu:/root$ sudo rdkos_info
 ================ RDK System Information Collection ================
 

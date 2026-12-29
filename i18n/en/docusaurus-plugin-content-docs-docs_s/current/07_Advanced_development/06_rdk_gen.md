@@ -129,7 +129,7 @@ For example, if you create a new config `new-desktop.conf`, place it in `samplef
 `sudo ./make_ubuntu_samplefs.sh build new-desktop.conf`
 
 Build workflow diagram:
-![samplefs_flowchart](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/06_rdk_gen/samplefs_flowchart-en.jpg)
+![samplefs_flowchart](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/06_rdk_gen/samplefs_flowchart-en.jpg)
 
 #### Methods for Trimming/Customizing the Root Filesystem
 :::info Tip
@@ -203,7 +203,7 @@ hobot-camera/
 
 ### Build Process Overview
 For full details, refer to the `mk_debs.sh` script implementation. Simplified workflow:
-![mk_debs_flowchart](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/06_rdk_gen/mk_debs_flowchart-en.jpg)
+![mk_debs_flowchart](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/06_rdk_gen/mk_debs_flowchart-en.jpg)
 
 ### Custom Deb Package Creation Guide
 1. Create a new directory under `source/` named after your package (e.g., `new_package`).

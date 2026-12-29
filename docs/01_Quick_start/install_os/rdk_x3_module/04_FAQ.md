@@ -19,4 +19,4 @@ sidebar_position: 4
 
 - **<font color='Blue'>USB Host 接口无反应</font>** ：请确保开发板 Micro USB 接口没有接入数据线。
 
-- **<font color='Blue'>使用中热插拔存储卡</font>** ：开发板不支持热插拔 Micro SD 存储卡，如发生误操作请重启开发板。
+- **<font color='Blue'>使用中热插拔存储卡</font>** ：开发板不支持热插拔 Micro SD 卡，如发生误操作请重启开发板。

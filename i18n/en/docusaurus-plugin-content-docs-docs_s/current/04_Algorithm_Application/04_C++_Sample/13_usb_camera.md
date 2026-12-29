@@ -13,7 +13,7 @@ A real-time inference example of Ultralytics YOLOv5x based on the BPU, supportin
 
 - **Camera Capture**
 
-    Automatically scan devices under `/dev/video*`, open the first available USB camera, and configure it to use MJPEG encoding, 1080p resolution, and 30 FPS.
+    Automatically scan devices under `/dev/video*`, open the first available USB camera, and configure it to use MJPEG encoding, 1080p resolution, and 30 fps.
 
 - **Image Preprocessing**
 

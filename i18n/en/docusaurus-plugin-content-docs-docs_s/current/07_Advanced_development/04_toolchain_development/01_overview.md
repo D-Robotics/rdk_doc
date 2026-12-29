@@ -22,14 +22,14 @@ wget https://d-robotics-aitoolchain.oss-cn-beijing.aliyuncs.com/oe/3.7.0/oe-pack
 ### OE User Manual
 
 **Online Reading URL:**
-👉 [https://toolchain.d-robotics.cc/](https://toolchain.d-robotics.cc/)
+[https://toolchain.d-robotics.cc/](https://toolchain.d-robotics.cc/)
 
 **Download URL:**
 <!-- ```bash
 wget -c ftp://oeftp@sdk.d-robotics.cc/oe_v3.2.0/s100-3.2.0-oe-doc.zip --ftp-password=Oeftp~123$%
 ```   -->
 
-👉 [OE User Manual Version 3.7.0 Download](https://archive.d-robotics.cc/toolchain/oe-doc-3.7.0-s100-s600.zip)
+[OE User Manual Version 3.7.0 Download](https://archive.d-robotics.cc/toolchain/oe-doc-3.7.0-s100-s600.zip)
 
 ## Docker Images
 

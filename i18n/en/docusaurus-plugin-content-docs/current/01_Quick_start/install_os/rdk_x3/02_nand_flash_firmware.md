@@ -4,11 +4,11 @@ sidebar_position: 2
 
 # 1.2.1.2 Bootloader (NAND) firmware flashing
 
-Bootloader flashing writes low-level firmware (e.g. Miniboot, U-Boot) to the on-board **NAND Flash**. It handles power-on init and loading the OS. Do this when the board will not boot, the bootloader is corrupted, or you need to update the boot stack—this controls whether the device **can boot at all**.
+Bootloader flashing writes low-level firmware (e.g. miniboot, U-Boot) to the on-board **NAND Flash**. It handles power-on init and loading the OS. Do this when the board will not boot, the Bootloader is corrupted, or you need to update the boot stack—this controls whether the device **can boot at all**.
 
 :::warning About NAND firmware
 
-- The minimal RDK system in NAND includes Bootloader (Miniboot, U-Boot) and related components.
+- The minimal RDK system in NAND includes Bootloader (miniboot, U-Boot) and related components.
 - Boards ship with matching NAND firmware preinstalled.
 - **Do not downgrade** to older firmware; that can brick the device.
 - If the device does not boot, reflash the NAND firmware.
@@ -17,7 +17,7 @@ Bootloader flashing writes low-level firmware (e.g. Miniboot, U-Boot) to the on-
 
 ## Flashing tool
 
-RDK X3 bootloader flashing on a PC uses **hbupdate**.
+RDK X3 Bootloader flashing on a PC uses **hbupdate**.
 
 ### hbupdate
 
@@ -45,7 +45,7 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 2. Double-click the `.exe` to launch hbupdate.
 
   <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_exe.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_exe.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -54,7 +54,7 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 [[Click here]](https://archive.d-robotics.cc/downloads/miniboot/rdk_x3/) and download the `.img` file that matches your product capacity.
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/miniboot_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/miniboot_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -65,7 +65,7 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 1. **Serial**: Connect dupont wires to connector **3** on the board and a USB–serial adapter to the PC. Verify wiring.
 
   <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_hardware_connection.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_hardware_connection.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
   />
 
@@ -74,7 +74,7 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 3. After installation, Device Manager should list the serial port.
 
     <img 
-            src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/usb_serial.png" 
+            src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/usb_serial.png" 
             style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -93,11 +93,11 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
     | Stop bits | 1 |
     | Flow control | None |
     <img 
-              src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/serial_parameter.png" 
+              src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/serial_parameter.png" 
               style={{ width: '100%', height: 'auto', align:'center'}}
       />
 
-6. Power on the board and **hold Space** to stop autoboot and enter U-Boot. Type `fastboot 0` to enter fastboot mode.
+6. Power on the board and **hold Space** to stop autoboot and enter U-Boot. Type `fastboot 0` to enter Fastboot mode.
 
     ```bash
     U-Boot 2022.10-gca2c6582a0 (Mar 13 2024 - 19:04:15 +0800)
@@ -111,7 +111,7 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 7. **If the driver is missing**, Device Manager may show an unknown **USB download gadget** device.
 
     <img 
-              src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/download_gadget.png" 
+              src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/download_gadget.png" 
               style={{ width: '100%', height: 'auto', align:'center'}}
       />
 
@@ -123,14 +123,14 @@ RDK X3 bootloader flashing on a PC uses **hbupdate**.
 2. In the extracted folder, run `5-runasadmin_register-CA-cer.cmd` **as Administrator** to register the driver.
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/usb_driver_administrator.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/usb_driver_administrator.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
-3. After installation, Device Manager should show a fastboot **Android Device**.
+3. After installation, Device Manager should show a Fastboot **Android Device**.
 
     <img
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/Android_device.png"
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3_module/Android_device.png"
       style={{ width: '100%', height: 'auto', align: 'center' }}
     />
 
@@ -148,21 +148,21 @@ Run `hbupdate.exe` and follow the steps below.
     - **RDK_X3_MD_4GB**: RDK X3 Module, 4GB RAM.
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_boardname.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_boardname.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 2. Click **Browse** and select the image to flash (required).
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_select_image.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_select_image.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 3. Click **Start** to begin:
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_start.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_start.png" 
       style={{ width: '80%', height: 'auto', align:'center'}}
     />
 
@@ -173,13 +173,13 @@ Run `hbupdate.exe` and follow the steps below.
 - On success:
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_success.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_success.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 - On failure, you may see the message below—confirm **Android Device** appears in Device Manager:
 
     <img 
-      src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_fail.png" 
+      src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x3/hbupdate_fail.png" 
       style={{ width: '100%', height: 'auto', align:'center'}}
     />

@@ -13,7 +13,7 @@ The system version should be no lower than `2.1.0`.
 
 :::info 📋 Please Complete System Installation Before Configuration
 
-Please complete system installation before configuration. For system image downloads, refer to: [Download Resources Summary](./download)
+Please complete system installation before configuration. For system image downloads, refer to: [Download Resources Summary](./download.md)
 
 :::
 
@@ -72,7 +72,7 @@ Execute the `sudo srpi-config` command to enter the configuration menu. Select I
 
 </Tabs>
 
-Please refer to [Remote Login - SSH Login](./remote_login#ssh) for how to use SSH.
+Please refer to [Remote Login - SSH Login](./remote_login.md#ssh) for how to use SSH.
 
 ## Enable VNC Service
 
@@ -92,7 +92,7 @@ Select Interface Options -> VNC, and follow the prompts to enable or disable the
 </TabItem>
 </Tabs>
 
-Please refer to [Remote Login - VNC Login](./remote_login#vnc-login) for how to use VNC.
+Please refer to [Remote Login - VNC Login](./remote_login.md#vnc-login) for how to use VNC.
 
 ## Set Login Mode
 

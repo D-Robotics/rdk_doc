@@ -2,15 +2,15 @@
 sidebar_position: 3
 ---
 
-# Decoder对象
+# Decoder 对象 {#decoder对象}
 
-Decoder对象实现了对视频数据的解码功能，包含了`decode`、`send_frame`、`get_frame`、`close`等几种方法，详细说明如下：
+Decoder 对象实现了对视频数据的解码功能，包含了 `decode`、`send_frame`、`get_frame`、`close` 等几种方法，详细说明如下：
 
 ## decode
 
 <font color='Blue'>【功能描述】</font>
 
-使能decode解码模块，并对视频文件进行解码
+使能 decode 解码模块，并对视频文件进行解码
 
 <font color='Blue'>【函数声明】</font>  
 
@@ -23,9 +23,9 @@ Decoder.decode(decode_type, [width, height], file)
 | 参数名称  | 描述           | 取值范围                    |
 | --------- | --------------- | ------------------- |
 | file      | 需要解码的文件名     |       无       |
-| decode_type | 视频解码类型  | 范围2~3，分别对应、`H265`、`MJPEG` |
-| width     | 输入解码模块的图像宽度      | 不超过4096              |
-| height    | 输入解码模块的图像高度      | 不超过4096              |
+| decode_type | 视频解码类型  | 范围 2~3，分别对应、`H265`、`MJPEG` |
+| width     | 输入解码模块的图像宽度      | 不超过 4096              |
+| height    | 输入解码模块的图像高度      | 不超过 4096              |
 
 <font color='Blue'>【使用方法】</font> 
 
@@ -39,7 +39,7 @@ ret = dec.decode(2,[ 1920, 1080],"encode.h265")
 
  <font color='Blue'>【返回值】</font>  
 
-返回值为2个成员的`list`数据
+返回值为 2 个成员的 `list` 数据
 
 | 返回值                | 定义描述      |
 | ---------------- | ----------- |
@@ -86,7 +86,7 @@ img = dec.get_img()
 
 <font color='Blue'>【注意事项】</font>
 
-该接口需要在调用`Decoder.decode()`创建解码通道后使用
+该接口需要在调用 `Decoder.decode()` 创建解码通道后使用
 
 <font color='Blue'>【参考代码】</font>
 
@@ -140,7 +140,7 @@ Decoder.set_img(img)
 | 参数名称 | 定义描述         | 取值范围 |
 | -------- | ------------- | --- | 
 | img      | 需要解码的单帧数据 | 无 |
-| chn      | 解码器通道号      | 范围0~31 |
+| chn      | 解码器通道号      | 范围 0~31 |
 | eos      | 解码数据是否结束   | 0：未结束，1：结束 |
 
 <font color='Blue'>【使用方法】</font> 
@@ -156,7 +156,7 @@ Decoder.set_img(img)
 
 <font color='Blue'>【注意事项】</font> 
 
-该接口需要在调用`Decoder.decode()`创建解码通道后使用，且解码通道创建时入参`file`置空
+该接口需要在调用 `Decoder.decode()` 创建解码通道后使用，且解码通道创建时入参 `file` 置空
 
 <font color='Blue'>【参考代码】</font>  
 
@@ -235,7 +235,7 @@ Decoder.close()
 
 <font color='Blue'>【注意事项】</font>
 
-退出程序时需要调用`close`接口以释放资源。
+退出程序时需要调用 `close` 接口以释放资源。
 
 <font color='Blue'>【参考代码】</font>
 

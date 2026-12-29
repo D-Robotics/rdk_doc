@@ -25,7 +25,7 @@ RDK uses the configuration file `config.txt` to set system configurations during
 
 If `dtdebug` is non-zero, it will output configuration logs during the device tree configuration process in the `uboot` stage.`dtdebug` must be configured before `dtoverlay`.
 
-```
+```text
 dtdebug=1
 ```
 
@@ -63,7 +63,7 @@ ion=ion_cma_size=0x08000000
 
 ### dtparam
 
-Supports enabling and disabling buses such as uart, i2c, spi, i2s, etc.
+Supports enabling and disabling buses such as UART, I2C, SPI, i2s, etc.
 
 Currently supported options:   
 [RDK X3]: uart3, spi0, spi1, spi2, i2c0, i2c1, i2c2, i2c3, i2c4, i2c5, i2s0, i2s1
@@ -87,13 +87,13 @@ The RDK X5 needs to pay attention to the pin multiplexing relationship. When all
 
 For example, to disable uart3:
 
-```
+```text
 dtparam=uart3=off
 ```
 
 For example, to enable i2c5:
 
-```
+```text
 dtparam=i2c5=on
 ```
 
@@ -105,7 +105,7 @@ When set to 1, enables overclocking. For RDK v1.x, the maximum frequency is incr
 
 By default, overclocking is disabled. Set `arm_boost` to `1` to enable, for example:
 
-```
+```text
 arm_boost=1
 ```
 
@@ -115,7 +115,7 @@ The scheduling method for CPU frequency. Various options like `conservative`, `o
 
 For example, setting the CPU to run in performance mode:
 
-```
+```text
 governor=performance
 ```
 
@@ -127,7 +127,7 @@ When `governor` is set to `userspace`, this option allows the CPU to run at a fi
 
 For example, setting the CPU to run at 1GHz:
 
-```
+```text
 governor=userspace
 frequency=1000000
 ```
@@ -153,7 +153,7 @@ The scheduling method for CPU frequency can be selected from `conservative ondem
 
 For example, to set the `CPU` to run in performance mode:
 
-```
+```text
 governor=performance
 ```
 
@@ -163,14 +163,14 @@ When the `governor` is set to `userspace`, this option can be used to set the `C
 
 For example, to set the `CPU` to run at a reduced frequency of `1.2GHz`:  
 
-```
+```text
 governor=userspace
 frequency=1200000
 ```
 
 ## IO Initialization
 
-### gpio
+### GPIO
 
 Supports configuring IO functionality, including multiplexing, input/output modes, high/low output levels, and pull-up/pull-down modes.
 
@@ -191,7 +191,7 @@ pn/np - No pull                        No pull-up or pull-down
 
 Configure `GPIO5` and `GPIO6` on `40Pin` as IO mode:
 
-```
+```text
 gpio=5=f3
 gpio=6=f3
 # For consecutive pins, you can also configure them in the following way
@@ -200,21 +200,21 @@ gpio=5-6=f3
 
 Configure `GPIO5` on `40Pin` as input mode:
 
-```
+```text
 gpio=5=f3
 gpio=5=ip
 ```
 
 Configure `GPIO6` on `40Pin` as output mode and drive low level:
 
-```
+```text
 gpio=6=f3
 gpio=6=op,dl
 ```
 
 Configure `GPIO6` on `40Pin` as output mode, drive high level and set pull up:
 
-```
+```text
 gpio=6=f3
 gpio=6=op,dl,pu
 ```
@@ -227,7 +227,7 @@ The temperature point at which the system CPU and BPU will throttle. When the te
 
 For example, set the downclock temperature to `86℃`：
 
-```
+```text
 throttling_temp=86000
 ```
 
@@ -237,7 +237,7 @@ Shutdown temperature point of the system. If the temperature exceeds this point,
 
 For example, set the shutdown temperature to  `112℃`：
 
-```
+```text
 shutdown_temp=112000
 ```
 
@@ -272,7 +272,7 @@ Only RDK Module supports this configuration.
 
 For example, to configure the 40-pin of the `RDK Module` to work in `3v3` voltage mode, the following example uses `[rdkmd]` as the filtering item:
 
-```
+```bash
 # Voltage domain configuration for 40 Pin, 3.3V or 1.8V, defualt 3.3V
 # Only RDK Module supported
 [rdkmd]

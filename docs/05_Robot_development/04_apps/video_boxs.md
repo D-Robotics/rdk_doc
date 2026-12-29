@@ -11,11 +11,11 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-智能盒子App功能为实现IPC视频流输入后智能分析，App由RTSP视频流、视频解码、人体人脸检测、图像编码、Web展示端组成，流程如下图：
+智能盒子 App 功能为实现 IPC 视频流输入后智能分析，App 由 RTSP 视频流、视频解码、人体人脸检测、图像编码、Web 展示端组成，流程如下图：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/video_boxs/video_boxs_workflow.jpg)
 
-对应实际的客户应用中显示部分由客户的业务系统完成，智能盒子的主要功能由RTSP视频流、视频解码、人体人脸检测，智能结果和图像发布给客户的业务系统，流程如下图：
+对应实际的客户应用中显示部分由客户的业务系统完成，智能盒子的主要功能由 RTSP 视频流、视频解码、人体人脸检测，智能结果和图像发布给客户的业务系统，流程如下图：
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/video_boxs/video_boxs_workflow2.jpg)
 
 代码仓库： (https://github.com/D-Robotics/hobot_rtsp_client.git)
@@ -31,13 +31,13 @@ import TabItem from '@theme/TabItem';
 ## 准备工作
 
 
-1. RDK已烧录好Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 22.04 系统镜像。
 
-2. RDK安装TogetheROS.Bot参照[5.1.2 apt安装与升级](../01_quick_start/install_tros.md)。
+2. RDK 安装TogetheROS.Bot参照 [5.1.2 apt 安装与升级](../01_quick_start/install_tros.md)。
 
-3. 准备支持传输H264/H265码流RTSP协议的IPC设备，并且配置同一网段的IP地址。
+3. 准备支持传输 H264/H265 码流 RTSP 协议的 IPC 设备，并且配置同一网段的 IP 地址。
 
-4. 和RDK在同一网段（有线或者连接同一无线网，IP地址前三段[192.168.1.x]需保持一致）的PC.
+4. 和 RDK 在同一网段（有线或者连接同一无线网，IP 地址前三段[192.168.1.x]需保持一致）的 PC.
 
 5. 系统配置成性能模式
 
@@ -45,14 +45,14 @@ import TabItem from '@theme/TabItem';
 sudo bash -c "echo performance > /sys/devices/system/cpu/cpufreq/policy0/scaling_governor"
 ```
 
-6. 启动多路时，ion_size配置成1G，请参考[srpi-config配置](https://developer.d-robotics.cc/rdk_doc/System_configuration/srpi-config)
+6. 启动多路时，ion_size 配置成 1G，请参考 [srpi-config 配置](https://developer.d-robotics.cc/rdk_doc/System_configuration/srpi-config)
 
 
 ## 使用介绍
 
 ### 多路启动的方法
 
-channle 1（终端1）:
+channle 1（终端 1）:
 
 <Tabs groupId="tros-distro">
 <TabItem value="humble" label="Humble">
@@ -75,7 +75,7 @@ ros2 launch hobot_rtsp_client hobot_rtsp_client_ai_websocket_plugin.launch.py ho
 
 </Tabs>
 
-channle 2（终端2）:
+channle 2（终端 2）:
 
 <Tabs groupId="tros-distro">
 <TabItem value="humble" label="Humble">
@@ -101,16 +101,16 @@ ros2 launch hobot_rtsp_client hobot_rtsp_client_ai_websocket_plugin.launch.py ho
 ...
 
 **注意**
-1. 不同的channel设置不同的ROS_DOMAIN_ID和websocket_channel。
-2. 上述展示2个通道的方法，依据相关的方法启动其他通道3~8等。
-3. launch脚本带"_plugin"，将以component模式启动；如hobot_rtsp_client_ai_websocket_plugin.launch.py和hobot_rtsp_client_ai_plugin.launch.py
-4. launch脚本带"_websocket"，可以实现web的浏览；如hobot_rtsp_client_ai_websocket_plugin.launch.py和hobot_rtsp_client_ai_websocket.launch.py
-5. 为了增加连接通道的能力，需要多视频流降帧，需要从IPC进行帧率配置。
+1. 不同的 channel 设置不同的 ROS_DOMAIN_ID 和 websocket_channel。
+2. 上述展示 2 个通道的方法，依据相关的方法启动其他通道 3~8 等。
+3. launch 脚本带"_plugin"，将以 component 模式启动；如 hobot_rtsp_client_ai_websocket_plugin.launch.py 和 hobot_rtsp_client_ai_plugin.launch.py
+4. launch 脚本带"_websocket"，可以实现 web 的浏览；如 hobot_rtsp_client_ai_websocket_plugin.launch.py 和 hobot_rtsp_client_ai_websocket.launch.py
+5. 为了增加连接通道的能力，需要多视频流降帧，需要从 IPC 进行帧率配置。
 
 ### 算法模型切换
-launch脚本中默认的算法引用yolov8;
+launch 脚本中默认的算法引用 yolov8;
 
-请参考hobot_rtsp_client_ai_websocket_plugin.launch.py
+请参考 hobot_rtsp_client_ai_websocket_plugin.launch.py
 ```shell
     ComposableNode(
         package='dnn_node_example',
@@ -127,11 +127,11 @@ launch脚本中默认的算法引用yolov8;
         extra_arguments=[{'use_intra_process_comms': True}],
     ) 
 ```
-如果引用算法yolov5，请修改config_file为"config/yolov5xworkconfig.json"，参考[YOLO](../03_boxs/detection/yolo.md)，
+如果引用算法 yolov5，请修改 config_file 为"config/yolov5xworkconfig.json"，参考 [YOLO](../03_boxs/detection/yolo.md)，
 
 ## 结果分析
 
-在RDK板端运行终端输出如下信息：
+在 RDK 板端运行终端输出如下信息：
 
 ```text
 [hobot_codec_republish-2] [WARN] [1732169402.355433988] [hobot_codec_decoder]: Sub imgRaw fps = -1774563328
@@ -143,7 +143,7 @@ launch脚本中默认的算法引用yolov8;
 
 ```
 
-启另一个终端使用`ros2 topic list`命令可以查询到RDK的topic信息：
+启另一个终端使用 `ros2 topic list` 命令可以查询到 RDK 的 topic 信息：
 
 ```shell
 $ export ROS_DOMAIN_ID=101
@@ -157,13 +157,13 @@ $ ros2 topic list
 
 ```
 
-其中`/rtsp_image_ch_0`是RDK发布的通过RTSP获取IPC视频后发布的视频，`/hobot_dnn_detection`
-是RDK发布的包含人体检测结果的算法msg，`/image_decode`是RDK接收H264后解码的NV12图片，`/image_mjpeg`是RDK编码后的JPEG图片。
+其中 `/rtsp_image_ch_0` 是 RDK 发布的通过 RTSP 获取 IPC 视频后发布的视频，`/hobot_dnn_detection`
+是 RDK 发布的包含人体检测结果的算法 msg，`/image_decode` 是 RDK 接收 H264 后解码的 NV12 图片，`/image_mjpeg` 是 RDK 编码后的 JPEG 图片。
 
-在PC端的浏览器输入http://IP:8000 ，分屏配置
+在 PC 端的浏览器输入 http://IP:8000 ，分屏配置
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/video_boxs/video_boxs_websocket.jpg)
 
-人体人脸检测框，关键点和姿态检测结果在web端展示渲染效果（IP为RDK的IP地址）：
+人体人脸检测框，关键点和姿态检测结果在 web 端展示渲染效果（IP 为 RDK 的 IP 地址）：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/video_boxs/video_box_detection.jpg)

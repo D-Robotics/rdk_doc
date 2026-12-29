@@ -10,7 +10,7 @@ The Web display camera sample under `/app/pydev_demo/05_web_display_camera_sampl
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_runing.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_runing.png)
 
 ## Hardware setup
 
@@ -20,13 +20,13 @@ The Web display camera sample under `/app/pydev_demo/05_web_display_camera_sampl
 3. Ethernet  
 4. Power  
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/05_web_display_camera_sample# tree
 .
 ├── mipi_camera_web.py
@@ -67,7 +67,7 @@ python3 mipi_camera_web.py
 
 A Web server starts; open the board IP in a browser (default example: `http://192.168.127.10`).
 
-![pydev_05_wb_disp_web_img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_web_img.png)
+![pydev_05_wb_disp_web_img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_web_img.png)
 
 Click **web Display** in the page to see the live stream and detections (see [Demo](#demo)).
 
@@ -86,7 +86,7 @@ No arguments required; MIPI camera and WebSocket are initialized automatically.
 6. Nginx for static files and proxy  
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_software_arch.png)
 </center>
 
 ### API flow
@@ -98,7 +98,7 @@ No arguments required; MIPI camera and WebSocket are initialized automatically.
 5. Loop: grab frame → detect → JPEG encode → WebSocket push  
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_05_wb_disp_cam_api_flow.png)
 </center>
 
 ### FAQ

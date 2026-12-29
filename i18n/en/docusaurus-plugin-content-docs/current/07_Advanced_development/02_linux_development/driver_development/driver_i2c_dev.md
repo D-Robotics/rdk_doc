@@ -143,6 +143,6 @@ Unlike setting the I2C frequency in kernel space, which only applies to a single
 i2c-tools is a set of open-source tools that has been cross-compiled and included in the rootfs of the X3J3 system software. Customers can use it directly:
 
 -   i2cdetect - used to list the I2C bus and all devices on the bus
--   i2cdump - display all register values of an i2c device
--   i2cget - read the value of a specific register of an i2c device
--   i2cset - write a value to a specific register of an i2c device- i2ctransfer - Can read and write the values of one or multiple registers of an i2c device.
+-   i2cdump - display all register values of an I2C device
+-   i2cget - read the value of a specific register of an I2C device
+-   i2cset - write a value to a specific register of an I2C device- i2ctransfer - Can read and write the values of one or multiple registers of an I2C device.

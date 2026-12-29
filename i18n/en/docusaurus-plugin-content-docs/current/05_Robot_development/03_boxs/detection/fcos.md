@@ -188,7 +188,7 @@ The terminal output shows the following logs:
 The log indicates that:
 - The topic for publishing inference results is `hobot_dnn_detection`.
 - The topic for subscribing to input images is `/hbmem_img`.
-- Both the input image subscription rate and the algorithm inference output rate are approximately 30 FPS.
+- Both the input image subscription rate and the algorithm inference output rate are approximately 30 fps.
 
 Enter `http://IP:8000` in your PC’s web browser to view the rendered images and algorithm results (replace `IP` with the RDK’s IP address):
 

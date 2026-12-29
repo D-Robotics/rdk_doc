@@ -47,7 +47,7 @@ Double-click the `.exe` to install and launch.
 Double-click the package and drag the app into **Applications**.
 
 <img 
-    src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
+    src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/studio_install_mac.JPEG" 
     style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -62,7 +62,7 @@ Double-click the package and drag the app into **Applications**.
 [[Click here]](https://rufus.ie/en/) for Rufus.
 
 <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_install.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x3/rufus_install.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
 />
 
@@ -75,7 +75,7 @@ Double-click the `.exe` to install and launch.
 1. [[Click here]](https://archive.d-robotics.cc/downloads/os_images/rdk_x5/) and pick an **RDK X5** release.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -91,7 +91,7 @@ Double-click the `.exe` to install and launch.
     :::
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download_type.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/zh/x5/x5_os_download_type.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
@@ -132,21 +132,21 @@ See [Flashing with RDK Studio](../../09_RDK_Studio/04_flashing.md).
 2. Open Rufus and select the microSD under **Device**.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 3. Click **SELECT** and choose the image, e.g. `rdk-x5-ubuntu22-preinstalled-desktop-3.3.3-arm64.img`.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_image.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_image.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
 4. Leave defaults, click **START**, and wait.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_x5_install_finish-en.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_x5_install_finish-en.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />
 
@@ -157,13 +157,13 @@ See [Flashing with RDK Studio](../../09_RDK_Studio/04_flashing.md).
 1. Insert the SD, connect USB Type-C to the PC, **hold Sleep**, power on, wait **5 s** for flashing mode.
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/sleep_key.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/sleep_key.png" 
           style={{ width: '100%', height: 'auto', align:'center'}}
     />
 
 2. In Rufus, select the corresponding drive letter; other steps match [SD in a reader](#rufus-sd-card-flash).
 
     <img 
-          src="http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
+          src="https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/01_Quick_start/image/install_os/install_os_260408/en/x5/rufus_select_device.png" 
           style={{ width: '50%', height: 'auto', align:'center'}}
     />

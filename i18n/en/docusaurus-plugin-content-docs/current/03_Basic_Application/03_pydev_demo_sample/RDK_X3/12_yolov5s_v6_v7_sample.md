@@ -10,20 +10,20 @@ The sample under `/app/pydev_demo/12_yolov5s_v6_v7_sample/` shows how to run YOL
 
 ## Demo
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_runing_v6.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_runing_v6.png)
 
 ## Hardware setup
 
 ### Connections
 Only the RDK board is required.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_hw_connect.png)
 
 ## Quick start
 
 ### Code location on device
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/12_yolov5s_v6_v7_sample# tree
 .
 ├── coco_classes.names
@@ -41,7 +41,7 @@ python3 test_yolov5s_v7.py
 
 ### Sample output
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/12_yolov5s_v6_v7_sample# ./test_yolov5s_v6.py 
 [BPU_PLAT]BPU Platform Version(1.3.6)!
 [HBRT] set log level as 0. version = 3.15.55.0
@@ -134,7 +134,7 @@ No arguments; uses `kite.jpg`.
 Load YOLOv5s (v6 or v7) → preprocess NV12 640×640 → forward → post-process → draw → save.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_software_arch.png)
 </center>
 
 ### API flow
@@ -145,7 +145,7 @@ Load YOLOv5s (v6 or v7) → preprocess NV12 640×640 → forward → post-proces
 Then preprocess → `forward` → post-process → visualize → save.
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/pydev_12_yolov5s_v6_v7_sample_api_flow.png)
 </center>
 
 ### YOLOv5s v6 vs v7

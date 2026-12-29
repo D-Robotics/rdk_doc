@@ -32,7 +32,7 @@ Note: The minimum resolution supported by PYM output is 32. If either the scaled
 ### Code Location and Directory Structure
 - Code location: `/app/multimedia_samples/sample_pipeline/single_pipe_vin_isp_ynr_pym_vpu`
 - Directory structure:
-```
+```text
 single_pipe_vin_isp_ynr_pym_vpu
 ├── Makefile
 └── single_pipe_vin_isp_ynr_pym_vpu.c
@@ -75,7 +75,7 @@ Example: Using imx219 as the sensor input, execute `./single_pipe_vin_isp_ynr_py
 
 Sample log output:
 
-```
+```bash
 # ./single_pipe_vin_isp_ynr_pym_vpu -s 0
 Using index:0  sensor_name:imx219-30fps  config_file:linear_1920x1080_raw10_30fps_1lane.c
 mipi mclk is not configed.
@@ -275,7 +275,7 @@ The `single_pipe_vin_isp_ynr_pym_gdc` sample demonstrates a basic pipeline that 
 ### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_pipeline/single_pipe_vin_isp_ynr_pym_gdc`  
 - Directory structure:  
-```  
+```text
 single_pipe_vin_isp_ynr_pym_gdc  
 ├── Makefile  
 └── single_pipe_vin_isp_ynr_pym_gdc.c  
@@ -324,7 +324,7 @@ Example: Using imx219 as the sensor input, run:
 
 Sample log output:  
 
-```  
+```bash
 # ./single_pipe_vin_isp_ynr_pym_gdc -s 0 -f ../../vp_sensors/gdc_bin/imx219_gdc.bin  
 Using index:0  sensor_name:imx219-30fps  config_file:linear_1920x1080_raw10_30fps_1lane.c  
 mipi mclk is not configed.  
@@ -381,7 +381,7 @@ The `single_pipe_vin_isp_ynr_pym_gdc_vpu` sample demonstrates a basic pipeline c
 ### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_pipeline/single_pipe_vin_isp_ynr_pym_gdc_vpu`  
 - Directory structure:  
-```  
+```text
 single_pipe_vin_isp_ynr_pym_gdc_vpu  
 ├── Makefile  
 └── single_pipe_vin_isp_ynr_pym_gdc_vpu.c  
@@ -418,7 +418,7 @@ index: 4  sensor_name: ovx3cstd-30fps           config_file:linear_1920x1280_yuv
 - `-l`: Specify the Link Port for Serdes-type sensors. For example, if connected to Port A, specify as 0: `-l 0`.  
 
 :::caution Note  
-The value for the link setting depends on the port to which the Serdes sensor is connected on the deserializer. Please ensure the Serdes sensor is connected to the specified port.  
+The value for the link setting depends on the port to which the SerDes sensor is connected on the deserializer. Please ensure the SerDes sensor is connected to the specified port.  
 :::  
 
 #### Execution Results  
@@ -493,7 +493,7 @@ Notes:
 ### Code Location and Directory Structure  
 - Code location: `/app/multimedia_samples/sample_pipeline/multi_pipe_vin_isp_ynr_pym_gdc_vpu`  
 - Directory structure:  
-```  
+```text
 multi_pipe_vin_isp_ynr_pym_gdc_vpu  
 ├── Makefile  
 └── multi_pipe_vin_isp_ynr_pym_gdc_vpu.c  
@@ -644,7 +644,7 @@ All deserial link info:
 
 The following files will be saved during execution:
 
-```
+```text
 pipeline0_1920x1080_30fps.h264
 pipeline1_1280x720_30fps.h264
 ```

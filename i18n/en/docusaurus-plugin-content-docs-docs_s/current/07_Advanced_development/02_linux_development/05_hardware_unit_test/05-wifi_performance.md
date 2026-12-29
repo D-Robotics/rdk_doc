@@ -21,7 +21,7 @@ This chapter provides detailed steps and guidelines for performing Wi-Fi perform
 
 Performance test schematic:
 
-![WiFi_usage_diagram](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/images_to_upload/WiFi_usage_diagram-en.jpg)
+![WiFi_usage_diagram](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/images_to_upload/WiFi_usage_diagram-en.jpg)
 
 Before conducting Wi-Fi performance tests, ensure the following preparations are complete:
 1. **Enable Wi-Fi on the board:** Ensure the development board has Wi-Fi enabled and is connected to the router.
@@ -35,13 +35,13 @@ The network configuration used in this test is as follows:
 
 Verify connectivity between the development board and the server using the following command:
 
-```
+```text
 ping -I wlan0 192.168.137.1
 ```
 
 Execution result:
 
-```
+```text
 PING 192.168.137.1 (192.168.137.1) 56(84) bytes of data.
 64 bytes from 192.168.137.1: icmp_seq=1 ttl=128 time=15.0 ms
 64 bytes from 192.168.137.1: icmp_seq=2 ttl=128 time=8.26 ms
@@ -58,13 +58,13 @@ Launch the iperf3 server on the personal computer (PC):
 
 2. On Windows, open Command Prompt (cmd) and run the following command to start the server:
 
-```
+```text
 iperf3 -s -p 5002
 ```
 
 Example server log after startup:
 
-```
+```text
 -----------------------------------------------------------
 Server listening on 5002
 -----------------------------------------------------------
@@ -72,7 +72,7 @@ Server listening on 5002
 
 After a successful client connection, the server log will display:
 
-```
+```text
 Accepted connection from 192.168.137.124, port 48632
 [  5] local 192.168.137.1 port 5002 connected to 192.168.137.124 port 48644
 [ ID] Interval           Transfer     Bitrate
@@ -86,13 +86,13 @@ Accepted connection from 192.168.137.124, port 48632
 
 On the development board, launch the iperf3 client to connect to the server and begin testing:
 
-```
+```text
 iperf3 -c 192.168.137.1 -i 1 -t 60 -p 5002
 ```
 
 Command parameter explanation:
 
-```
+```text
 -c: Specifies the server's IP address.
 -i: Sets the interval (in seconds) for printing data.
 -t: Defines the total test duration (in seconds).
@@ -102,7 +102,7 @@ Command parameter explanation:
 Example client log output:
 
 
-```
+```text
 Connecting to host 192.168.137.1, port 5002
 [  5] local 192.168.137.124 port 48644 connected to 192.168.137.1 port 5002
 [ ID] Interval           Transfer     Bitrate         Retr  Cwnd

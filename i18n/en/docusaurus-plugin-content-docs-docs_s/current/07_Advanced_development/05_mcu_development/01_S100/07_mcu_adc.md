@@ -215,7 +215,7 @@ static const Adc_GroupCfg Adc_GroupsCfg[] =
 
 - Syntax
 
-```
+```text
 Adc_TestNormal [Action]
 ```
 
@@ -225,13 +225,13 @@ Note: Set the `AdcWithoutInterrupt` field in `Adc_GroupsCfg` to `STD_ON`.
 :::
 
 Step 1: Start continuous ADC sampling
-```
+```text
 D-Robotics:/$ Adc_TestNormal start
 [0129.823385 0]Adc test running...
 ```
 
 Step 2: Read sampling results
-```
+```text
 D-Robotics:/$ Adc_TestNormal read noirq
 [0112.002331 0]not use irq
 [0112.002480 0]##############################
@@ -254,7 +254,7 @@ D-Robotics:/$ Adc_TestNormal read noirq
 ```
 
 Step 3: Stop continuous ADC sampling
-```
+```text
 D-Robotics:/$ Adc_TestNormal stop
 [0268.403214 0]Adc test exit.
 ```
@@ -266,13 +266,13 @@ Note: Set the `AdcWithoutInterrupt` field in `Adc_GroupsCfg` to `STD_OFF`.
 :::
 
 Step 1: Start continuous ADC sampling
-```
+```text
 D-Robotics:/$ Adc_TestNormal start
 [0129.823385 0]Adc test running...
 ```
 
 Step 2: Read sampling results
-```
+```text
 D-Robotics:/$ Adc_TestNormal read irq
 [0195.226347 0]##############################
 [0195.228233 0] ResultBuffer0[0]: 1103 : 484 mv
@@ -293,7 +293,7 @@ D-Robotics:/$ Adc_TestNormal read irq
 ```
 
 Step 3: Stop continuous ADC sampling
-```
+```text
 D-Robotics:/$ Adc_TestNormal stop
 [0268.403214 0]Adc test exit.
 ```

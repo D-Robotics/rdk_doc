@@ -6,7 +6,7 @@ sidebar_position: 1
 
 ## Scope
 
-This section provides an overview of the RDK-S100 MCU system, aiming to help readers quickly understand and master the relevant content to facilitate MCU1 development. Since MCU0 handles functions such as booting the Acore, MCU1, and power management, it is not recommended for customers to modify this part. The source code for MCU0 is not released by default; instead, pre-validated binary files from D-Robotics are provided. This chapter only briefly describes parts that might conflict with MCU1, helping users avoid resource contention issues between MCU0 and MCU1 during development.
+This section provides an overview of the RDK S100 MCU system, aiming to help readers quickly understand and master the relevant content to facilitate MCU1 development. Since MCU0 handles functions such as booting the Acore, MCU1, and power management, it is not recommended for customers to modify this part. The source code for MCU0 is not released by default; instead, pre-validated binary files from D-Robotics are provided. This chapter only briefly describes parts that might conflict with MCU1, helping users avoid resource contention issues between MCU0 and MCU1 during development.
 
 ## Basic Information
 
@@ -19,9 +19,9 @@ This section provides an overview of the RDK-S100 MCU system, aiming to help rea
 
 MCU0 is the starting point of board initialization and is critically important, as it manages booting the Acore, MCU1, and power management. The Linux OS running on the Acore serves as the primary platform for customer application development, while the FreeRTOS OS on MCU1 ensures reliable execution of real-time tasks.
 
-MCU1 is implemented via Linux's remoteproc framework. The Acore controls MCU1's startup and shutdown by sending notifications to MCU0 through sysfs. Additionally, during RDK-S100's sleep mode, the Acore notifies MCU0 to manage MCU1, enabling low-power sleep functionality.
+MCU1 is implemented via Linux's remoteproc framework. The Acore controls MCU1's startup and shutdown by sending notifications to MCU0 through sysfs. Additionally, during RDK S100's sleep mode, the Acore notifies MCU0 to manage MCU1, enabling low-power sleep functionality.
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/MCU_frame-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/MCU_frame-en.jpg)
 
 ## Development Environment
 
@@ -103,7 +103,7 @@ MCU1 startup and shutdown are controlled by the Acore through the remoteproc fra
 
 #### MCU1 Startup Principle
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/mcu1_start-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/mcu1_start-en.jpg)
 
 #### MCU1 Startup Steps
 
@@ -134,7 +134,7 @@ MCU-side serial log:
 
 #### MCU1 Shutdown Principle
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/mcu1_stop-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/mcu1_stop-en.jpg)
 
 #### MCU1 Shutdown Steps
 
@@ -169,11 +169,11 @@ The overall MCU system includes modules such as ICU, RTC, IPC, port, and CAN. Fo
 |--------------|-----------------|
 | ppslcu       | MCU0            |
 | port         | MCU0            |
-| uart         | MCU0/MCU1       |
+| UART         | MCU0/MCU1       |
 | log          | MCU0/MCU1       |
 | shell_init   | MCU0/MCU1       |
 | mDma         | MCU0/MCU1       |
-| I2c          | MCU0: i2c6, i2c7 / MCU1: i2c8, i2c9 |
+| I2C          | MCU0: i2c6, i2c7 / MCU1: i2c8, i2c9 |
 | tca9539      | MCU0            |
 | ICU          | MCU0            |
 | GPT          | MCU0            |
@@ -233,17 +233,17 @@ The information shown in the images may vary with version updates. The examples 
 
 5. mcu cpuloads(`cpuloads`):
 
- ![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/cpuload.jpg)
+ ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/cpuload.jpg)
 
 ## MCU UART Usage
-If the RDK-S100 uses the following connection method, the MCU UART and Acore UART share the same serial port. Check it yourself via: Device Manager → Ports → MCU-COM, Baud Rate 921600.
+If the RDK S100 uses the following connection method, the MCU UART and Acore UART share the same serial port. Check it yourself via: Device Manager → Ports → MCU-COM, Baud Rate 921600.
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/MCU_COM1.jpg)
 
 ## MCU0 Flashing Procedure
 ### Manual Flashing
 #### Flashing on a Non-Blank Board
-1. Power on the board and continuously press Enter on the Acore UART to enter Uboot (keep pressing Enter).
+1. Power on the board and continuously press Enter on the Acore UART to enter U-Boot (keep pressing Enter).
 ```c
 fastboot 0
 ```
@@ -256,17 +256,17 @@ fastboot flash MCU_b "xxx/MCU_S100_SIP_V2.0.img"
 ```
 
 #### Flashing on a Blank Board
-**For blank board flashing, please use the Xburn tool to flash the specified region and specify `miniboot_flash`.**
+**For blank board flashing, please use the XBurn tool to flash the specified region and specify `miniboot_flash`.**
 
-For information about flashing a specified region using the Xburn tool, please refer to the [Specified Region Flashing](../../../01_Quick_start/02_install_os/rdk_s100/03_xburn/01_windows.md#flashing-specific-partitions-with-xburn) section.
+For information about flashing a specified region using the XBurn tool, please refer to the [Specified Region Flashing](../../../01_Quick_start/02_install_os/rdk_s100/03_xburn/01_windows.md#flashing-specific-partitions-with-xburn) section.
 
 ## MCU1 Undefined/Abort Exception Handling Principle
 
-Under normal circumstances, when the system enters an Undefined/Abort exception, it eventually enters an infinite loop. The system can only resume normal operation after a full power cycle. Since the RDK-S100 cannot power-cycle MCU1 independently, modifications to the system workflow are required to achieve the desired behavior.
+Under normal circumstances, when the system enters an Undefined/Abort exception, it eventually enters an infinite loop. The system can only resume normal operation after a full power cycle. Since the RDK S100 cannot power-cycle MCU1 independently, modifications to the system workflow are required to achieve the desired behavior.
 
 Specific principle: When an Undefined/Abort exception occurs, the system also ends up in an infinite loop. By using Acore’s sysfs interface to perform a software power-down of MCU1—i.e., notifying MCU1 to enter WFI mode—MCU1 will perform a software reboot upon the next start, thus achieving the intended recovery.
 
-![](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/MCU_exception-en.jpg)
+![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/05_mcu_development/01_S100/basic_information/MCU_exception-en.jpg)
 
 Taking the Undefined exception as an example: when it occurs, the UART outputs the log “EL1_Undefined_Handler” and eventually enters the `S100_Exception_Handler` function, where it loops indefinitely based on the `exception_on` variable. When Acore stops MCU1 via the remoteproc framework, an inter-processor interrupt modifies the `exception_on` variable, disables the periodic tick interrupt, and puts MCU1 into WFI mode (STANDBY mode):
 

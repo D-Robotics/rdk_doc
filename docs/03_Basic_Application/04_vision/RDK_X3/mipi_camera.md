@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# MIPI摄像头使用
+# MIPI 摄像头使用 {#mipi摄像头使用}
 
 ```mdx-code-block
 import Tabs from '@theme/Tabs';
@@ -11,12 +11,12 @@ import TabItem from '@theme/TabItem';
 
 Video: https://www.bilibili.com/video/BV1rm4y1E73q/?p=19
 
-开发板上安装了`mipi_camera.py`程序用于测试MIPI摄像头的数据通路，该示例会实时采集MIPI摄像头的图像数据，然后运行目标检测算法，最后把图像数据和检测结果融合后通过HDMI接口输出。
+开发板上安装了 `mipi_camera.py` 程序用于测试 MIPI 摄像头的数据通路，该示例会实时采集 MIPI 摄像头的图像数据，然后运行目标检测算法，最后把图像数据和检测结果融合后通过 HDMI 接口输出。
 
 ## 环境准备
 
-  - 将MIPI摄像头模组连接到开发板MIPI CSI接口，具体连接方法可以参考-[硬件简介-MIPI接口](https://developer.d-robotics.cc/rdk_doc/Quick_start/hardware_introduction/rdk_x3#mipi_port)
-  - 通过HDMI线缆连接开发板和显示器
+  - 将 MIPI 摄像头模组连接到开发板 MIPI CSI 接口，具体连接方法可以参考-[硬件简介-MIPI 接口](https://developer.d-robotics.cc/rdk_doc/Quick_start/hardware_introduction/rdk_x3#mipi_port)
+  - 通过 HDMI 线缆连接开发板和显示器
 
 ## 运行方式
 

@@ -10,7 +10,7 @@ By default (when not redirected), it outputs a file named nohup.out to the curre
 
 ## Syntax
 
-```
+```text
 nohup COMMAND [ARG]... [　& ]
 nohup OPTION
 ```
@@ -30,19 +30,19 @@ nohup OPTION
 
 The following command executes the runoob.sh script in the background under the root directory:
 
-```
+```text
 nohup /root/runoob.sh &
 ```
 
 To stop the execution, you need to use the following command to find the PID of the running script using nohup, and then use the kill command to delete it:
 
-```
+```bash
 ps -aux | grep "runoob.sh" 
 ```
 
 The following command executes the runoob.sh script in the background under the root directory and redirects the input to the runoob.log file:
 
-```
+```text
 nohup /root/runoob.sh > runoob.log 2>&1 &
 ```
 

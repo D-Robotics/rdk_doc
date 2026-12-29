@@ -8,7 +8,7 @@ The **top command** allows you to dynamically view the overall operation of the 
 
 ## Syntax
 
-```
+```bash
 top -hv | -bcEHiOSs1 -d secs -n max -u|U user -p pid(s) -o field -w [cols]
 ```
 
@@ -50,7 +50,7 @@ Some interactive commands that can be used during the execution of the top comma
 
 ## Display Information
 
-```
+```bash
 top - 14:55:57 up  1:03,  2 users,  load average: 0.62, 0.55, 0.45
 Tasks: 158 total,   1 running, 157 sleeping,   0 stopped,   0 zombie
 %Cpu(s):  3.7 us,  9.3 sy,  0.0 ni, 86.0 id,  0.0 wa,  0.0 hi,  0.9 si,  0.0 st
@@ -97,54 +97,54 @@ Features and Interactions:
 
 Display Process Information
 
-```
+```bash
 top
 ```
 
 Show the complete command
 
-```
+```bash
 top -c
 ```
 
 Display program information in batch mode
 
-```
+```bash
 top -b
 ```
 
 Display program information in cumulative mode
 
-```
+```bash
 top -S
 ```
 
 Set the number of information updates
 
-```
+```bash
 top -n 2   # means stop updating display after 2 updates
 ```
 
 Set the information update interval
 
-```
+```bash
 top -d 3  # means update every 3 seconds
 ```
 
 Display specific process information
 
-```
+```bash
 top -p 139  # display process information for process number 139, including CPU and memory usage
 ```
 
 Exit after 10 updates
 
-```
+```bash
 top -n 10
 ```
 
 Users will not be able to use interactive commands to control processes
 
-```
+```bash
 top -s
 ```

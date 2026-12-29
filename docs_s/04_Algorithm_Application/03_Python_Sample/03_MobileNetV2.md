@@ -4,7 +4,7 @@ sidebar_position: 3
 
 # 图像分类-MobileNetV2
 
-本示例展示如何使用基于 BPU 部署的 `MobileNetV2` 模型进行图像分类任务，使用 `hbm_runtime` 进行推理，本示例代码位于`/app/pydev_demo/01_classification_sample/02_mobilenetv2/ `目录下。
+本示例展示如何使用基于 BPU 部署的 `MobileNetV2` 模型进行图像分类任务，使用 `hbm_runtime` 进行推理，本示例代码位于 `/app/pydev_demo/01_classification_sample/02_mobilenetv2/ ` 目录下。
 
 ## 模型说明
 - 简介：
@@ -40,7 +40,7 @@ sidebar_position: 3
     获取模型输出 tensor，解析 softmax 概率并显示 top-K（默认 top-5）预测结果，输出对应的类别名称和概率。
 
 ## 环境依赖
-本样例无特殊环境需求，只需确保安装了pydev中的环境依赖即可。
+本样例无特殊环境需求，只需确保安装了 pydev 中的环境依赖即可。
 ```bash
 pip install -r ../../requirements.txt
 ```

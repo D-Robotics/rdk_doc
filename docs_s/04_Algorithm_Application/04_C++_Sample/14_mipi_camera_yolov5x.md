@@ -4,7 +4,7 @@ sidebar_position: 14
 
 # MIPI Camera YOLOv5x 推理
 
-基于 BPU 的 Ultralytics YOLOv5x 实时推理示例，支持通过 MIPI 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于`/app/cdev_demo/bpu/10_mipi_camera_sample/`目录下。
+基于 BPU 的 Ultralytics YOLOv5x 实时推理示例，支持通过 MIPI 摄像头读取画面并进行目标检测，并以全屏方式可视化检测结果，本示例代码位于 `/app/cdev_demo/bpu/10_mipi_camera_sample/` 目录下。
 
 ## 功能说明
 
@@ -49,9 +49,9 @@ sudo apt install libgflags-dev
 ```
 
 ## 硬件环境
-- mipi camera的接口使用的自动检测模式，该sample运行时只能接入一个mipi摄像头（任意mipi接口都可以），同时接入多个会报错。
-- 目前该sample仅支持MIPI sensor: IMX219, SC230AI
-- mipi摄像头的安装方法可参考[相机扩展板-MIPI 相机接口](../../01_Quick_start/01_hardware_introduction/02_rdk_s100_camera_expansion_board.md)部分。
+- mipi camera 的接口使用的自动检测模式，该 sample 运行时只能接入一个 mipi 摄像头（任意 mipi 接口都可以），同时接入多个会报错。
+- 目前该 sample 仅支持 MIPI sensor: IMX219, SC230AI
+- mipi 摄像头的安装方法可参考 [相机扩展板-MIPI 相机接口](../../01_Quick_start/01_hardware_introduction/02_rdk_s100_camera_expansion_board.md) 部分。
 
 ## 目录结构
 ```text
@@ -86,7 +86,7 @@ sudo apt install libgflags-dev
 ## 快速运行
 注意：该程序需运行在桌面环境。
 - 运行模型
-    - 确保在`build`目录中
+    - 确保在 `build` 目录中
     - 使用默认参数
         ```bash
         ./mipi_camera
@@ -102,7 +102,7 @@ sudo apt install libgflags-dev
         ```
 - 退出运行
 
-    在命令行输入Ctrl C
+    在命令行输入 Ctrl C
 
 - 查看结果
 

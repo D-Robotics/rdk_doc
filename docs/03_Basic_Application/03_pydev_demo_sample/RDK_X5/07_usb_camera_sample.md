@@ -8,7 +8,7 @@ sidebar_position: 9
 USB 摄像头实时检测示例位于 `/app/pydev_demo/07_usb_camera_sample/`，提供 **Python 接口** 的实时目标检测示例，演示如何使用 `hbm_runtime` 结合 YOLOv5X 模型对 USB 摄像头画面进行推理，并在窗口中实时展示检测结果。
 
 包含的模型示例：
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample$ tree -L 1
 .
 ├── coco_classes.names
@@ -20,7 +20,7 @@ root@ubuntu:/app/pydev_demo/07_usb_camera_sample$ tree -L 1
 
 实时读取 USB 摄像头画面，对画面中的目标进行检测，并在窗口实时叠加检测框、类别与置信度。
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_07_usb_camera_sample_running.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_07_usb_camera_sample_running.png)
 
 ## 硬件准备
 
@@ -29,14 +29,14 @@ root@ubuntu:/app/pydev_demo/07_usb_camera_sample$ tree -L 1
 - USB 摄像头一只（连接至开发板 USB 口）
 - 连接电源线和网线
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_hw_connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_hw_connect.png)
 
 ## 快速开始
 
 ### 代码以及板端位置
 进入 `/app/pydev_demo/07_usb_camera_sample/` 可见示例文件：
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample# tree
 .
 ├── coco_classes.names
@@ -46,7 +46,7 @@ root@ubuntu:/app/pydev_demo/07_usb_camera_sample# tree
 ### 编译以及运行
 Python 示例无需编译, 直接运行即可：
 
-```
+```bash
 cd /app/pydev_demo/07_usb_camera_sample
 python usb_camera_yolov5x.py
 ```
@@ -56,7 +56,7 @@ python usb_camera_yolov5x.py
 ### 执行效果
 运行后，程序会自动查找可用的 USB 摄像头设备，并开始实时目标检测。检测结果会通过窗口显示，将鼠标焦点放到显示窗口按下 q 退出整体程序。
 
-```
+```bash
 root@ubuntu:/app/pydev_demo/07_usb_camera_sample# python usb_camera_yolov5x.py
 Opening video device: /dev/video0
 Open USB camera successfully
@@ -77,19 +77,19 @@ Place the mouse in the display window and press 'q' to quit
 | 参数 | 说明 | 类型 | 默认值 |
 |------|------|------|--------|
 | `--model-path` | BPU 量化模型路径（`.bin`） | str | `/app/model/basic/yolov5s_672x672_nv12.bin` |
-| `--priority` | 推理优先级（0~255，255最高） | int | `0` |
+| `--priority` | 推理优先级（0~255，255 最高） | int | `0` |
 | `--bpu-cores` | BPU 核心索引列表（如 `0 1`） | int list | `[0]` |
 | `--label-file` | 类别标签路径 | str | `coco_classes.names` |
-| `--resize-type` | 预处理缩放方式（0直接缩放，1信箱缩放） | int | `1` |
+| `--resize-type` | 预处理缩放方式（0 直接缩放，1 信箱缩放） | int | `1` |
 | `--classes-num` | 检测类别数 | int | `80` |
 | `--nms-thres` | NMS IoU 阈值 | float | `0.45` |
 | `--score-thres` | 置信度阈值 | float | `0.25` |
 
 ### 软件架构说明
-本部分介绍usb 摄像头示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助开发者理解代码的整体结构和数据流向。
+本部分介绍 usb 摄像头示例的软件架构和工作流程，说明程序从模型加载到结果输出的完整执行过程，帮助开发者理解代码的整体结构和数据流向。
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_usb_camera_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_usb_camera_software_arch.png)
 </center>
 
 1. **摄像头检测与打开** - 自动搜索 `/dev/video*` 并打开首个可用 USB 摄像头，设置分辨率与帧率
@@ -101,10 +101,10 @@ Place the mouse in the display window and press 'q' to quit
 6. **可视化输出** - 在图像上绘制检测框、类别与置信度，窗口实时显示，按 `q` 退出
 
 ### API 流程说明
-本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中，`cv2.` 开头的是 OPENCV 库的通用接口，其余的为地瓜自定义的接口。
+本部分列出示例程序中使用的主要 API 接口，说明各接口的功能、输入参数和返回值，帮助开发者快速了解代码实现细节和接口调用方式。其中，`cv2.` 开头的是 OPENCV 库的通用接口，其余的为 D-Robotics 自定义的接口。
 
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_usb_camera_api.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/03_pydev_demo_sample/image/RDK_X5_Newly/pydev_09_usb_camera_api.png)
 </center>
 
 1. `find_first_usb_camera()`
@@ -148,7 +148,7 @@ Place the mouse in the display window and press 'q' to quit
 
 11. `filter_classification(cls_output, conf_thres)`
 
-      过滤预测结果，输入：分类输出、置信度阈值, 返回：置信度、类别ID、有效索引
+      过滤预测结果，输入：分类输出、置信度阈值, 返回：置信度、类别 ID、有效索引
 
 12. `NMS(dbboxes, scores, ids, nms_thresh)`
 
@@ -160,7 +160,7 @@ Place the mouse in the display window and press 'q' to quit
 
 14. `draw_boxes(img, boxes, ids, scores, coco_names, rdk_colors)`
 
-    绘制检测结果，输入：图像、检测框、类别ID、置信度、类别列表、颜色映射
+    绘制检测结果，输入：图像、检测框、类别 ID、置信度、类别列表、颜色映射
 
 15. `cv2.imshow(...)` / `cv2.waitKey(1)`  
     显示与按键退出

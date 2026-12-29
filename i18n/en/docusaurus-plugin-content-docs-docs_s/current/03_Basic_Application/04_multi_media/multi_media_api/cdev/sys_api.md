@@ -11,7 +11,7 @@ The `SYS` API provides the following interfaces:
 | sp_module_bind | **Bind source and destination modules** |
 | sp_module_unbind | **Unbind modules** |
 
-### sp_module_bind  
+## sp_module_bind  
 
 **[Function Prototype]**  
 
@@ -41,7 +41,7 @@ The supported module binding relationships are as follows:
 
 Returns 0 on success; returns a non-zero value on failure.
 
-### sp_module_unbind  
+## sp_module_unbind  
 
 **[Function Prototype]**  
 

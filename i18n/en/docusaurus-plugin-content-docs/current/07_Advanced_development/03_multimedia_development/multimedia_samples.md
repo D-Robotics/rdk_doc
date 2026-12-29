@@ -7,7 +7,7 @@ This chapter briefly describes the D-Robotics multimedia application examples. T
 
 ### Program Function
 
-The following diagram shows the video data path diagram of X3M, for explanations of the professional terms, please refer to [Overview of Multimedia Development - Terminology](./overview#terminology).
+The following diagram shows the video data path diagram of X3M, for explanations of the professional terms, please refer to [Overview of Multimedia Development - Terminology](./overview.md#terminology).
 
 ![image-20220517184132422](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517184132422.png)
 
@@ -21,7 +21,7 @@ The following diagram shows the video data path diagram of X3M, for explanations
 
 The source code is located at `/app/multimedia_samples/get_sif_data`
 
-```
+```text
 .
 ├── main.c                       # Main program, loads the sensor list and controls the commands
 ├── Makefile			 # Makefile for compilation
@@ -177,7 +177,7 @@ dumpToFile raw cost time 57 ms
 - **q:** Exits the program
 
 
-```
+```text
 Command: Command: q
 quit
 [  256.825912] [S0][V1]sif_video_streamoff
@@ -218,7 +218,7 @@ Configure options as per the steps shown, paying attention to `pic_type`, `yuv_t
 
 ### Functionality
 
-The following diagram illustrates the video data path for the X3M, with technical terms explained in the [Multimedia Development Overview - Terminology](./overview#terminology).
+The following diagram illustrates the video data path for the X3M, with technical terms explained in the [Multimedia Development Overview - Terminology](./overview.md#terminology).
 
 ![image-20220517184132422](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/07_Advanced_development/03_multimedia_development/multimedia_samples/image-20220517184132422.png)
 
@@ -232,7 +232,7 @@ The `get_isp_data` function initializes the `sensor`, `MIPI CSI`, `SIF`, and `IS
 
 The source code is located at `/app/multimedia_samples/get_isp_data`.
 
-```
+```text
 .
 ├── main.c                       # Main program, loads sensor list and provides command control
 ├── Makefile			 # Build configuration file
@@ -388,7 +388,7 @@ dumpToFile yuv cost time 57 ms
 
 - q: Quit the program
 
-```
+```text
 Command: Command: q
 quit
 [  256.825912] [S0][V1]sif_video_streamoff
@@ -433,7 +433,7 @@ The `sample_isp` program initializes the `isp` image interface. Its main functio
 
 The source code is located at `/app/multimedia_samples/sample_isp`.
 
-```
+```text
 .```
 ├── main.c			# Main program
 ├── Makefile			# Compilation makefile
@@ -445,7 +445,7 @@ The source code is located at `/app/multimedia_samples/sample_isp`.
 The current code is compiled through a Makefile.
 
 Enter the source code directory and execute the following command to compile and generate `sample_isp`:
-```
+```bash
 $ cd /app/multimedia_samples/sample_isp
 $ make clean # Clean the source code to maintain a clean code environment
 $ make
@@ -568,7 +568,7 @@ ISP_TEST>
 
 ### Program Functionality
 
-The `sample_vps` program uses multiple channels of a `vps grp` to perform operations such as cropping, rotation, scaling, etc. on YUV images, demonstrating the basic usage of `vps`. For more advanced image processing using `vps`, please refer to the [Video Processing](./video_processing) chapter.
+The `sample_vps` program uses multiple channels of a `vps grp` to perform operations such as cropping, rotation, scaling, etc. on YUV images, demonstrating the basic usage of `vps`. For more advanced image processing using `vps`, please refer to the [Video Processing](./video_processing.md) chapter.
 
 ### Program Development
 
@@ -576,7 +576,7 @@ The `sample_vps` program uses multiple channels of a `vps grp` to perform operat
 
 The source code is located at: `/app/multimedia_samples/sample_vps`
 
-```
+```text
 .
 |-- 19201080.yuv      # Source file in NV12 format for playback
 |-- main.c            # Main program
@@ -626,7 +626,7 @@ As shown in the `Pipeline`, the program reads the `YUV` image through `vps0`, bi
 
 The source code is located at: `/app/multimedia_samples/sample_vps_zoom`
 
-```
+```text
 .
 |-- 19201080.yuv      # The NV12 format file used for feedback
 |-- main.c            # Main program
@@ -664,7 +664,7 @@ The `YUV` image is encoded into a smooth zoom `H264` stream by using the backfil
 
 ### Program Function
 
-The `sample_osd` program is used to overlay timestamps and Chinese text `osd` on the `YUV` data output from the `vps` channel. For more advanced `osd` image processing, please refer to the [Region Processing](./region_processing) section.
+The `sample_osd` program is used to overlay timestamps and Chinese text `osd` on the `YUV` data output from the `vps` channel. For more advanced `osd` image processing, please refer to the [Region Processing](./region_processing.md) section.
 
 ### Program Development
 
@@ -672,7 +672,7 @@ The `sample_osd` program is used to overlay timestamps and Chinese text `osd` on
 
 The source code is located at: `/app/multimedia_samples/sample_osd`
 
-```
+```text
 .
 |-- 1280720.yuv       # Backfill using NV12 format file
 |-- main.c            # Main program
@@ -721,7 +721,7 @@ The `YUV` image output by the `vps` channel after overlaying `osd` is shown in t
 
 The source code is located at: `/app/multimedia_samples/sample_video_codec`
 
-```
+```text
 .
 ├── example_vdec_basic
 ├── example_vdec_two_channel
@@ -838,7 +838,7 @@ The `sample_vot program` initializes the `VOT` module and implements the functio
 
 The source code is located in:`/app/multimedia_samples/sample_vot`
 
-```
+```text
 .```
 
 ├── 1280_720yuv8.yuv                      # Playback using 720P NV12 format file
@@ -930,7 +930,7 @@ The `sample_lcd program` initializes the `VOT` module and reads one frame of NV1
 
 The source code is located at: `/app/multimedia_samples/sample_lcd`
 
-```
+```text
 .
 ├── 720x1280.yuv	# NV12 format file for playback
 ├── Makefile		# Compilation makefile

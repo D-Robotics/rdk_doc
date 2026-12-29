@@ -8,7 +8,7 @@ The **rdkos_info command** is used to collect the software and hardware versions
 
 ## Syntax
 
-```
+```bash
 sudo rdkos_info [options]
 ```
 
@@ -26,13 +26,13 @@ All options are optional. If you run `rdkos_info` without any option parameter, 
 
 Default usage
 
-```
+```bash
 sudo rdkos_info
 ```
 
 Partial output is as follows:
 
-```
+```text
 ================ RDK System Information Collection ================
 
 [Hardware Model]:

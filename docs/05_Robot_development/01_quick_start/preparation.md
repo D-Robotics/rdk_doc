@@ -9,49 +9,49 @@ import Tabs from '@theme/Tabs';
 import TabItem from '@theme/TabItem';
 ```
 
-TogetheROS.Bot支持在RDK和X86平台的Ubuntu 20.04/Ubuntu 22.04系统上安装。使用Ubuntu系统通过DEB包安装的方式简单快捷，建议初期体验的用户尽量采用该方式进行安装。
+TogetheROS.Bot支持在 RDK 和 X86 平台的 Ubuntu 20.04/Ubuntu 22.04 系统上安装。使用 Ubuntu 系统通过 DEB 包安装的方式简单快捷，建议初期体验的用户尽量采用该方式进行安装。
 
-接下来分别介绍RDK和X86平台环境准备详情。
+接下来分别介绍 RDK 和 X86 平台环境准备详情。
 
-## RDK平台
+## RDK 平台 {#rdk平台}
 
 ### 系统安装
 
-安装tros.b之前，建议用户将RDK系统镜像升级到最新版本，Ubuntu 20.04/Ubuntu 22.04镜像烧录方法：
+安装tros.b之前，建议用户将 RDK 系统镜像升级到最新版本，Ubuntu 20.04/Ubuntu 22.04 镜像烧录方法：
 
 <Tabs groupId="tros-distro">
 <TabItem value="RDK X3/X5/Ultra" label="RDK X3/X5/Ultra">
 
-[Ubuntu镜像烧录方法](/install_os/)
+[Ubuntu 镜像烧录方法](/install_os/)
 
 :::caution **注意**
-- **如果您使用的是RDK X3，并且安装的是1.x版本系统，需要将系统升级到2.x版本。**
-- **系统版本号查看方法以及详细说明，请查看[FAQs](/docs/08_FAQ/03_applications_and_examples.md)。**
+- **如果您使用的是 RDK X3，并且安装的是1.x版本系统，需要将系统升级到2.x版本。**
+- **系统版本号查看方法以及详细说明，请查看 [FAQs](/docs/08_FAQ/03_applications_and_examples.md)。**
 :::
 
 </TabItem>
 <TabItem value="RDK S100" label="RDK S100">
 
-[Ubuntu镜像烧录方法](/rdk_s/02_install_os)
+[Ubuntu 镜像烧录方法](/rdk_s/02_install_os)
 
 </TabItem>
 </Tabs>
 
-如果已经安装镜像，可以通过命令`sudo apt update`和`sudo apt upgrade`完成升级。
+如果已经安装镜像，可以通过命令 `sudo apt update` 和 `sudo apt upgrade` 完成升级。
 
 :::caution **注意**
-**如果`sudo apt update`命令执行失败或报错，请查看[常见问题](/docs/08_FAQ/01_hardware_and_system.md)章节的`Q10: apt update 命令执行失败或报错如何处理？`解决。**
+**如果 `sudo apt update` 命令执行失败或报错，请查看 [常见问题](/docs/08_FAQ/01_hardware_and_system.md) 章节的 `Q10: apt update 命令执行失败或报错如何处理？` 解决。**
 :::
 
 ### 系统配置
 
-镜像成功烧写后，需要配置RDK IP地址，方便日常使用。登录用户名：root 密码：root。
+镜像成功烧录后，需要配置 RDK IP 地址，方便日常使用。登录用户名：root 密码：root。
 
 :::caution **注意**
 为方便后续顺利安装和使用tros.b，请使用**root**账户进行登录。
 :::
 
-体验和开发过程中经常需要使用scp/ssh等命令通过IP地址访问RDK，因此这里推荐使用动态配置，参考：
+体验和开发过程中经常需要使用scp/ssh等命令通过 IP 地址访问 RDK，因此这里推荐使用动态配置，参考：
 
 <Tabs groupId="tros-distro">
 <TabItem value="RDK X3/X5/Ultra" label="RDK X3/X5/Ultra">
@@ -66,7 +66,7 @@ TogetheROS.Bot支持在RDK和X86平台的Ubuntu 20.04/Ubuntu 22.04系统上安�
 </TabItem>
 </Tabs>
 
-尝试ping百度服务器
+尝试 ping 百度服务器
 
 ```shell
 root@ubuntu:~# ping www.baidu.com
@@ -84,11 +84,11 @@ rtt min/avg/max/mdev = 4.100/4.348/4.978/0.291 ms
 
 ```
 
-ping命令正常返回说明互联网访问以及DNS配置均正确
+ping 命令正常返回说明互联网访问以及 DNS 配置均正确
 
-升级系统镜像以及源信息`sudo apt update` `sudo apt upgrade`
+升级系统镜像以及源信息 `sudo apt update` `sudo apt upgrade`
 
-测试ssh，`ssh root@RDK IP地址` 这里RDK IP地址为10.64.61.228，因此输入`ssh root@10.64.61.228`，第一次ssh登陆会有如下提示
+测试 ssh，`ssh root@RDK IP地址` 这里 RDK IP 地址为 10.64.61.228，因此输入 `ssh root@10.64.61.228`，第一次 ssh 登录会有如下提示
 
 ```shell
  ssh root@10.64.61.241
@@ -97,7 +97,7 @@ ECDSA key fingerprint is SHA256:5NQuzIkfNYZftPkxrzCugbQs5Gy5CEC5U3Nhtu+sJs8.
 Are you sure you want to continue connecting (yes/no/[fingerprint])? yes
 ```
 
-输入`yes`回车，输入密码：root，即可正常访问RDK
+输入 `yes` 回车，输入密码：root，即可正常访问 RDK
 
 ```dotnetcli
 ssh root@10.64.61.241
@@ -117,6 +117,6 @@ Last login: Sat Apr  2 05:57:05 2022 from 10.64.37.219
 root@ubuntu:~#
 ```
 
-## X86平台
+## X86 平台 {#x86平台}
 
-使用X86平台物理机安装Ubuntu 20.04 64位系统，并配置好网络环境。也可使用虚拟机安装或docker，但是运行效率可能会较低。
+使用 X86 平台物理机安装 Ubuntu 20.04 64 位系统，并配置好网络环境。也可使用虚拟机安装或 docker，但是运行效率可能会较低。

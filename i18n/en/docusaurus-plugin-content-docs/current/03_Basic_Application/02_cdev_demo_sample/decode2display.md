@@ -11,7 +11,7 @@ decode2display is a **C language interface** development code example located in
 The following image shows the phenomenon of the RDK connected to an HDMI screen during program execution and the network terminal output through SSH connection to the RDK.\
 The HDMI screen will loop playback the decoded file, while the VScode remote RDK network terminal continuously prints the program's execution status.
 
-![output-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2dsiplay_output.png)
+![output-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2dsiplay_output.png)
 
 ## Hardware Preparation
 Prepare an RDK development board and log in to the desktop via HDMI.
@@ -19,13 +19,13 @@ Prepare an RDK development board and log in to the desktop via HDMI.
 ### Hardware Connection
 This example does not require a mouse and keyboard, so only an HDMI display, Ethernet port, and power cable are connected here.
 
-![connect-img](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
+![connect-img](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/hardware-connect.png)
 
 ## Quick Start
 
 ### Code and Board Location
 Navigate to the `/app/cdev_demo/decode2display` location, where you can see the decode2display example contains 2 files:
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# tree
 .
 ├── decoder2display.c
@@ -35,7 +35,7 @@ root@ubuntu:/app/cdev_demo/decode2display# tree
 
 ### Compilation and Execution
 We can directly use the make command in this directory to compile the decoder2display executable file.
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# tree
 .
 ├── decoder2display
@@ -50,7 +50,7 @@ root@ubuntu:/app/cdev_demo/decode2display# tree
 - **Second**, we use `systemctl stop lightdm` to stop the display service.
 - **Finally**, we use the `./decoder2display` command. The default execution result is to decode the 1920x1080.h264 file and display it on the monitor.
 
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# sudo ./decoder2display -w 1920 -h 1080 -i 1920x1080.h264
 Opened DRM device: /dev/dri/card0
 1920x1080
@@ -146,14 +146,14 @@ add mapping dma_buf_fd:57 fb_id:79, mapping_count: 2
 
 The content displayed on the HDMI screen is as follows:
 
-![HDMI_IMG](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
+![HDMI_IMG](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_vlc.png)
 
 
 ## Detailed Introduction
 
 ### Sample Program Parameter Options Description
 We can directly execute the target file to confirm the parameter options description:
-```
+```bash
 root@ubuntu:/app/cdev_demo/decode2display# sudo ./decoder2display 
 Usage: decoder2display [OPTION...]
 decode2display sample -- An example of streaming video decoding to the display
@@ -173,12 +173,12 @@ Where:\
 This Sample is implemented based on the spcdev interface. It parses the parameters passed to main, obtains the display resolution through libspcdev.so API, initializes the decoder and display modules, and determines whether VPS is needed based on the adapted resolution and display resolution.
 
 <center>
-![software_arch](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_software_arch.png)
+![software_arch](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_software_arch.png)
 </center>
 
 ### API Flow Description
 <center>
-![API_Flow](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_api_flow.png)
+![API_Flow](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/03_Basic_Application/02_cdev_demo_sample/image/cdev_decode2display_api_flow.png)
 </center>
 
 ### FAQ

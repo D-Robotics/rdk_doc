@@ -11,7 +11,7 @@ import TabItem from '@theme/TabItem';
 
 ## 功能介绍
 
-小车手势控制App功能为通过手势控制机器人小车运动，包括左右旋转和前后平移运动。App由MIPI图像采集、人体检测和跟踪、人手关键点检测、手势识别、手势控制策略、图像编解码、Web展示端组成，流程如下图：
+小车手势控制 App 功能为通过手势控制机器人小车运动，包括左右旋转和前后平移运动。App 由 MIPI 图像采集、人体检测和跟踪、人手关键点检测、手势识别、手势控制策略、图像编解码、Web 展示端组成，流程如下图：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/gesture_ctrl_workflow.jpg)
 
@@ -19,12 +19,12 @@ import TabItem from '@theme/TabItem';
 
 | 控制手势              | 手势功能 | 手势动作举例                                                           |
 | --------------------- | -------- | ---------------------------------------------------------------------- |
-| 666手势/Awesome       | 前进     | ![image-awesome](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/image-awesome.jpeg)       |
+| 666 手势/Awesome       | 前进     | ![image-awesome](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/image-awesome.jpeg)       |
 | yeah/Victory          | 后退     | ![image-victory](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/image-victory.jpeg)       |
 | 大拇指向右/ThumbRight | 右转     | ![image-thumbright](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/image-thumbright.jpeg) |
 | 大拇指向左/ThumbLeft  | 左转     | ![image-thumbleft](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/image-thumbleft.jpeg)   |
 
-App以PC端Gazebo仿真环境下的虚拟小车举例，发布的控制指令也可以直接用于控制实物小车。
+App 以 PC 端 Gazebo 仿真环境下的虚拟小车举例，发布的控制指令也可以直接用于控制实物小车。
 
 代码仓库： (https://github.com/D-Robotics/gesture_control)
 
@@ -32,27 +32,27 @@ App以PC端Gazebo仿真环境下的虚拟小车举例，发布的控制指令也
 
 | 平台                             | 运行方式     | 示例功能                                                                           |
 | -------------------------------- | ------------ | ---------------------------------------------------------------------------------- |
-| RDK X3, RDK X3 Module | Ubuntu 20.04 (Foxy), Ubuntu 22.04 (Humble) | 启动MIPI/USB摄像头获取图像，并进行手势识别以及手势控制，最后通过Gazebo展示控制效果 |
-| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | 启动MIPI/USB摄像头获取图像，并进行手势识别以及手势控制，最后通过Gazebo展示控制效果 |
-| RDK Ultra | Ubuntu 20.04 (Foxy) | 启动MIPI/USB摄像头获取图像，并进行手势识别以及手势控制，最后通过Gazebo展示控制效果 |
+| RDK X3, RDK X3 Module | Ubuntu 20.04 (Foxy), Ubuntu 22.04 (Humble) | 启动 MIPI/USB 摄像头获取图像，并进行手势识别以及手势控制，最后通过 Gazebo 展示控制效果 |
+| RDK X5, RDK X5 Module | Ubuntu 22.04 (Humble) | 启动 MIPI/USB 摄像头获取图像，并进行手势识别以及手势控制，最后通过 Gazebo 展示控制效果 |
+| RDK Ultra | Ubuntu 20.04 (Foxy) | 启动 MIPI/USB 摄像头获取图像，并进行手势识别以及手势控制，最后通过 Gazebo 展示控制效果 |
 
 ## 准备工作
 
-### RDK平台
+### RDK 平台 {#rdk平台}
 
-1. RDK已烧录好Ubuntu 20.04/Ubuntu 22.04系统镜像。
+1. RDK 已烧录好 Ubuntu 20.04/Ubuntu 22.04 系统镜像。
 
-2. RDK已成功安装TogetheROS.Bot。
+2. RDK 已成功安装TogetheROS.Bot。
 
-3. RDK已安装MIPI或者USB摄像头。
+3. RDK 已安装 MIPI 或者 USB 摄像头。
 
-4. 和RDK在同一网段（有线或者连接同一无线网，IP地址前三段需保持一致）的PC，PC端需要安装的环境包括：
+4. 和 RDK 在同一网段（有线或者连接同一无线网，IP 地址前三段需保持一致）的 PC，PC 端需要安装的环境包括：
 
  <Tabs groupId="tros-distro">
  <TabItem value="foxy" label="Foxy">
 
-   - Ubuntu 20.04系统和[ROS2 Foxy桌面版](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html)
-   - Gazebo和Turtlebot3相关的功能包，安装方法：
+   - Ubuntu 20.04 系统和 [ROS2 Foxy 桌面版](https://docs.ros.org/en/foxy/Installation/Ubuntu-Install-Debians.html)
+   - Gazebo 和 Turtlebot3 相关的功能包，安装方法：
 
     ```shell
     sudo apt-get install ros-foxy-gazebo-*
@@ -63,8 +63,8 @@ App以PC端Gazebo仿真环境下的虚拟小车举例，发布的控制指令也
  </TabItem>
  <TabItem value="humble" label="Humble">
 
-   - Ubuntu 22.04系统和[ROS2 Humble桌面版](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
-   - Gazebo和Turtlebot3相关的功能包，安装方法：
+   - Ubuntu 22.04 系统和 [ROS2 Humble 桌面版](https://docs.ros.org/en/humble/Installation/Ubuntu-Install-Debians.html)
+   - Gazebo 和 Turtlebot3 相关的功能包，安装方法：
 
     ```shell
     sudo apt-get install ros-humble-gazebo-*
@@ -77,13 +77,13 @@ App以PC端Gazebo仿真环境下的虚拟小车举例，发布的控制指令也
 
 ## 使用介绍
 
-### RDK平台
+### RDK 平台 {#rdk平台-1}
 
-运行小车手势控制App后，通过“666手势/Awesome”手势控制小车前进，“yeah/Victory”手势控制小车后退，“大拇指向右/ThumbRight”手势控制小车右转，“大拇指向左/ThumbLeft”手势控制小车左转。其中左转/右转分别是向人的左/右方向（大拇指的指向）转动。
+运行小车手势控制 App 后，通过“666 手势/Awesome”手势控制小车前进，“yeah/Victory”手势控制小车后退，“大拇指向右/ThumbRight”手势控制小车右转，“大拇指向左/ThumbLeft”手势控制小车左转。其中左转/右转分别是向人的左/右方向（大拇指的指向）转动。
 
-App启动后可以在PC端浏览器上渲染显示sensor发布的图片和对应的算法结果（浏览器输入 `http://IP:8000`，IP为RDK的IP地址）。
+App 启动后可以在 PC 端浏览器上渲染显示 sensor 发布的图片和对应的算法结果（浏览器输入 `http://IP:8000`，IP 为 RDK 的 IP 地址）。
 
-PC端启动仿真环境：
+PC 端启动仿真环境：
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -111,7 +111,7 @@ ros2 launch turtlebot3_gazebo empty_world.launch.py
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_tracking/gazebo.jpeg)
 
-**使用mipi摄像头发布图片**
+**使用 mipi 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -156,7 +156,7 @@ ros2 launch gesture_control gesture_control.launch.py
 
 </Tabs>
 
-**使用USB摄像头发布图片**
+**使用 USB 摄像头发布图片**
 
 <Tabs groupId="tros-distro">
 <TabItem value="foxy" label="Foxy">
@@ -203,7 +203,7 @@ ros2 launch gesture_control gesture_control.launch.py
 
 ## 结果分析
 
-在RDK运行终端输出如下信息：
+在 RDK 运行终端输出如下信息：
 
 ```shell
 [gesture_control-7] [WARN] [1652965757.159500951] [GestureControlEngine]: frame_ts_ms: 3698315358, track_id: 2, tracking_sta: 1, gesture: 14
@@ -214,11 +214,11 @@ ros2 launch gesture_control gesture_control.launch.py
 [gesture_control-7] [WARN] [1652965757.232207513] [GestureControlEngine]: do move, direction: 0, step: 0.500000
 ```
 
-以上log截取了一段通过手势控制小车运动的处理结果。其中tracking_sta值为1，表示处于手势控制状态，tracking_sta值为0表示识别到手势。
+以上 log 截取了一段通过手势控制小车运动的处理结果。其中 tracking_sta 值为 1，表示处于手势控制状态，tracking_sta 值为 0 表示识别到手势。
 
-从时间戳frame_ts_ms: 3698315358开始通过666手势（gesture: 14）控制小车以0.5m/s的速度前进运动（do move, direction: 0, step: 0.500000）。
+从时间戳 frame_ts_ms: 3698315358 开始通过 666 手势（gesture: 14）控制小车以0.5m/s的速度前进运动（do move, direction: 0, step: 0.500000）。
 
-PC端在终端使用`ros2 topic list`命令可以查询到RDK的topic信息：
+PC 端在终端使用 `ros2 topic list` 命令可以查询到 RDK 的 topic 信息：
 
 ```shell
 $ ros2 topic list
@@ -233,9 +233,9 @@ $ ros2 topic list
 /rosout
 ```
 
-其中`/image`是RDK发布的从MIPI sensor采集图像后经过JPEG格式编码的图片，`/hobot_hand_gesture_detection`是RDK发布的包含手势识别信息的算法msg，`/cmd_vel`是RDK发布的运动控制指令。
+其中 `/image` 是 RDK 发布的从 MIPI sensor 采集图像后经过 JPEG 格式编码的图片，`/hobot_hand_gesture_detection` 是 RDK 发布的包含手势识别信息的算法 msg，`/cmd_vel` 是 RDK 发布的运动控制指令。
 
-PC端在终端使用`ros2 topic echo /cmd_vel`命令可以查看到RDK发布的运动控制指令：
+PC 端在终端使用 `ros2 topic echo /cmd_vel` 命令可以查看到 RDK 发布的运动控制指令：
 
 ```shell
 linear:
@@ -258,6 +258,6 @@ angular:
 ---
 ```
 
-PC端仿真环境中小车按照手势动作运动，仿真小车运动效果如下：
+PC 端仿真环境中小车按照手势动作运动，仿真小车运动效果如下：
 
 ![](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/04_apps/image/car_gesture_control/gesture_ctrl.gif)

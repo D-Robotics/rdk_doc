@@ -4,19 +4,19 @@ sidebar_position: 2
 
 # 8.2 Interfaces, Peripherals, and Drivers
 
-### 40-pin GPIO Interface
+## 40-pin GPIO Interface
 
-#### Q1: Does the development board support using VDD_5V from the 40PIN header as a power input?
+### Q1: Does the development board support using VDD_5V from the 40PIN header as a power input?
 **A:** Supported on development board versions V1.2 and above. You can usually confirm the version by checking the silkscreen information on the PCB. Please operate with caution and ensure your board version supports this feature—incorrect power supply may cause hardware damage.
 
-#### Q2: Can I control the 40-pin GPIO interface using C/C++?
+### Q2: Can I control the 40-pin GPIO interface using C/C++?
 **A:** Yes, it is supported. Refer to relevant articles and code samples in the Horizon Developer Community, such as:
 * [Sunrise X3Pi WiringPi](https://developer.d-robotics.cc/forumDetail/109609560406362634) (a C/C++ GPIO library adapted for RDK X3)
 * Check the official documentation for your RDK model for chapters on GPIO development, which usually provide low-level operation methods or recommended libraries.
 
-### Serial Port
+## Serial Port
 
-#### Q3: No debug serial log output after powering on the board. What should I do?
+### Q3: No debug serial log output after powering on the board. What should I do?
 **A:** Please troubleshoot as follows:
 1.  **Power Indicator:** Check if the red power LED on the board is lit. If not, resolve the power issue first.
 2.  **Serial Cable Connection:**
@@ -35,9 +35,9 @@ sidebar_position: 2
 4.  **USB-to-Serial Driver:** Ensure the driver for the USB-to-serial module is correctly installed on your PC.
 5.  **Try Other Modules or USB Ports:** Rule out hardware issues with the module or USB port.
 
-### Network Interface
+## Network Interface
 
-#### Q4: The board cannot access the Internet after connecting to the network. How to troubleshoot?
+### Q4: The board cannot access the Internet after connecting to the network. How to troubleshoot?
 **A:**
 1.  **Check Physical Connection:**
     * **Wired:** Ensure the Ethernet cable is properly connected to both the board and the router/switch, and the indicator lights are normal.
@@ -54,7 +54,7 @@ sidebar_position: 2
     * Use `ping <gateway IP>` to test connectivity to the gateway.
 5.  **Refer to Official Docs:** For detailed steps and troubleshooting, see the "[Network Configuration](../02_System_configuration/01_network_blueteeth.md)" section (replace with the actual valid doc path).
 
-#### Q5: Unable to connect to the board via SSH. What could be the reason?
+### Q5: Unable to connect to the board via SSH. What could be the reason?
 **A:**
 * **Error: `Connection timed out`:**
     * **Reason:** Indicates a network-level issue—your PC cannot find or connect to the board's SSH port (default 22).
@@ -74,7 +74,7 @@ sidebar_position: 2
         3.  Try the default account and password (if not changed).
     ![SSH authentication failure example](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/08_FAQ/image/interface/image-20221124201544978.png)
 
-#### Q6: Wi-Fi connection is unstable or slow. What should I do?
+### Q6: Wi-Fi connection is unstable or slow. What should I do?
 **A:**
 1.  **Signal Strength & Interference:**
     * The onboard Wi-Fi antenna may have limited performance, especially with metal cases, large heatsinks, or other electronic interference.
@@ -86,7 +86,7 @@ sidebar_position: 2
 4.  **Network Load:** Check if other devices on the LAN are using excessive bandwidth.
 5.  **2.4GHz vs 5GHz:** If both your board and router support 5GHz Wi-Fi, try connecting to it for less interference and higher speed (note: 5GHz has weaker wall penetration than 2.4GHz).
 
-#### Q7: No `wlan0` (or similar) wireless interface found with `ifconfig`. How to fix?
+### Q7: No `wlan0` (or similar) wireless interface found with `ifconfig`. How to fix?
 **A:** If `ifconfig` or `ip addr` does not show a wireless interface (like `wlan0`), possible causes and solutions:
 1.  **RFKill (Software Block):**
     * The wireless module may be soft-blocked by RFKill.
@@ -102,16 +102,16 @@ sidebar_position: 2
 3.  **Hardware Issue:** Rarely, the Wi-Fi module itself may be faulty.
 4.  **System Image or Config:** Ensure your system image supports the onboard Wi-Fi module and relevant kernel configs are enabled.
 
-### USB Interface
+## USB Interface
 
-#### Q8: What is the default device node for a USB camera on the board?
+### Q8: What is the default device node for a USB camera on the board?
 **A:** On Horizon RDK boards (e.g., RDK X3 series), when you connect a standard UVC (USB Video Class) camera, the video device node in Linux is usually **not** `/dev/video0` as on PCs.
 * **Default device node is usually:** `/dev/video8`
 * It may also be `/dev/video9`, `/dev/video10`, etc., if there are other video devices or multiple USB cameras.
 
 After plugging in the camera, run `ls /dev/video*` to check the actual device node. When using OpenCV, specify the correct device number (e.g., `cv2.VideoCapture(8)`).
 
-#### Q9: No `/dev/video8` (or other) device node after plugging in a USB camera. What should I do?
+### Q9: No `/dev/video8` (or other) device node after plugging in a USB camera. What should I do?
 **A:**
 1.  **Check if the camera works:** Connect the USB camera to a PC to verify it is recognized and works.
 2.  **Check USB connection:** Ensure the camera is firmly plugged into the board's USB Host port. Try re-plugging or using another USB Host port if available.
@@ -122,7 +122,7 @@ After plugging in the camera, run `ls /dev/video*` to check the actual device no
 5.  **USB Power Issue:** Some high-power cameras may require more current than the USB port provides. Try using a powered USB hub.
 6.  **Driver Compatibility:** Most USB cameras follow the UVC standard, and the RDK Linux kernel usually includes the UVC driver. Rare non-standard cameras may have compatibility issues.
 
-#### Q10: USB gamepad/joystick not working, no `/dev/input/js0` device node. How to fix?
+### Q10: USB gamepad/joystick not working, no `/dev/input/js0` device node. How to fix?
 **A:** If no `/dev/input/jsX` (e.g., `js0`) device node appears after plugging in a USB gamepad, it's usually due to missing kernel drivers or user-space tools.
 1.  **Update the system:** Make sure your board's system is up to date, as newer systems may include more drivers.
     ```bash
@@ -145,9 +145,9 @@ After plugging in the camera, run `ls /dev/video*` to check the actual device no
     Press buttons or move sticks to see output in the terminal.
 5.  **Check kernel logs:** If still not working, check `dmesg` after plugging in the gamepad for errors.
 
-### MIPI CSI Interface
+## MIPI CSI Interface
 
-#### Q11: MIPI camera not detected by `i2cdetect`. What could be the reason?
+### Q11: MIPI camera not detected by `i2cdetect`. What could be the reason?
 **A:**
 1.  **Incorrect camera connection:**
     * **FPC cable direction:** Ensure the FPC cable is inserted in the correct direction (usually the blue stiffener faces the connector latch, or follow board/camera markings). Incorrect insertion prevents communication.
@@ -160,7 +160,7 @@ After plugging in the camera, run `ls /dev/video*` to check the actual device no
 5.  **Camera/FPC damage:** If all else fails, the camera or FPC cable may be physically damaged.
 6.  **Device tree config:** Ensure the Linux device tree is correctly configured for the MIPI interface and camera model.
 
-#### Q12: Running a MIPI camera sample program gives `ValueError: invalid literal for int() with base 10: b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'`. How to fix?
+### Q12: Running a MIPI camera sample program gives `ValueError: invalid literal for int() with base 10: b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'`. How to fix?
 **A:** This error means the program expected a numeric string (e.g., '1080'), but received an error message mixed with a number. In this case, `b'open device /dev/lt8618_ioctl failed\ndevice not open\n1080'` suggests the program failed to open the display device (`/dev/lt8618_ioctl`, likely an HDMI control interface), causing the error.
 
 **Main causes and solutions:**
@@ -174,9 +174,9 @@ After plugging in the camera, run `ls /dev/video*` to check the actual device no
     * Ensure the HDMI monitor is connected and recognized (if required).
     * Check kernel logs (`dmesg`) for errors about `lt8618` or display initialization.
 
-### Display Interface
+## Display Interface
 
-#### Q13: What resolutions does the board's HDMI interface support?
+### Q13: What resolutions does the board's HDMI interface support?
 **A:** Supported HDMI resolutions depend on the **board model (RDK X3, X5, Ultra, etc.), SoC, and RDK OS version**.
 * **General support:** Most RDK boards support common resolutions such as:
     * 1920x1080 (1080p) @ 60Hz/50Hz/30Hz

@@ -27,9 +27,9 @@ The overall process of Calibration and QAT is shown in the following figure:
 
 The steps are described as follows:
 
-1. Build and train a floating-point model. Refer to the [**Floating Point Model Acquisition**](./quick_start#Float-Model) section of the horizon_plugin_pytorch quick start chapter for more information.
+1. Build and train a floating-point model. Refer to the [**Floating Point Model Acquisition**](./quick_start.md#Float-Model) section of the horizon_plugin_pytorch quick start chapter for more information.
 
-2. Insert an Observer node into the floating-point model. Refer to the [**Calibration**](./quick_start#Calibration) section of the horizon_plugin_pytorch quick start chapter for more information. Before converting the floating-point model using the `prepare_qat_fx` method, the model needs to be set with a `qconfig`.
+2. Insert an Observer node into the floating-point model. Refer to the [**Calibration**](./quick_start.md#Calibration) section of the horizon_plugin_pytorch quick start chapter for more information. Before converting the floating-point model using the `prepare_qat_fx` method, the model needs to be set with a `qconfig`.
 
     ```python
         model.qconfig = horizon.quantization.get_default_qconfig()
@@ -2328,7 +2328,7 @@ After running, the following files will be generated in the current directory or
 Currently, only the **RDK Ultra** with BPU architecture set to "BAYES" supports setting "int16" quantization.
 :::
 
-```
+```text
 - Mean: The mean value of the data.
     
 - Var: Variance of the data. If the variance is NaN, and min=max=mean, it means there is only one value. If the variance is large, it indicates that the data distribution in the array is uneven and may not be suitable for quantization.

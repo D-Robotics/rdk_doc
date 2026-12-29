@@ -8,7 +8,7 @@ sidebar_position: 1
 
 ## 语法说明
 
-```
+```text
 ifconfig [-a] [-v] [-s] <interface> [[<AF>] <address>]
   [add <address>[/<prefixlen>]]
   [del <address>[/<prefixlen>]]
@@ -50,7 +50,7 @@ ifconfig [-a] [-v] [-s] <interface> [[<AF>] <address>]
 
 常用命令
 
-```
+```text
 ifconfig   #处于激活状态的网络接口
 ifconfig -a  #所有配置的网络接口，不论其是否激活
 ifconfig eth0  #显示eth0的网卡信息
@@ -63,7 +63,7 @@ ifconfig eth0 up
 ifconfig eth0 down
 ```
 
-配置IP地址
+配置 IP 地址
 
 ```shell
 ifconfig eth0 192.168.1.10

@@ -2,7 +2,7 @@
 sidebar_position: 1
 ---
 
-# RDK X系列历史发布
+# RDK X 系列历史发布 {#rdk-x系列历史发布}
 
 ## RDK X5
 
@@ -40,7 +40,7 @@ sidebar_position: 1
 
 **5. GPU 桌面体验优化**
 
-  - 修复相关BUG，解决GPU鼠标残留，VLC工具无法使用等问题。
+  - 修复相关 BUG，解决 GPU 鼠标残留，VLC 工具无法使用等问题。
 
 **6. 同步 SDK 最新版本**
 
@@ -81,7 +81,7 @@ sidebar_position: 1
 
 **（1）系统与启动稳定性**
 
-- **EMMC/SD 启动可靠性增强**：适配多品牌 SD/TF 卡，显著提高冷启动与热重启的成功率与兼容性。
+- **eMMC/SD 启动可靠性增强**：适配多品牌 SD/Micro SD 卡，显著提高冷启动与热重启的成功率与兼容性。
 - **系统配置一致性优化**：srpi-config 音频配置流程改进，与 Ubuntu PulseAudio 通道切换保持同步，减少用户额外配置成本。
 
 **（2）媒体链路与显示适配**
@@ -162,13 +162,13 @@ RDK X5 V3.3.3 版本已同步至：
 
 ---
 
-### TROS算法升级 & 版本号：3.2.3
+### TROS 算法升级 & 版本号：3.2.3 {#tros算法升级--版本号323}
 
 #### 镜像更新
 
 - **20250610**  
   - 更新 ROS 仓库 GPG 签名密钥  
-  - 支持[实时内核切换](../Advanced_development/linux_development/realtime_kernel#x5系列板卡)  
+  - 支持 [实时内核切换](../Advanced_development/linux_development/realtime_kernel#x5系列板卡)  
   - 集成最新版 miniboot 固件，使用 `rdk-miniboot-update` 命令烧录 NAND 后，会释放更多内存给系统
 - **20250604**  
   - 修复配置幻尔载板系统启动失败的问题
@@ -178,7 +178,7 @@ RDK X5 V3.3.3 版本已同步至：
 - **桌面显示优化**：Ubuntu 桌面支持 3D GPU 加速渲染，视觉体验更流畅
 - **音频子板适配新增**：支持 微雪 WM8960 Audio HAT 与 幻尔载板，加快语音方案集成效率
 - **WIFI 驱动升级**：增强弱信号环境下连接稳定性，优化休眠/唤醒过程中的自动重连机制
-- **Sensor采集框架支持扩展**：集成 V4L2 框架，已适配 imx477、ov5647、imx219，更多 Sensor 支持持续更新中
+- **Sensor 采集框架支持扩展**：集成 V4L2 框架，已适配 imx477、ov5647、imx219，更多 Sensor 支持持续更新中
 - **网络与远程优化**：默认切换至 iptables legacy 模式，VNC 显示流畅性提升，远程桌面不卡顿
 - **接口增强**：CAN 接口稳定性优化，解决高速数据丢包问题。`srpi-config` 工具新增 Uart7 支持，提升串口扩展能力
 - **存储兼容性优化**：提升对 SD 卡的兼容性，适配更多存储卡型号
@@ -195,13 +195,13 @@ RDK X5 V3.3.3 版本已同步至：
 
 #### 核心功能亮点
 
-- **系统备份**：全新 `rdk-backup` 工具，一键备份当前系统，轻松生成可烧录镜像。详见 [rdk-backup介绍](../Appendix/rdk-command-manual/cmd_rdk-backup)
+- **系统备份**：全新 `rdk-backup` 工具，一键备份当前系统，轻松生成可烧录镜像。详见 [rdk-backup 介绍](../Appendix/rdk-command-manual/cmd_rdk-backup)
 - **配置管理**：支持使用 `config.txt` 配置 40pin 引脚在 U-Boot 阶段的初始化状态，提升系统启动稳定性
 - **触摸屏增强**：新增双击和长按操作，长按模拟右键，屏幕控制更加灵活
 - **设备树覆盖支持**：增加 1_wire 设备树覆盖（dtoverlay）示例，为定制硬件连接提供更多选择
 - **双目算法升级**：StereoNet 深度算法升级，显著提升深度效果；新增 ZED 相机支持，实现双目图像采集，搭配 StereoNet 轻松构建智能视觉系统
 - **全新应用方案：智能视频盒子**：`hobot_rtsp_client` 支持 RTSP 拉流、解码、智能推理，并通过 Web 界面展示推理结果，快速集成边缘 AI 解决方案
-- **开放词汇检测方案：DOSOD**：`hobot_dosod` 基于地瓜自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活
+- **开放词汇检测方案：DOSOD**：`hobot_dosod` 基于 D-Robotics 自研的开放性词汇检测算法，提供端侧部署方案，让语音交互更灵活
 
 #### 问题修复与优化
 
@@ -332,7 +332,7 @@ RDK X5 V3.3.3 版本已同步至：
 1. `cat /etc/version` 显示 1.x.x
 2. 不能使用 `rdkos_info` 命令
 3. 老系统，无开源源代码，使用老手册，细小 bug 在新版本镜像中修复
-4. 地瓜源域名和密钥有修改
+4. D-Robotics 源域名和密钥有修改
 
 ## TogetheROS.Bot
 
@@ -396,7 +396,7 @@ RDK X5 V3.3.3 版本已同步至：
 #### V1.1.0
 
 - 开放内核驱动编译环境。
-- 优化 TF 卡兼容性。
+- 优化 Micro SD 卡兼容性。
 - 新增小车巡线、自动泊车场景应用示例。
 - 新增多款摄像头适配。
 - 新增舜宇 RGBD 模组适配。
@@ -423,7 +423,7 @@ RDK X5 V3.3.3 版本已同步至：
 - hobot_cv 支持 pyramid 输出。
 - 系统软件新增 rtsp 视频流硬解码、Python API。
 - 修复 AI 模型加载 I2C 报错、python pwm 设置周期问题、spi 只写/只读问题。
-- 修复以太网和 wifi 同时启动报错。
+- 修复以太网和 Wi-Fi 同时启动报错。
 - 新增 4 路麦克风音频子板说明。
 
 #### V1.0.3

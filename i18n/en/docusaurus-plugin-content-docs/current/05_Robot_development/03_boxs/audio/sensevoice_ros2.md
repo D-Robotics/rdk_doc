@@ -1,7 +1,7 @@
 ---
 sidebar_position: 2
 ---
-# Sensevoice
+# SenseVoice
 
 ```mdx-code-block
 import Tabs from '@theme/Tabs';
@@ -140,6 +140,6 @@ $ ros2 topic list
 /asr_text
 ```
 
-The **/asr_text** topic only produces output after hearing the specific wake-up phrase "Hello, Digua Robot." The result of `ros2 topic echo /asr_text` is shown below:
+The **/asr_text** topic only produces output after hearing the specific wake-up phrase "Hello, D-Robotics Robot." The result of `ros2 topic echo /asr_text` is shown below:
 
-![Execution Result](http://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/audio_asr.jpg)
+![Execution Result](https://rdk-doc.oss-cn-beijing.aliyuncs.com/doc/img/05_Robot_development/03_boxs/function/image/box_adv/audio_asr.jpg)

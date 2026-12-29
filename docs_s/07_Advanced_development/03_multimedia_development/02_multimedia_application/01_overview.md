@@ -10,11 +10,11 @@
 
 ## 示例源码目录结构
 
-所有示例代码的源码存放在设备的`/app/multimedia_samples` 目录下。
+所有示例代码的源码存放在设备的 `/app/multimedia_samples` 目录下。
 
 源码目录结构如下，按照功能和场景进行命名区分。
 
-```
+```text
 .
 ├── chip_base_test    # 驱动功能单元测试，请查阅 [ BSP 开发指南 - 驱动功能单元测试 ] 了解使用方法
 ├── Makefile.in       # Makefile 的参数配置，包括交叉编译工具链，头文件、库文件引用等
@@ -37,7 +37,7 @@
 
 所有示例程序、依赖的资源文件，默认安装在开发板的 `/app/multimedia_samples` 目录下，用户可以直接登录开发板使用这些示例。例如想要使用 sample_pym 示例，可以按照以下命令使用：
 
-```
+```bash
 #1. 进入源码目录
 cd /app/multimedia_samples/sample_pym
 
@@ -63,8 +63,8 @@ Options:
 ### 编译方法
 
 本模块的示例代码的依赖如下:
-1. 依赖 BSP 源码编译生成的 hbre 头文件、库文件，以及根文件系统中的 ffmpeg 等头文件和动态库, 相关库和路径的引用在各个 Sample 目录下的Makfile中指定
-```
+1. 依赖 BSP 源码编译生成的 hbre 头文件、库文件，以及根文件系统中的 ffmpeg 等头文件和动态库, 相关库和路径的引用在各个 Sample 目录下的 Makfile 中指定
+```text
 LDFLAGS += -lvpf -lvio -lcam -lhbmem
 LDFLAGS := -L/usr/hobot/lib
 INCDIR := -I/usr/hobot/include -I/usr/include/cjson/
@@ -72,7 +72,7 @@ INCDIR := -I/usr/hobot/include -I/usr/include/cjson/
 
 2. 依赖 `/app/multimedia_samples/vp_sensors` 目录中的 Sensor 配置文件，相关文件的引用在 `/app/multimedia_samples/Makefile.in` 中指定，配置如下：
 
-```
+```text
 INCS += -I . \
 	-I ${PLATFORM_SAMPLES_DIR}/utils/ \
 	-I ${PLATFORM_SAMPLES_DIR}/vp_sensors
@@ -91,12 +91,12 @@ SRC_PATH += $(shell find ${PLATFORM_SAMPLES_DIR}/vp_sensors -maxdepth 1 -type d)
 1. 登录到设备中
 2. 进入 `/app/multimedia_samples/` 目录中各个各示例， 单独进行开发与编译。例如，单独编译 `sample_vin` 示例：
 
-	```
+	```bash
 	cd /app/multimedia_samples/sample_vin/get_vin_data
 	make
 	```
 3. 编译生成的可执行程序，在当前目录下，可以直接执行, 如下：`get_vin_data` 是编译得到可执行程序
-	```
+	```bash
 	root@ubuntu:/app/multimedia_samples/sample_vin/get_vin_data# ls
 	get_vin_data  get_vin_data.c  get_vin_data.o  Makefile
 	```
@@ -109,10 +109,10 @@ SRC_PATH += $(shell find ${PLATFORM_SAMPLES_DIR}/vp_sensors -maxdepth 1 -type d)
 
 **解决方法：** 可以把程序拷贝到 其他目录执行，或清理不用的数据
 
-### 串口终端登陆的情况下内核日志刷屏
+### 串口终端登录的情况下内核日志刷屏 {#串口终端登陆的情况下内核日志刷屏}
 
 在板端执行以下命令降低 Kernel 的日志输出级别，避免输出日志太多，影响查看程序的执行流程：
 
-```
+```bash
 echo 4 > /proc/sys/kernel/printk
 ```
